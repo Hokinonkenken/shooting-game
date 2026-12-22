@@ -93,7 +93,7 @@
   #aimBtn { width:92px; height:92px; font-size:15px; }
   #fireBtn { width:104px; height:104px; font-size:16px; }
   #fireBtn:active { background:rgba(255,64,85,.5); transform:scale(.94); }
-  /* grenade reward: hidden until earned, then a small icon above AIM,
+  /* grenade reward: hidden until earned, then a small icon by FIRE,
      exactly where the reference game keeps it — normally only AIM + FIRE */
   #grenadeBtn { width:58px; height:58px; display:none; align-items:center; justify-content:center;
     border-color:rgba(255,217,94,.95); background:rgba(60,40,0,.34); position:relative; padding:0; }
@@ -120,6 +120,15 @@
   #stage.mapmode #aimBtn { position:fixed; width:60px; height:60px; font-size:12px; z-index:6;
     right:36px; bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 138px); }
   #stage.mapmode.lefty #aimBtn { right:auto; left:36px; }
+  /* grenade on the shooting-hand side, left-above FIRE: the walking
+     thumb never has to leave the joystick to throw */
+  #stage.mapmode #grenadeBtn { position:fixed; z-index:6; right:128px;
+    bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 86px); }
+  #stage.mapmode.lefty #grenadeBtn { right:auto; left:128px; }
+  @media (max-width:380px) { #stage.mapmode #grenadeBtn { right:116px; }
+    #stage.mapmode.lefty #grenadeBtn { right:auto; left:116px; } }
+  @media (max-height:500px) { #stage.mapmode #grenadeBtn {
+    bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 74px); } }
   @media (max-width:380px) { #joyBase { width:106px; height:106px; } #joyKnob { width:48px; height:48px; margin:-24px 0 0 -24px; } }
   @media (max-height:500px) {
     #joyBase { width:96px; height:96px; } #joyKnob { width:44px; height:44px; margin:-22px 0 0 -22px; }
@@ -154,7 +163,7 @@
   .logo { font-size:clamp(32px,8vw,48px); font-weight:900; letter-spacing:.04em; line-height:1.05; margin:0; }
   .logo span { color:#8dff57; text-shadow:0 0 22px rgba(141,255,87,.8); }
   .tag { color:#b9d8a9; margin:8px 0 10px; font-size:14.5px; line-height:1.55; }
-  .cast { position:relative; height:168px; margin:2px 0 12px; border-radius:18px; overflow:hidden;
+  .cast { position:relative; height:118px; margin:2px 0 12px; border-radius:18px; overflow:hidden;
     border:1px solid rgba(141,255,87,.35);
     background:
       radial-gradient(circle at 82% 16%, rgba(245,236,210,.95) 0 16px, rgba(245,236,210,.28) 17px 34px, transparent 52px),
@@ -169,7 +178,7 @@
     background:rgba(141,255,87,.75); box-shadow:0 0 12px rgba(141,255,87,.8); }
   .cast { display:flex; align-items:flex-end; justify-content:space-around; padding:0 4px 6px; }
   .cast figure { position:relative; margin:0; text-align:center; z-index:1; flex:1 1 0; min-width:0; }
-  .cast .walker { position:relative; height:92px; width:52px; margin:0 auto;
+  .cast .walker { position:relative; height:66px; width:38px; margin:0 auto;
     animation:castBob .64s ease-in-out infinite alternate; }
   .cast .walker::after { content:""; position:absolute; left:8%; right:8%; bottom:-7px; height:12px;
     border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.75), rgba(0,0,0,0) 70%); }
@@ -177,7 +186,7 @@
   .cast figure:nth-child(3) .walker { animation-delay:.2s; }
   .cast figure:nth-child(4) .walker { animation-delay:.3s; }
   .cast figure:nth-child(5) .walker { animation-delay:.4s; }
-  .cast figure:nth-child(6) .walker { height:104px; width:58px; animation-delay:.5s; }
+  .cast figure:nth-child(6) .walker { height:76px; width:43px; animation-delay:.5s; }
   .cast .walker img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
     object-position:bottom center; filter:drop-shadow(0 10px 14px rgba(0,0,0,.65)); }
   .cast .walker img.f0 { animation:castStep0 .64s steps(1,end) infinite; }
@@ -193,6 +202,15 @@
     background:rgba(10,26,16,.85); padding:12px 14px; }
   .bigbtn small { display:block; font-size:12.5px; font-weight:600; color:#a9cba0; margin-top:3px; line-height:1.5; }
   .bigbtn.primary { background:linear-gradient(135deg,#2e9e1e,#57c90e); border:none; color:#fff; box-shadow:0 8px 26px rgba(70,200,40,.4); }
+  /* simplified menu: two big mode buttons carry the screen */
+  #playCamBtn, #playMapBtn { min-height:66px; font-size:19px; border-radius:18px; margin:10px 0; }
+  #playMapBtn { background:linear-gradient(135deg,rgba(24,52,84,.95),rgba(14,34,58,.95));
+    border-color:rgba(120,200,255,.55); }
+  #playMapBtn small { color:#b9d8ea; }
+  details.moreModes { margin:10px 0 0; padding:2px 14px 10px; }
+  details.moreModes summary { color:#b9d8ea; font-size:14px; text-align:center; }
+  details.moreModes .bigbtn { font-size:14.5px; min-height:50px; }
+  .stagecard .sb { white-space:nowrap; font-size:10.5px; }
   .bigbtn.primary small { color:#e2ffd2; }
   .bigbtn:active { transform:scale(.985); }
   .btnrow { display:flex; gap:10px; }
@@ -282,18 +300,13 @@
     #menuOverlay .stagecard .sd { font-size:12.5px; line-height:1.2; }
     #menuOverlay .stagecard .stars { font-size:10px; min-height:13px; line-height:1.2; }
     #menuOverlay #playCamBtn { grid-column:2; grid-row:2; margin:0; }
-    #menuOverlay .btnrow { grid-column:2; grid-row:3; align-self:start; }
-    #menuOverlay #playMapBtn { grid-column:2; grid-row:4; margin:0; }
-    #menuOverlay #gyroTestBtn { grid-column:2; grid-row:5; margin:0; }
-    #menuOverlay #soundTestBtn { grid-column:1; grid-row:5; margin:0; align-self:start; }
-    #menuOverlay #soundStatus { grid-column:1; grid-row:6; margin:0; align-self:start; }
-    #menuOverlay .rotateWrap { grid-column:1; grid-row:4; align-self:center; }
-    #menuOverlay .rotatechip { margin-top:0; }
-    #menuOverlay #menuBest { grid-column:2; grid-row:6; margin:0; }
-    #menuOverlay #gyroTestPanel { grid-column:1 / -1; grid-row:7; margin:4px 0; }
-    #menuOverlay details.howto { grid-column:1 / -1; grid-row:8; }
-    #menuOverlay details.honest { grid-column:1 / -1; grid-row:9; }
-    #menuOverlay .safety { grid-column:1 / -1; grid-row:10; }
+    #menuOverlay #playMapBtn { grid-column:2; grid-row:3; margin:0; align-self:start; }
+    #menuOverlay #menuBest { grid-column:2; grid-row:4; margin:0; align-self:start; }
+    #menuOverlay details.moreModes { grid-column:1 / -1; grid-row:5; margin:0; }
+    #menuOverlay #gyroTestPanel { margin:4px 0; }
+    #menuOverlay details.howto { grid-column:1 / -1; grid-row:6; }
+    #menuOverlay details.honest { grid-column:1 / -1; grid-row:7; }
+    #menuOverlay .safety { grid-column:1 / -1; grid-row:8; }
     #menuOverlay .bigbtn { min-height:48px; font-size:15px; padding:9px 12px; }
     #menuOverlay .btnrow .bigbtn { min-height:58px; font-size:14px; }
     #menuOverlay details { margin:6px 0; }
@@ -396,14 +409,14 @@
   <div id="controlHint">轉動手機瞄準・準星置中・㩒 FIRE 開火</div>
   <div id="controls">
     <div class="cluster">
-      <button class="cbtn" id="grenadeBtn" aria-label="掟手榴彈">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="13" fill="#4d6b35" stroke="#d9e8c8" stroke-width="2.5"/><path d="M15 24h18M14 31h20M16 38h16M24 17v26" stroke="#2e4420" stroke-width="2.4" fill="none"/><rect x="20" y="9" width="8" height="8" rx="2" fill="#c8a97a" stroke="#5e4a2a" stroke-width="2"/><path d="M28 10c6-4 10 0 9 6" stroke="#ffd95e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-        <span id="grenadeCount">1</span>
-      </button>
       <button class="cbtn" id="aimBtn">AIM</button>
       <div id="joyBase" aria-hidden="true"><div id="joyKnob">行走</div></div>
     </div>
     <div class="cluster">
+      <button class="cbtn" id="grenadeBtn" aria-label="掟手榴彈">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="30" r="13" fill="#4d6b35" stroke="#d9e8c8" stroke-width="2.5"/><path d="M15 24h18M14 31h20M16 38h16M24 17v26" stroke="#2e4420" stroke-width="2.4" fill="none"/><rect x="20" y="9" width="8" height="8" rx="2" fill="#c8a97a" stroke="#5e4a2a" stroke-width="2"/><path d="M28 10c6-4 10 0 9 6" stroke="#ffd95e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <span id="grenadeCount">1</span>
+      </button>
       <button class="cbtn" id="fireBtn">FIRE</button>
     </div>
   </div>
@@ -412,38 +425,40 @@
   <div class="overlay" id="menuOverlay">
     <div class="panel">
       <h1 class="logo">ZOMBIE ROOM <span>AR</span></h1>
-      <p class="tag"><b>開相機 AR 玩</b>：轉動手機瞄準，六位大佬輪住企喺你房地下行埋嚟。全程<b>六關六大佬</b>——夜更驅魔少女、清裝殭屍王、紙紮新娘、瘟疫主教、義莊趕屍匠、黃袍邪道長壓軸；每關先清三波港式卒仔（清裝小殭屍、紙紮公仔、茶餐廳伙記、瘟疫修士、重甲騎士），難度 1–2 關輕鬆、3–4 關標準、5–6 關地獄。過關解鎖下一關兼儲星，撳下面關卡卡可以重玩刷星。地圖模式（雪地貨櫃場周圍行）保留喺下面做次要模式。</p>
+      <p class="tag">六關六大佬・六張地圖。揀一關，再揀玩法。</p>
       <div class="cast" aria-label="六關大佬：夜更驅魔少女、清裝殭屍王、紙紮新娘、瘟疫主教、義莊趕屍匠、黃袍邪道長">
-        <figure><div class="walker"><img class="f0" src="assets/img1.png" alt="第1關大佬夜更驅魔少女全身"><img class="f1" src="assets/img2.png" alt=""></div><figcaption>1驅魔少女</figcaption></figure>
-        <figure><div class="walker"><img class="f0" src="assets/img3.png" alt="第2關大佬清裝殭屍王全身"><img class="f1" src="assets/img4.png" alt=""></div><figcaption>2殭屍王</figcaption></figure>
-        <figure><div class="walker"><img class="f0" src="assets/img5.png" alt="第3關大佬紙紮新娘全身"><img class="f1" src="assets/img6.png" alt=""></div><figcaption>3紙紮新娘</figcaption></figure>
-        <figure><div class="walker"><img class="f0" src="assets/img7.png" alt="第4關大佬瘟疫主教全身"><img class="f1" src="assets/img8.png" alt=""></div><figcaption>4瘟疫主教</figcaption></figure>
-        <figure><div class="walker"><img class="f0" src="assets/img9.png" alt="第5關大佬義莊趕屍匠全身"><img class="f1" src="assets/img10.png" alt=""></div><figcaption>5趕屍匠</figcaption></figure>
-        <figure><div class="walker"><img class="f0" src="assets/img11.png" alt="第6關最終大佬黃袍邪道長全身"><img class="f1" src="assets/img12.png" alt=""></div><figcaption>6邪道長</figcaption></figure>
+        <figure><div class="walker"><img class="f0" src="assets/img1.png" alt="第1關大佬夜更驅魔少女全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img2.png" alt=""></div><figcaption>1驅魔少女</figcaption></figure>
+        <figure><div class="walker"><img class="f0" src="assets/img3.png" alt="第2關大佬清裝殭屍王全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img4.png" alt=""></div><figcaption>2殭屍王</figcaption></figure>
+        <figure><div class="walker"><img class="f0" src="assets/img5.png" alt="第3關大佬紙紮新娘全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img6.png" alt=""></div><figcaption>3紙紮新娘</figcaption></figure>
+        <figure><div class="walker"><img class="f0" src="assets/img7.png" alt="第4關大佬瘟疫主教全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img8.png" alt=""></div><figcaption>4瘟疫主教</figcaption></figure>
+        <figure><div class="walker"><img class="f0" src="assets/img9.png" alt="第5關大佬義莊趕屍匠全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img10.png" alt=""></div><figcaption>5趕屍匠</figcaption></figure>
+        <figure><div class="walker"><img class="f0" src="assets/img11.png" alt="第6關最終大佬黃袍邪道長全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img12.png" alt=""></div><figcaption>6邪道長</figcaption></figure>
       </div>
-
       <div class="stagerow" id="stageRow" aria-label="選關：六關，過關解鎖，撳卡揀關重玩刷星"></div>
-      <button class="bigbtn primary" id="playCamBtn">▶ 開相機 AR 玩（陀螺儀瞄準）
-        <small>相機 + 陀螺儀一齊開：轉身、擰頭就瞄準，大佬企正喺你房地下；開局撳兩下校準地面再微調。打橫部手機視野闊好多</small></button>
-      <div class="btnrow">
-        <button class="bigbtn" id="playGyroBtn">模擬房間 + 陀螺儀
-          <small>唔開相機，轉動手機四圍望、四圍射</small></button>
-        <button class="bigbtn" id="playSimBtn">模擬房間 + 手指拖動
-          <small>冇陀螺儀都玩到，拖動轉視角</small></button>
-      </div>
-      <button class="bigbtn" id="playMapBtn">地圖模式：雪地貨櫃場（周圍行）
-        <small>左下搖桿行走（推盡疾跑）・右邊拖動瞄準・FIRE 開火・AIM 開鏡；睇小地圖繞掩體，清三波卒仔→北門大佬→三揀一強化→下一關</small></button>
-      <button class="bigbtn compact" id="gyroTestBtn">測試陀螺儀有冇反應</button>
-      <button class="bigbtn compact" id="soundTestBtn">試音效：撳嚟聽一槍
-        <small>應該聽到槍聲加喪屍叫；聽唔到就撥返 iPhone 側邊靜音掣、較大音量再撳</small></button>
-      <p id="soundStatus" role="status"></p>
+      <button class="bigbtn primary" id="playCamBtn">開相機 AR・現實畫面
+        <small>轉身、擰頭瞄準，大佬企正喺你房地下行埋嚟</small></button>
+      <button class="bigbtn" id="playMapBtn">地圖模式・六關六地圖
+        <small>旺角天台夜市→義莊古廟→紙紮禮堂→歐洲教堂→竹林義莊→八卦祭壇；周圍行繞掩體，射爆危險品</small></button>
       <p id="menuBest"></p>
-      <div class="rotateWrap"><span class="rotatechip">打橫部手機玩，視野闊好多</span></div>
-      <div id="gyroTestPanel">
-        <div id="gtStatus">等緊感應器訊號…</div>
-        <div id="gtDial"><div id="gtDot"></div></div>
-        <div id="gtReadout">轉向 —°　俯仰 —°<br>alpha —　beta —　gamma —</div>
-      </div>
+      <details class="moreModes">
+        <summary>其他模式・試音效・陀螺儀測試</summary>
+        <div class="btnrow">
+          <button class="bigbtn" id="playGyroBtn">模擬房間 + 陀螺儀
+            <small>唔開相機，轉動手機四圍望、四圍射</small></button>
+          <button class="bigbtn" id="playSimBtn">模擬房間 + 手指拖動
+            <small>冇陀螺儀都玩到，拖動轉視角</small></button>
+        </div>
+        <button class="bigbtn compact" id="soundTestBtn">試音效：撳嚟聽一槍
+          <small>應該聽到槍聲加喪屍叫；聽唔到就撥返 iPhone 側邊靜音掣、較大音量再撳</small></button>
+        <p id="soundStatus" role="status"></p>
+        <button class="bigbtn compact" id="gyroTestBtn">測試陀螺儀有冇反應</button>
+        <div class="rotateWrap"><span class="rotatechip">打橫部手機玩，視野闊好多</span></div>
+        <div id="gyroTestPanel">
+          <div id="gtStatus">等緊感應器訊號…</div>
+          <div id="gtDial"><div id="gtDot"></div></div>
+          <div id="gtReadout">轉向 —°　俯仰 —°<br>alpha —　beta —　gamma —</div>
+        </div>
+      </details>
 
       <details class="howto">
         <summary>點玩（第一人稱標準控制）— 撳開睇</summary>
@@ -452,12 +467,12 @@
         • <b>爆頭同射身扣血唔同</b>：射身扣 <b>10</b>、爆頭扣 <b>30（三倍）</b>，傷害數字會彈出嚟俾你睇；瘟疫修士同清裝小殭屍一槍爆頭即冧，射身要三槍。準星鎖定身體變<b>紅</b>、鎖定個頭變<b>金</b>，仲會顯示距離；<b>AIM</b> 用 AK-47 鐵瞄開鏡放大 1.6×（準星柱尖對正目標個頭），30 發彈匣打晒會自動換彈，唔使撳掣<br>
         • 開相機後先<b>校準地面</b>：撳遠處牆腳地面、再撳腳前地面，之後可以撳 ＋／－ 微調到雙腳貼正你房地下先開始，校準會記住，下次開相機直接用返<br>
         • 畫面保持乾淨：陀螺儀正常運作唔會彈任何嘢出嚟，有問題（無訊號／未授權）先喺畫面下方出警告；唔準就去<b>暫停</b>度重新校正，嗰度仲可以調靈敏度、左右手、切換返舊式自由準星<br>
-        • <b>手榴彈獎勵</b>：每擊倒 <b>5 隻</b>獎一粒（分數下面啲金點就係進度，最多儲 3 粒）；儲到之後 <b>AIM 上面</b>會彈出個手榴彈掣，準星對住邊度就掟去邊度：落地一炸成個火球加衝擊波，爆炸範圍入面嘅喪屍一齊扣血兼俾衝擊波震退，企得埋嘅兩三隻可以一炸冧晒。每過一關護盾 +30、手榴彈 +1，關與關之間有幾秒休息；連續擊倒有<b>連擊</b>加分，4 秒唔打就斷；喪屍行到最前，腳下出<b>紅圈</b>同頭頂「！」即係準備咬，嗰陣打中佢可以打斷攻擊<br>
+        • <b>手榴彈獎勵</b>：每擊倒 <b>5 隻</b>獎一粒（分數下面啲金點就係進度，最多儲 3 粒）；儲到之後 <b>FIRE 隔籬</b>會彈出個手榴彈掣（右手邊，唔使放開左手搖桿），準星對住邊度就掟去邊度：落地一炸成個火球加衝擊波，爆炸範圍入面嘅喪屍一齊扣血兼俾衝擊波震退，企得埋嘅兩三隻可以一炸冧晒。每過一關護盾 +30、手榴彈 +1，關與關之間有幾秒休息；連續擊倒有<b>連擊</b>加分，4 秒唔打就斷；喪屍行到最前，腳下出<b>紅圈</b>同頭頂「！」即係準備咬，嗰陣打中佢可以打斷攻擊<br>
         • <b>強化三揀一</b>：每打贏一關大佬，揀一樣強化（火力／爆頭倍率／彈匣／護盾／補給）帶去下一關；<b>道具掉落</b>：打冧喪屍有機會跌道具波（雙倍傷害／急凍全場／護盾／無限子彈），準星對正射中個波就拎到；第二關起有<b>金色精英喪屍</b>，血厚分高、必跌道具；六關通關後可以挑戰<b>無盡模式</b>，一波勁過一波，結算仲有 S／A／B／C 評級<br>
         • <b>六關六大佬</b>，每關先清<b>三波卒仔</b>先出大佬，難度跟關卡走唔使揀：<b>1–2 關輕鬆、3–4 關標準、5–6 關地獄</b>。卒仔五種：<b>清裝小殭屍</b>跳住嚟・<b>紙紮公仔</b>行得快・<b>茶餐廳伙記</b>托住奶茶托盤・<b>瘟疫修士</b>一槍爆頭即冧・<b>重甲騎士</b>最硬淨（打爆回血），第二關起仲有金色精英<br>
         • 大佬各有打法：<b>夜更驅魔少女</b>快攻閃避，預判橫移落點；<b>清裝殭屍王</b>跳撲，射額頭<b>黃符弱點</b>雙倍；<b>紙紮新娘</b>紅傘擋彈，爆頭或者等佢尖叫收傘先打，尖叫會令卒仔加速兼召喚紙紮公仔；<b>瘟疫主教</b>企遠處放毒圈，<b>香爐</b>發光嗰陣爆頭打斷；<b>義莊趕屍匠</b>搖鈴不停召喚，射爆<b>銅鈴弱點</b>；<b>黃袍邪道長</b>三階段，半血狂暴召喚精英。弱點有金圈標示<br>
         • <b>進度同星級</b>：過一關解鎖下一關，表現越好星越多（最高三星：護盾剩得多／全程冇受傷）。主選單撳關卡卡可以揀已解鎖嘅關重玩刷星，跳關入場會帶住前面關卡嘅強化水平；進度同星會儲存<br>
-        • <b>地圖模式（雪地貨櫃場）</b>：左下<b>浮動跟隨搖桿</b>行走（推前到盡<b>疾跑</b>，視野會微微拉闊、搖桿變金），起步停步有平滑加速，貼住貨櫃角會滑過去唔會卡住；右邊<b>拖動瞄準</b>、㩒 <b>FIRE</b> 開火（<b>按住 FIRE 拖動都轉到鏡</b>，準星掃過喪屍會自動減慢幫你停低）、<b>AIM</b> 細掣開鏡，開鏡嗰陣陀螺儀可以微調。暫停度有<b>三組靈敏度</b>（拖瞄／陀螺儀微調／搖桿）各自低中高，會記住。地圖係三線加迴路、冇死路：貨櫃係全掩體、木箱半掩體，中央走廊有木箱打斷視線，識繞圈就唔使硬食。敵人由<b>北面大佬門</b>出，第三關起東西<b>側門</b>都出，生成前有綠光霧同方向聲；右上<b>小地圖</b>睇晒敵人、獎勵同大佬位置。<b>獎勵點</b>：中央高台手榴彈／雙倍傷害、西巷護盾、東巷彈藥／急凍，行埋去就拎，過一陣會再刷新；<b>紅油桶</b>射爆範圍傷害，企埋一堆嗰陣最抵。清晒三波卒仔，大佬由北門出場，打贏三揀一強化，下一關同圖換色調再打。電腦玩：<b>WASD</b> 行、滑鼠拖動瞄準、㩒住開火、Shift 疾跑<br>
+        • <b>地圖模式（六關六地圖）</b>：每關一張跟大佬主題嘅地圖——<b>1 旺角天台夜市</b>（驅魔少女）・<b>2 雪封義莊古廟</b>（殭屍王）・<b>3 紙紮禮堂</b>（紙紮新娘）・<b>4 歐洲教堂</b>（瘟疫主教）・<b>5 竹林義莊</b>（趕屍匠）・<b>6 八卦祭壇</b>（邪道長），佈局、天色同掩體各有唔同。左下<b>浮動跟隨搖桿</b>行走（推前到盡<b>疾跑</b>），右邊<b>拖動瞄準</b>、㩒 <b>FIRE</b> 開火（<b>按住 FIRE 拖動都轉到鏡</b>）、<b>AIM</b> 開鏡，開鏡嗰陣陀螺儀可以微調；暫停度有三組靈敏度會記住。<b>掩體真係遮得住</b>：攤檔、棺材排、紙紮屋後面嘅喪屍你睇唔到（名牌血條都唔會穿牆顯示），子彈亦唔會穿牆，佢哋要繞過嚟先現身；木箱係半掩體，露頭照樣爆到頭。小地圖紅點會照顯示位置，幫你預判邊度嚟。敵人由<b>北面大佬門</b>出，第三關起東西<b>側門</b>都出；<b>獎勵點</b>每張圖三個，行埋去就拎，過一陣刷新。<b>危險品射爆</b>：每張圖有五件，準星對正會標明——紅油桶、煤氣罐、火藥箱之外，仲有每圖專屬：夜市<b>電箱</b>電暈全場、古廟<b>爆竹</b>定身、禮堂<b>紙錢堆</b>燒成火牆、教堂<b>吊燈</b>砸落嚟加<b>毒桶</b>毒霧、竹林<b>爆竹籠</b>打斷趕屍匠召喚、祭壇<b>煉丹爐</b>大爆炸加火牆。隔籬嘅危險品會連環引爆，手榴彈炸中都會引爆；炸完過一陣補返，唔使慳住用。清晒三波卒仔，大佬由北面出場，打贏三揀一強化，下一關換新地圖。電腦玩：<b>WASD</b> 行、滑鼠拖動瞄準、㩒住開火、Shift 疾跑<br>
         • <b>冇聲點算</b>：主選單撳「<b>試音效</b>」應該聽到一槍加喪屍叫，掣下面會顯示音效狀態。聽唔到多數係 iPhone 側邊<b>靜音掣</b>開咗或者音量太細——撥返靜音掣、較大音量再撳。玩緊俾來電／切 App 中斷咗聲，返嚟撳一下畫面就會自動恢復<br>
         • <b>重要</b>：喺 WhatsApp／App 內置瀏覽器入面，相機同陀螺儀好多時會被封鎖，撳咗允許都冇反應。用 <b>Safari（iPhone）／Chrome（Android）</b> 直接開條連結玩，先至開到相機同陀螺儀
       </details>
@@ -695,6 +710,11 @@
   if (typeof prefs.muted === "boolean") muted = prefs.muted;
   if (prefs.aimMode === "free" || prefs.aimMode === "fps") aimMode = prefs.aimMode;
   if (prefs.vib === false) vibOn = false;
+  // auto-tuned quality floor survives reload: a slow phone starts at the
+  // level it settled on instead of re-degrading (and re-toasting) each visit
+  if (prefs.fxLevel === 0 || prefs.fxLevel === 1 || prefs.fxLevel === 2) {
+    fxLevel = prefs.fxLevel; lowFx = fxLevel === 2;
+  }
   var unlockedStage = 1, stageStars = [0, 0, 0, 0, 0, 0], selectedStage = 1;
   if (typeof prefs.unlocked === "number") unlockedStage = clamp(Math.round(prefs.unlocked), 1, 6);
   if (prefs.stars && prefs.stars.length === 6)
@@ -721,7 +741,8 @@
       window.localStorage.setItem(PREF_KEY, JSON.stringify({
         best: sessionBest, sens: sensLevel, gyroSens: gyroSensLevel,
         joySens: joySensLevel, muted: muted, vib: vibOn,
-        aimMode: aimMode, unlocked: unlockedStage, stars: stageStars,
+        aimMode: aimMode, fxLevel: fxLevel,
+        unlocked: unlockedStage, stars: stageStars,
         selected: selectedStage,
         lefty: el("controls").classList.contains("lefty"),
         ground: prefs.ground || null
@@ -934,6 +955,8 @@
   }
   function nextStage() {
     wave++;
+    ensureStageSprites(wave);
+    preloadNextStageSprites(wave);
     var st = stageInfo();
     bossSpawned = false; stageT = 0; stageDmgTaken = 0;
     if (mapMode) setupMapStage();
@@ -944,13 +967,17 @@
     spawnQueue = subCounts[0];
     spawnT = wave === 1 ? 0.5 : 2.6; // breather between stages: reload, look around
     banner(mapMode
-      ? (wave > 6 ? "無盡第 " + (wave - 6) + " 波" : "第 " + wave + " 關・" + diff().label)
+      ? (wave > 6 ? "無盡第 " + (wave - 6) + " 波・" + curMap.name
+                  : "第 " + wave + " 關・" + diff().label + "・" + curMap.name)
       : wave > 6
       ? "無盡第 " + (wave - 6) + " 波・" + BOSSES[st.bossKind].full
       : "第 " + wave + " 關・" + diff().label + "・" + BOSSES[st.bossKind].full);
     toast(mapMode
-      ? (wave > 6 ? "無盡雪場：側門全開，撐得幾耐得幾耐！"
-        : "雪地貨櫃場第 " + wave + " 關：清三波卒仔（共 " + total + " 隻），" + BOSSES[st.bossKind].full + " 就由北門出場。獎勵點喺中央／西巷／東巷")
+      ? (wave > 6 ? "無盡模式・" + curMap.name + "：側門全開，撐得幾耐得幾耐！"
+        : curMap.name + "：清三波卒仔（共 " + total + " 隻），" + BOSSES[st.bossKind].full +
+          " 就由" + curMap.gateName + "出場。獎勵點喺" +
+          curMap.pickups.map(function (pk) { return pk.label; }).join("／") +
+          "；" + curMap.special + "，射爆佢")
       : wave > 6 ? "無盡模式：一波勁過一波，撐得幾耐得幾耐！" : st.intro);
     if (wave > 1) {
       beep(660, 660, 0.09, "square", 0.05);
@@ -1272,14 +1299,16 @@
       b.type = "button";
       b.className = "stagecard s" + (i + 1) + (locked ? " locked" : "") +
         (selectedStage === i + 1 ? " sel" : "");
-      b.setAttribute("aria-label", "第 " + (i + 1) + " 關 " + BOSSES[st.bossKind].full +
+      b.setAttribute("aria-label", "第 " + (i + 1) + " 關 " + BOSSES[st.bossKind].full + "，地圖" + MAPS[i].name +
         (locked ? "，未解鎖" : "，" + stageStars[i] + " 星，撳嚟揀呢關"));
       b.innerHTML = '<div class="sn">第 ' + (i + 1) + ' 關・' + DIFFS[i].label + '</div>' +
         '<div class="sd">' + BOSSES[st.bossKind].full + '</div>' +
+        '<div class="sb">' + MAPS[i].short + '</div>' +
         '<div class="stars">' + (locked ? "未解鎖" : starText(stageStars[i])) + '</div>';
       b.addEventListener("click", function () {
         if (locked) { toast("打贏第 " + i + " 關先解鎖呢關"); return; }
         selectedStage = i + 1;
+        ensureStageSprites(selectedStage); // fetch this stage's frames now
         savePrefs(); renderStageCards(); syncControlSettings();
         toast("已揀第 " + selectedStage + " 關・" + BOSSES[st.bossKind].full +
           (selectedStage > 1 ? "（帶住前面關卡嘅強化水平入場）" : ""));
@@ -1299,79 +1328,333 @@
     { name: "瘟疫修士",     hp: 24, speed: 0.078, scale: 1.0,  wide: 1.0,  score: 120, dmg: 8 }
   ];
 
-  // ---------- map mode: snow container yard (36 x 36 m) ----------
-  // Market-standard layout (CS-style small map): three lanes + loops, no
-  // dead ends. 8 containers = full cover, 6 crates = half cover breaking
-  // the central sightline. Player spawns south; enemies enter at the two
-  // north boss gates, side gates open from stage 3. Reward points sit on
-  // the centre platform / west alley / east alley. Same map every stage,
-  // re-lit per stage (dawn snow -> violet dusk -> ember night).
+  // ---------- map mode: six stages, six maps (36 x 36 m each) ----------
+  // One shared engine, six map configs matched to the stage boss:
+  // 1 旺角天台夜市 (驅魔少女) 2 雪封義莊古廟 (殭屍王) 3 紙紮禮堂 (紙紮新娘)
+  // 4 歐洲教堂 (瘟疫主教) 5 竹林義莊 (趕屍匠) 6 八卦祭壇 (邪道長).
+  // Every map: full-cover blocks + half-cover crates, loops with no dead
+  // ends, north boss gate + side gates (from stage 3), three reward
+  // points, and five shootable dangerous items that chain-detonate —
+  // each map has its own special (電箱電暈 / 爆竹定身 / 紙錢火牆 /
+  // 吊燈+毒桶 / 爆竹籠打斷召喚 / 煉丹爐). Cover really occludes: the
+  // raycaster stores per-column wall depth and sprites/props/nameplates
+  // are clipped against it, and bullets use ray-vs-AABB line of sight.
   var mapMode = false;
   var player = { x: 18, y: 3.2, vx: 0, vy: 0, speed: 0, bob: 0, bobStep: 0,
                  sprinting: false, stepSide: 1, fovK: 1, strafeRoll: 0, latSpeed: 0 };
   var joy = { x: 0, y: 0, mag: 0, rawMag: 0, fwd: 0, id: null, cx: 0, cy: 0 };
-  var mapPickups = [], barrels = [], portals = [];
+  var mapPickups = [], barrels = [], portals = [], mapZones = [];
   var MAP_SIZE = 36;
+  var wallCols = null, wallStep = 3; // per-column wall depth/top/bottom
   // x,y = south-west corner (metres, y grows north), w,d = footprint, h = height
-  var MAP_OBST = [
+  function ob(x, y, w, d, h, c, name, tag, tex) {
+    return { x: x, y: y, w: w, d: d, h: h, kind: "box", c: c, name: name, tag: tag || "", tex: tex || "brick" };
+  }
+  function cr(x, y, name, c) {
+    return { x: x, y: y, w: 2, d: 2, h: 1.05, kind: "crate", c: c || [146, 112, 70], name: name, tag: "", tex: "crate" };
+  }
+  var MAP_WALLS = [
     { x: -1, y: -1, w: 38, d: 1, h: 3.4, kind: "wall", c: [96, 110, 124] },
     { x: -1, y: 36, w: 38, d: 1, h: 3.4, kind: "wall", c: [96, 110, 124] },
     { x: -1, y: 0, w: 1, d: 36, h: 3.4, kind: "wall", c: [88, 102, 116] },
-    { x: 36, y: 0, w: 1, d: 36, h: 3.4, kind: "wall", c: [88, 102, 116] },
-    // containers (full cover) — each carries its own stencil livery
-    { x: 4,    y: 10, w: 8,   d: 2.4, h: 2.6, kind: "box", c: [38, 96, 140],  tag: "ZYU 360 047", name: "ZOMBIE YARD" },
-    { x: 24,   y: 10, w: 8,   d: 2.4, h: 2.6, kind: "box", c: [168, 64, 44],  tag: "HKX 118 203", name: "北港貨運" },
-    { x: 4,    y: 24, w: 8,   d: 2.4, h: 2.6, kind: "box", c: [52, 120, 84],  tag: "SNO 072 991", name: "雪原物流" },
-    { x: 24,   y: 24, w: 8,   d: 2.4, h: 2.6, kind: "box", c: [140, 108, 40], tag: "YRD 207 664", name: "YARD 07" },
-    { x: 13,   y: 14, w: 2.4, d: 8,   h: 2.6, kind: "box", c: [96, 72, 140],  tag: "CLD 555 018", name: "霜凍食品" },
-    { x: 20.6, y: 14, w: 2.4, d: 8,   h: 2.6, kind: "box", c: [44, 128, 128], tag: "HKG 360 360", name: "港島倉儲" },
-    { x: 8,    y: 29, w: 2.4, d: 5,   h: 2.6, kind: "box", c: [150, 84, 110], tag: "MED 090 412", name: "醫療物資" },
-    { x: 25.6, y: 29, w: 2.4, d: 5,   h: 2.6, kind: "box", c: [70, 96, 160],  tag: "DNG 666 013", name: "危險品 DANGER" },
-    // crates (half cover)
-    { x: 17, y: 18,   w: 2, d: 2, h: 1.05, kind: "crate", c: [146, 112, 70], name: "彈藥 AMMO" },
-    { x: 6,  y: 18,   w: 2, d: 2, h: 1.05, kind: "crate", c: [146, 112, 70], name: "補給 SUPPLY" },
-    { x: 28, y: 18,   w: 2, d: 2, h: 1.05, kind: "crate", c: [146, 112, 70], name: "醫療 MED" },
-    { x: 14.5, y: 6.5, w: 2, d: 2, h: 1.05, kind: "crate", c: [138, 104, 64], name: "手榴彈" },
-    { x: 17, y: 28.5, w: 2, d: 2, h: 1.05, kind: "crate", c: [138, 104, 64], name: "彈藥 AMMO" },
-    { x: 10, y: 4.5,  w: 2, d: 2, h: 1.05, kind: "crate", c: [138, 104, 64], name: "補給 SUPPLY" }
+    { x: 36, y: 0, w: 1, d: 36, h: 3.4, kind: "wall", c: [88, 102, 116] }
   ];
-  var MAP_GATES = [
-    { x: 15.6, y: 34.4, name: "北門" }, { x: 20.4, y: 34.4, name: "北門" },
-    { x: 1.6, y: 20, name: "西側門" }, { x: 34.4, y: 20, name: "東側門" }
+  // shootable dangerous items: radius/damage/stun/zone per kind
+  var EXPLOSIVES = {
+    barrel:      { name: "紅油桶", radius: 3.4, dmg: 1,    score: 50,  hitR: 0.34, cy: 0.55, boom: "油桶爆炸！", dot: "#ff5a2a" },
+    gas:         { name: "煤氣罐", radius: 4.1, dmg: 1.25, score: 70,  hitR: 0.3,  cy: 0.62, boom: "煤氣罐爆燃！", dot: "#57d8ff" },
+    powder:      { name: "火藥箱", radius: 3.8, dmg: 1.4,  score: 80,  hitR: 0.36, cy: 0.42, boom: "火藥箱引爆！", dot: "#ffd95e" },
+    electric:    { name: "電箱",   radius: 3.6, dmg: 0.55, score: 70,  hitR: 0.36, cy: 0.8,  boom: "電箱電暈全場！", dot: "#ffe94a", stun: 2.6 },
+    firecracker: { name: "爆竹",   radius: 3.2, dmg: 0.7,  score: 70,  hitR: 0.32, cy: 0.4,  boom: "爆竹定身！", dot: "#ff4055", stun: 3.2 },
+    josspaper:   { name: "紙錢堆", radius: 3.4, dmg: 0.8,  score: 70,  hitR: 0.36, cy: 0.4,  boom: "紙錢火牆！", dot: "#ffb020",
+                   zone: { type: "fire", dur: 4.5, dps: 16, r: 2.6 } },
+    chandelier:  { name: "吊燈",   radius: 4.4, dmg: 1.6,  score: 110, hitR: 0.44, cy: 2.15, boom: "吊燈砸落嚟！", dot: "#ffe9a8" },
+    poison:      { name: "毒桶",   radius: 3.8, dmg: 0.6,  score: 80,  hitR: 0.34, cy: 0.55, boom: "毒桶爆開！", dot: "#57d8a0",
+                   zone: { type: "poison", dur: 5, dps: 11, r: 2.8 } },
+    cage:        { name: "爆竹籠", radius: 3.6, dmg: 0.9,  score: 90,  hitR: 0.38, cy: 0.5,  boom: "爆竹籠炸響！", dot: "#ff7a2a",
+                   stun: 2.2, interrupt: true },
+    furnace:     { name: "煉丹爐", radius: 4.8, dmg: 1.7,  score: 130, hitR: 0.48, cy: 0.75, boom: "煉丹爐炸爐！", dot: "#ff8a3a",
+                   zone: { type: "fire", dur: 3.5, dps: 18, r: 3 } }
+  };
+  function xp(kind, x, y) { return { kind: kind, x: x, y: y, dead: 0, dist: 0 }; }
+  function gates4(n1, n2, side) {
+    return [{ x: n1, y: 34.4, name: "北門" }, { x: n2, y: 34.4, name: "北門" },
+            { x: 1.6, y: side, name: "西側門" }, { x: 34.4, y: side, name: "東側門" }];
+  }
+  var MAPS = [
+    { name: "旺角天台夜市", short: "旺角天台夜市", gateName: "天台鐵閘",
+      special: "夜市電箱射爆會電暈附近喪屍",
+      spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 18),
+      theme: { sky0: "#0b1026", sky1: "#274b63", fog: [38, 64, 84], tint: [0.85, 0.95, 1.1], dark: 0.34,
+        floor0: "#46525e", floor1: "#29333d", accent: "#ff5fa2", name: "旺角天台夜市",
+        mtnFar: "rgba(30,48,72,.6)", mtnNear: "rgba(16,28,44,.88)", pine: "rgba(10,24,30,.9)",
+        cloud: "rgba(140,180,210,.18)", lamp: 1, particle: "rain", cap: "rgba(180,220,240,", capAmt: 0.25,
+        backdrop: "rooftops", wallText: "旺角天台夜市 MONG KOK ROOF", wallSub: "天台重地・閒人免進",
+        patch: ["90,150,190", "30,36,42", "70,62,50", "150,190,215"], sun: ["#e8f2ff", "190,215,255", 0.03] },
+      obst: [
+        ob(2.5, 10, 9, 2.6, 2.7, [28, 96, 110], "魚蛋燒賣檔", "夜市 01", "stall"),
+        ob(24.5, 10, 9, 2.6, 2.7, [120, 44, 84], "衫褲檔", "夜市 02", "stall"),
+        ob(2.5, 22, 9, 2.6, 2.7, [96, 72, 44], "手機殼檔", "夜市 03", "stall"),
+        ob(24.5, 22, 9, 2.6, 2.7, [44, 110, 84], "糖水檔", "夜市 04", "stall"),
+        ob(14.8, 15, 6.4, 2.4, 2.5, [140, 60, 40], "大排檔", "夜更食堂", "stall"),
+        ob(7, 29, 2.6, 5, 2.6, [52, 84, 140], "雪糕車", "ICE", "stall"),
+        ob(26.4, 29, 2.6, 5, 2.6, [128, 96, 36], "雜貨檔", "夜市 06", "stall"),
+        cr(14.2, 6.5, "汽水箱"), cr(6, 17, "紙箱"), cr(28, 17, "紙箱"), cr(17, 27.5, "便當箱")
+      ],
+      barrels: [xp("electric", 12.6, 13.8), xp("barrel", 23.4, 13.8), xp("gas", 12.8, 20.6),
+                xp("electric", 23.2, 20.6), xp("powder", 18, 31.6)],
+      pickups: [{ x: 18, y: 19.8, label: "大排檔前" }, { x: 4.2, y: 18, label: "西天台" },
+                { x: 31.8, y: 18, label: "東天台" }],
+      decor: [{ kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
+              { kind: "lamp", x: 2.3, y: 2.3 }, { kind: "lamp", x: 33.7, y: 2.3 },
+              { kind: "neon", x: 13, y: 32.6 }, { kind: "neon", x: 23, y: 32.6 },
+              { kind: "neon", x: 12.9, y: 20.8 }, { kind: "neon", x: 23.1, y: 20.8 },
+              { kind: "cone", x: 15.1, y: 8.2 }, { kind: "cone", x: 20.9, y: 8.2 },
+              { kind: "cone", x: 15.1, y: 26.8 }, { kind: "cone", x: 20.9, y: 26.8 },
+              { kind: "pallet", x: 5, y: 20.8 }, { kind: "pallet", x: 31, y: 20.8 }],
+      paths: [[18, 1, 18, 35, 3.2, "rgba(120,200,220,.10)"], [2, 18.8, 34, 18.8, 2.6, "rgba(255,150,190,.08)"]] },
+    { name: "雪封義莊古廟", short: "義莊古廟", gateName: "義莊廟門",
+      special: "古廟爆竹射爆會定身附近喪屍",
+      spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 20),
+      theme: { sky0: "#5d8fb8", sky1: "#d7e7ef", fog: [198, 218, 232], tint: [1, 1, 1], dark: 0,
+        floor0: "#dfeaf2", floor1: "#a9c2d4", accent: "#2e9e1e", name: "雪封義莊古廟",
+        mtnFar: "rgba(150,180,205,.55)", mtnNear: "rgba(96,128,156,.75)", pine: "rgba(38,74,72,.85)",
+        cloud: "rgba(255,255,255,.26)", lamp: 0.25, particle: "snow", cap: "rgba(246,251,253,", capAmt: 1,
+        backdrop: "yard", wallText: "雪封義莊古廟 SNOW TEMPLE", wallSub: "棺倉重地・閒人免進",
+        patch: ["116,178,222", "52,60,68", "98,80,58", "252,254,255"], sun: ["#fff3d4", "255,226,160", 0.036] },
+      obst: [
+        ob(4, 10, 8, 2.4, 2.6, [38, 96, 140], "棺木倉", "ZYU 360 047", "container"),
+        ob(24, 10, 8, 2.4, 2.6, [168, 64, 44], "香燭倉", "HKX 118 203", "container"),
+        ob(4, 24, 8, 2.4, 2.6, [52, 120, 84], "紙紮倉", "SNO 072 991", "container"),
+        ob(24, 24, 8, 2.4, 2.6, [140, 108, 40], "法器倉", "YRD 207 664", "container"),
+        ob(13, 14, 2.4, 8, 2.7, [96, 72, 80], "古廟西殿", "義莊", "stone"),
+        ob(20.6, 14, 2.4, 8, 2.7, [80, 88, 96], "古廟東殿", "古廟", "stone"),
+        ob(8, 29, 2.4, 5, 2.6, [150, 84, 110], "停屍間", "MED 090", "container"),
+        ob(25.6, 29, 2.4, 5, 2.6, [70, 96, 160], "危險品倉", "DNG 666", "container"),
+        cr(17, 18, "彈藥 AMMO"), cr(6, 18, "補給 SUPPLY"), cr(28, 18, "醫療 MED"),
+        cr(14.5, 6.5, "手榴彈"), cr(17, 28.5, "彈藥 AMMO"), cr(10, 4.5, "補給 SUPPLY")
+      ],
+      barrels: [xp("firecracker", 12.9, 13.1), xp("barrel", 23.1, 13.1), xp("firecracker", 18, 24.6),
+                xp("gas", 7, 22.6), xp("powder", 29, 22.6)],
+      pickups: [{ x: 18, y: 21.3, label: "古廟天井" }, { x: 4.2, y: 19, label: "西雪巷" },
+                { x: 31.8, y: 19, label: "東雪巷" }],
+      decor: [{ kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
+              { kind: "lamp", x: 2.3, y: 2.3 }, { kind: "lamp", x: 33.7, y: 2.3 },
+              { kind: "snowman", x: 12.9, y: 13.9 },
+              { kind: "lantern", x: 13.6, y: 32.6 }, { kind: "lantern", x: 22.4, y: 32.6 },
+              { kind: "tires", x: 12.8, y: 11.1 }, { kind: "tires", x: 23.2, y: 25.3 },
+              { kind: "sandbags", x: 15.7, y: 19.1 }, { kind: "sandbags", x: 20.3, y: 16.9 },
+              { kind: "pallet", x: 23.1, y: 13.4 }, { kind: "pallet", x: 12.9, y: 22.6 },
+              { kind: "cone", x: 13.9, y: 8.6 }, { kind: "cone", x: 20.9, y: 8.2 },
+              { kind: "cone", x: 15.1, y: 26.8 }, { kind: "cone", x: 20.9, y: 26.8 }],
+      paths: [] },
+    { name: "紙紮禮堂", short: "紙紮禮堂", gateName: "禮堂花轎門",
+      special: "紙錢堆射爆會燒成火牆",
+      spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 20.8),
+      theme: { sky0: "#2a1030", sky1: "#8a3a52", fog: [120, 70, 90], tint: [1.05, 0.8, 0.9], dark: 0.3,
+        floor0: "#8a6a72", floor1: "#5c424e", accent: "#ff6e8a", name: "紙紮禮堂",
+        mtnFar: "rgba(96,54,78,.6)", mtnNear: "rgba(58,30,50,.88)", pine: "rgba(40,24,38,.9)",
+        cloud: "rgba(230,170,190,.24)", lamp: 0.9, particle: "petal", cap: "rgba(245,220,225,", capAmt: 0.5,
+        backdrop: "paper", wallText: "紙紮禮堂 PAPER HALL", wallSub: "冥婚進行中・生人迴避",
+        patch: ["220,170,180", "70,52,58", "110,84,66", "245,225,230"], sun: ["#ffd9c4", "255,170,140", 0.042] },
+      obst: [
+        ob(3, 8, 7, 3, 2.8, [196, 120, 110], "紙紮大屋", "冥宅", "paper"),
+        ob(26, 8, 7, 3, 2.8, [170, 90, 110], "紙紮洋樓", "冥宅", "paper"),
+        ob(2.5, 15, 8, 3, 2.8, [205, 140, 100], "紙紮舖", "壽衣", "paper"),
+        ob(25.5, 15, 8, 3, 2.8, [180, 80, 90], "花圈舖", "花圈", "paper"),
+        ob(6, 23, 7, 3, 2.8, [190, 110, 120], "紙紮車房", "冥車", "paper"),
+        ob(23, 23, 7, 3, 2.8, [160, 100, 130], "紙紮銀行", "冥通", "paper"),
+        ob(8, 29, 2.6, 5, 2.7, [200, 90, 80], "燈籠塔", "喜", "paper"),
+        ob(25.4, 29, 2.6, 5, 2.7, [200, 90, 80], "燈籠塔", "喜", "paper"),
+        cr(17, 11, "紙紮箱"), cr(17, 19.5, "嫁妝箱"), cr(5, 27, "紙錢箱"), cr(29, 27, "紙錢箱")
+      ],
+      barrels: [xp("josspaper", 11.8, 12.8), xp("josspaper", 24.2, 12.8), xp("barrel", 14.6, 20.5),
+                xp("gas", 21.4, 20.5), xp("powder", 18, 32.8)],
+      pickups: [{ x: 18, y: 14.2, label: "紅毯中央" }, { x: 4.2, y: 20.8, label: "西禮堂" },
+                { x: 31.8, y: 20.8, label: "東禮堂" }],
+      decor: [{ kind: "lantern", x: 13.5, y: 13.5 }, { kind: "lantern", x: 22.5, y: 13.5 },
+              { kind: "lantern", x: 13.5, y: 21.5 }, { kind: "lantern", x: 22.5, y: 21.5 },
+              { kind: "lantern", x: 13.5, y: 28 }, { kind: "lantern", x: 22.5, y: 28 },
+              { kind: "lantern", x: 2.3, y: 33.7 }, { kind: "lantern", x: 33.7, y: 33.7 },
+              { kind: "pallet", x: 6, y: 20.8 }, { kind: "pallet", x: 30, y: 20.8 }],
+      paths: [[18, 1, 18, 35, 3.4, "rgba(190,30,50,.38)"], [2, 20.8, 34, 20.8, 2.2, "rgba(255,190,160,.12)"]] },
+    { name: "歐洲教堂", short: "歐洲教堂", gateName: "教堂正門",
+      special: "吊燈射跌砸全場，毒桶爆開毒霧",
+      spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 20.5),
+      theme: { sky0: "#101a14", sky1: "#3d5548", fog: [74, 96, 84], tint: [0.85, 1, 0.9], dark: 0.36,
+        floor0: "#5c6a5e", floor1: "#39463c", accent: "#57d8a0", name: "歐洲教堂",
+        mtnFar: "rgba(52,74,62,.6)", mtnNear: "rgba(30,46,38,.88)", pine: "rgba(18,34,26,.92)",
+        cloud: "rgba(180,215,195,.2)", lamp: 0.85, particle: "spore", cap: "rgba(150,180,150,", capAmt: 0.55,
+        backdrop: "church", wallText: "歐洲教堂 PLAGUE CHAPEL", wallSub: "墓園重地・閒人免進",
+        patch: ["120,170,140", "44,52,46", "84,76,56", "170,195,170"], sun: ["#dff5d8", "160,230,180", 0.036] },
+      obst: [
+        ob(10, 12, 2.6, 10, 2.9, [96, 104, 100], "石棺排", "RIP", "stone"),
+        ob(23.4, 12, 2.6, 10, 2.9, [88, 98, 94], "石棺排", "RIP", "stone"),
+        ob(3, 24, 7, 2.6, 3, [104, 100, 92], "小教堂", "CHAPEL", "stone"),
+        ob(26, 24, 7, 2.6, 3, [92, 96, 90], "停屍間", "MORGUE", "stone"),
+        ob(3, 8, 7, 2.6, 2.8, [100, 94, 84], "墓園倉", "CRYPT", "stone"),
+        ob(26, 8, 7, 2.6, 2.8, [90, 100, 92], "修士宿舍", "MONK", "stone"),
+        ob(16.7, 26, 2.6, 5, 3.1, [110, 104, 96], "祭壇背牆", "ALTAR", "stone"),
+        cr(17, 17, "聖水箱"), cr(5.5, 17, "蠟燭箱"), cr(28.5, 17, "蠟燭箱"), cr(14.2, 6, "聖經箱")
+      ],
+      barrels: [xp("chandelier", 18, 22.8), xp("poison", 8.8, 19.5), xp("poison", 27.2, 19.5),
+                xp("barrel", 13.8, 10.2), xp("gas", 22.2, 10.2)],
+      pickups: [{ x: 18, y: 20.5, label: "教堂中殿" }, { x: 4.2, y: 20.5, label: "西墓園" },
+                { x: 31.8, y: 20.5, label: "東墓園" }],
+      decor: [{ kind: "cross", x: 7, y: 14.5 }, { kind: "cross", x: 29, y: 14.5 },
+              { kind: "cross", x: 7, y: 21 }, { kind: "cross", x: 29, y: 21 },
+              { kind: "cross", x: 14.5, y: 29.5 }, { kind: "cross", x: 21.5, y: 29.5 },
+              { kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
+              { kind: "sandbags", x: 15.7, y: 14 }, { kind: "sandbags", x: 20.3, y: 14 }],
+      paths: [[18, 1, 18, 35, 4, "rgba(210,220,200,.10)"], [2, 20.5, 34, 20.5, 2.6, "rgba(210,220,200,.08)"]] },
+    { name: "竹林義莊", short: "竹林義莊", gateName: "義莊山門",
+      special: "爆竹籠射爆可以打斷趕屍匠召喚",
+      spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 18),
+      theme: { sky0: "#08181c", sky1: "#1f4a44", fog: [36, 74, 70], tint: [0.8, 1.02, 0.95], dark: 0.38,
+        floor0: "#4a5c48", floor1: "#2e3d30", accent: "#7fe8b0", name: "竹林義莊",
+        mtnFar: "rgba(34,70,62,.6)", mtnNear: "rgba(18,44,40,.9)", pine: "rgba(12,38,30,.94)",
+        cloud: "rgba(160,220,200,.16)", lamp: 0.8, particle: "firefly", cap: "rgba(160,200,160,", capAmt: 0.5,
+        backdrop: "bamboo", wallText: "竹林義莊 YI ZHUANG", wallSub: "趕屍重地・生人迴避",
+        patch: ["110,170,140", "52,58,44", "96,80,54", "180,210,180"], sun: ["#e6ffd9", "170,255,190", 0.032] },
+      obst: [
+        ob(4, 9, 6, 2.4, 2.6, [96, 70, 44], "棺材排", "義莊", "wood"),
+        ob(26, 9, 6, 2.4, 2.6, [88, 64, 42], "棺材排", "義莊", "wood"),
+        ob(12, 13, 2.4, 7, 2.7, [104, 76, 48], "棺架", "停屍", "wood"),
+        ob(21.6, 13, 2.4, 7, 2.7, [96, 72, 46], "棺架", "停屍", "wood"),
+        ob(4, 20, 2.4, 7, 2.6, [70, 96, 58], "竹棚", "竹", "wood"),
+        ob(29.6, 20, 2.4, 7, 2.6, [66, 92, 56], "竹棚", "竹", "wood"),
+        ob(10, 24, 6, 2.4, 2.6, [100, 72, 44], "停屍台", "義莊", "wood"),
+        ob(20, 24, 6, 2.4, 2.6, [92, 68, 42], "停屍台", "義莊", "wood"),
+        ob(15, 29, 6, 2.4, 2.9, [110, 80, 50], "義莊正堂", "義莊", "wood"),
+        cr(17, 10, "香燭箱"), cr(6.5, 16, "紙錢箱"), cr(27.5, 16, "紙錢箱"), cr(17, 20.5, "銅鈴箱")
+      ],
+      barrels: [xp("cage", 16, 15.8), xp("cage", 18, 28.2), xp("barrel", 8.8, 22.8),
+                xp("gas", 27.2, 22.8), xp("powder", 23.2, 28.2)],
+      pickups: [{ x: 18, y: 18.6, label: "義莊天井" }, { x: 8.8, y: 18.6, label: "竹林西徑" },
+                { x: 27.2, y: 18.6, label: "竹林東徑" }],
+      decor: [{ kind: "bamboo", x: 8.8, y: 12 }, { kind: "bamboo", x: 27.2, y: 12 },
+              { kind: "bamboo", x: 8.8, y: 28.5 }, { kind: "bamboo", x: 27.2, y: 28.5 },
+              { kind: "bamboo", x: 2.2, y: 18 }, { kind: "bamboo", x: 33.8, y: 18 },
+              { kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
+              { kind: "lantern", x: 13.6, y: 32.6 }, { kind: "lantern", x: 22.4, y: 32.6 }],
+      paths: [[18, 1, 18, 35, 2.6, "rgba(190,170,120,.14)"], [2, 18.6, 34, 18.6, 2.2, "rgba(190,170,120,.10)"]] },
+    { name: "八卦祭壇", short: "八卦祭壇", gateName: "祭壇山門",
+      special: "煉丹爐射爆大爆炸加火牆",
+      spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 22.5),
+      theme: { sky0: "#160608", sky1: "#5c1c10", fog: [96, 52, 40], tint: [1.08, 0.78, 0.66], dark: 0.42,
+        floor0: "#5e4a42", floor1: "#382a26", accent: "#ffb020", name: "八卦祭壇",
+        mtnFar: "rgba(84,44,40,.65)", mtnNear: "rgba(48,24,24,.9)", pine: "rgba(24,18,18,.92)",
+        cloud: "rgba(200,130,100,.2)", lamp: 1, particle: "ember", cap: "rgba(200,190,180,", capAmt: 0.45,
+        backdrop: "temple", wallText: "八卦祭壇 BAGUA ALTAR", wallSub: "法壇重地・閒人免進",
+        patch: ["200,140,90", "48,38,34", "110,84,58", "215,200,185"], sun: ["#ff9a5e", "255,120,60", 0.05] },
+      obst: [
+        ob(14, 16, 8, 6, 3, [64, 48, 44], "八卦雷壇", "雷壇", "altar"),
+        ob(8, 11, 2.6, 2.6, 2.9, [92, 64, 40], "符柱", "符", "altar"),
+        ob(25.4, 11, 2.6, 2.6, 2.9, [92, 64, 40], "符柱", "符", "altar"),
+        ob(8, 24.4, 2.6, 2.6, 2.9, [92, 64, 40], "符柱", "符", "altar"),
+        ob(25.4, 24.4, 2.6, 2.6, 2.9, [92, 64, 40], "符柱", "符", "altar"),
+        ob(3, 17, 6, 2.6, 2.8, [104, 62, 48], "道觀廂房", "道觀", "brick"),
+        ob(27, 17, 6, 2.6, 2.8, [104, 62, 48], "道觀廂房", "道觀", "brick"),
+        ob(12, 30, 12, 2.4, 3.1, [88, 54, 44], "三清殿", "三清", "brick"),
+        ob(5, 5.5, 7, 2.4, 2.6, [96, 70, 44], "香燭倉", "香燭", "wood"),
+        ob(24, 5.5, 7, 2.4, 2.6, [90, 66, 42], "法器倉", "法器", "wood"),
+        cr(17, 12.5, "供品箱"), cr(17, 23.8, "供品箱"), cr(5.5, 12, "符紙箱"), cr(28.5, 12, "符紙箱")
+      ],
+      barrels: [xp("furnace", 11.8, 19), xp("furnace", 24.2, 19), xp("gas", 15.2, 13.6),
+                xp("gas", 20.8, 13.6), xp("powder", 18, 28.6)],
+      pickups: [{ x: 18, y: 10.8, label: "祭壇南階" }, { x: 4.2, y: 22.5, label: "西廂房前" },
+                { x: 31.8, y: 22.5, label: "東廂房前" }],
+      decor: [{ kind: "banner", x: 11, y: 14.5 }, { kind: "banner", x: 25, y: 14.5 },
+              { kind: "banner", x: 11, y: 23.5 }, { kind: "banner", x: 25, y: 23.5 },
+              { kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
+              { kind: "sandbags", x: 15.7, y: 10.5 }, { kind: "sandbags", x: 20.3, y: 10.5 },
+              { kind: "sign", x: 10, y: 33.6 }, { kind: "sign", x: 26, y: 33.6 }],
+      paths: [[18, 1, 18, 35, 3.4, "rgba(220,170,60,.14)"], [2, 19, 34, 19, 2.6, "rgba(220,170,60,.10)"]],
+      ring: { x: 18, y: 19, r: 7.6 } }
   ];
-  var MAP_THEMES = [
-    { sky0: "#5d8fb8", sky1: "#d7e7ef", fog: [198, 218, 232], tint: [1, 1, 1], dark: 0,
-      snow0: "#dfeaf2", snow1: "#a9c2d4", accent: "#2e9e1e", name: "雪地貨櫃場・清晨",
-      mtnFar: "rgba(150,180,205,.55)", mtnNear: "rgba(96,128,156,.75)",
-      pine: "rgba(38,74,72,.85)", cloud: "rgba(255,255,255,.26)", lamp: 0.25 },
-    { sky0: "#241640", sky1: "#7a4a72", fog: [120, 96, 150], tint: [0.82, 0.74, 1.05], dark: 0.3,
-      snow0: "#b7a6cc", snow1: "#77648f", accent: "#c48dff", name: "雪地貨櫃場・黃昏",
-      mtnFar: "rgba(96,74,130,.6)", mtnNear: "rgba(58,42,88,.85)",
-      pine: "rgba(24,36,54,.9)", cloud: "rgba(214,178,220,.28)", lamp: 0.85 },
-    { sky0: "#120608", sky1: "#521a10", fog: [96, 52, 44], tint: [1.08, 0.72, 0.62], dark: 0.44,
-      snow0: "#c4a08e", snow1: "#75544a", accent: "#ff6e50", name: "雪地貨櫃場・血夜",
-      mtnFar: "rgba(84,44,40,.65)", mtnNear: "rgba(48,24,24,.9)",
-      pine: "rgba(20,22,26,.92)", cloud: "rgba(160,96,80,.22)", lamp: 1 }
-  ];
-  function mapTheme() { return MAP_THEMES[Math.min(2, Math.floor(((wave || 1) - 1) / 2))]; } // dawn/dusk/blood-night by difficulty tier
+  var curMapIdx = 0, curMap = MAPS[0];
+  var MAP_OBST = MAP_WALLS.concat(curMap.obst);
+  var MAP_GATES = curMap.gates;
+  function mapTheme() { return curMap.theme; }
   function setupMapStage() {
-    player.x = 18; player.y = 3.2; player.vx = player.vy = 0; player.speed = 0;
+    var prevMapIdx = curMapIdx;
+    curMapIdx = (clamp(wave || 1, 1, 99) - 1) % 6; // endless cycles the maps
+    if (curMapIdx !== prevMapIdx) clearTexCache(); // only current map's textures stay
+    curMap = MAPS[curMapIdx];
+    MAP_OBST = MAP_WALLS.concat(curMap.obst);
+    MAP_GATES = curMap.gates;
+    player.x = curMap.spawn.x; player.y = curMap.spawn.y;
+    player.vx = player.vy = 0; player.speed = 0;
     player.sprinting = false; player.fovK = 1; player.strafeRoll = 0; player.latSpeed = 0;
     ground.forward = 0;
-    look.yaw = lookT.yaw = 0; look.pitch = lookT.pitch = 0; look.roll = lookT.roll = 0;
+    look.yaw = lookT.yaw = curMap.spawn.yaw; look.pitch = lookT.pitch = 0; look.roll = lookT.roll = 0;
     dragOffset.yaw = dragOffset.pitch = 0;
     if (gyroOn) gyroBase = null;
-    portals = [];
-    barrels = [
-      { x: 12.2, y: 12.6, hp: 20 }, { x: 23.8, y: 12.6, hp: 20 },
-      { x: 18, y: 24.6, hp: 20 }, { x: 7, y: 22.6, hp: 20 }, { x: 29, y: 22.6, hp: 20 }
-    ];
-    // reward points: centre platform / west alley shield / east alley supply
-    mapPickups = [
-      { x: 18, y: 19, kind: wave % 2 === 1 ? "grenade" : "dmg", label: "中央高台", t: 0, taken: 0 },
-      { x: 4.2, y: 19, kind: "heal", label: "西巷", t: 0, taken: 0 },
-      { x: 31.8, y: 19, kind: wave % 2 === 1 ? "ammo" : "freeze", label: "東巷", t: 0, taken: 0 }
-    ];
+    portals = []; mapZones = [];
+    barrels = curMap.barrels.map(function (b) { return xp(b.kind, b.x, b.y); });
+    mapPickups = curMap.pickups.map(function (pk, i) {
+      return { x: pk.x, y: pk.y, label: pk.label, t: 0, taken: 0,
+               kind: i === 1 ? "heal" : i === 0 ? (wave % 2 === 1 ? "grenade" : "dmg")
+                                             : (wave % 2 === 1 ? "ammo" : "freeze") };
+    });
+    buildFlowGrid(); flowT = 0; computeFlow();
+  }
+  // BFS flow field from the player over a 0.5 m grid: zombies route round
+  // cover on any of the six layouts instead of grinding on a container
+  var FLOW_N = 72, flowBlocked = null, flowDist = null, flowT = 0;
+  function buildFlowGrid() {
+    flowBlocked = new Uint8Array(FLOW_N * FLOW_N);
+    for (var gy = 0; gy < FLOW_N; gy++)
+      for (var gx = 0; gx < FLOW_N; gx++)
+        flowBlocked[gy * FLOW_N + gx] =
+          mapCollide((gx + 0.5) * 0.5, (gy + 0.5) * 0.5, 0.36) ? 1 : 0;
+  }
+  function computeFlow() {
+    if (!flowBlocked) buildFlowGrid();
+    flowDist = new Int16Array(FLOW_N * FLOW_N).fill(-1);
+    var sx = clamp(Math.floor(player.x / 0.5), 0, FLOW_N - 1);
+    var sy = clamp(Math.floor(player.y / 0.5), 0, FLOW_N - 1);
+    if (flowBlocked[sy * FLOW_N + sx]) { // nudge to nearest open cell
+      outer: for (var r = 1; r < 8; r++)
+        for (var dy = -r; dy <= r; dy++)
+          for (var dx = -r; dx <= r; dx++) {
+            var nx = sx + dx, ny = sy + dy;
+            if (nx < 0 || ny < 0 || nx >= FLOW_N || ny >= FLOW_N) continue;
+            if (!flowBlocked[ny * FLOW_N + nx]) { sx = nx; sy = ny; break outer; }
+          }
+    }
+    var queue = [sy * FLOW_N + sx];
+    flowDist[queue[0]] = 0;
+    for (var qi = 0; qi < queue.length; qi++) {
+      var cur = queue[qi], cx = cur % FLOW_N, cy = (cur / FLOW_N) | 0;
+      var nd = flowDist[cur] + 1;
+      var nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (var k = 0; k < 4; k++) {
+        var ax = cx + nb[k][0], ay = cy + nb[k][1];
+        if (ax < 0 || ay < 0 || ax >= FLOW_N || ay >= FLOW_N) continue;
+        var ai = ay * FLOW_N + ax;
+        if (flowBlocked[ai] || flowDist[ai] >= 0) continue;
+        flowDist[ai] = nd; queue.push(ai);
+      }
+    }
+  }
+  function flowDir(mx, my) {
+    if (!flowDist) return null;
+    var cx = clamp(Math.floor(mx / 0.5), 0, FLOW_N - 1);
+    var cy = clamp(Math.floor(my / 0.5), 0, FLOW_N - 1);
+    var best = flowDist[cy * FLOW_N + cx], bx = -1, by = -1;
+    for (var dy = -1; dy <= 1; dy++)
+      for (var dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        var ax = cx + dx, ay = cy + dy;
+        if (ax < 0 || ay < 0 || ax >= FLOW_N || ay >= FLOW_N) continue;
+        var d = flowDist[ay * FLOW_N + ax];
+        if (d >= 0 && (best < 0 || d < best)) { best = d; bx = ax; by = ay; }
+      }
+    if (bx < 0) return null;
+    var tx = (bx + 0.5) * 0.5 - mx, ty = (by + 0.5) * 0.5 - my;
+    var tl = Math.hypot(tx, ty) || 1;
+    return { x: tx / tl, y: ty / tl };
   }
   // circular actor vs AABB: corners round off instead of catching, so
   // running diagonally past a container corner glides round it
@@ -1421,25 +1704,47 @@
     o[kx] = clamp(o[kx], 0.55, MAP_SIZE - 0.55);
     o[ky] = clamp(o[ky], 0.55, MAP_SIZE - 0.55);
   }
-  function segHitsBox(x1, y1, x2, y2, o) {
+  // segment vs AABB footprint: returns the [t0,t1] interval inside the
+  // box (trimmed at both ends so the shooter's / target's own adjacent
+  // cover does not self-block), or null when the segment misses
+  function segBoxInterval(x1, y1, x2, y2, o) {
     var dx = x2 - x1, dy = y2 - y1, t0 = 0.02, t1 = 0.98;
     var p = [-dx, dx, -dy, dy];
     var q = [x1 - o.x, o.x + o.w - x1, y1 - o.y, o.y + o.d - y1];
     for (var i = 0; i < 4; i++) {
-      if (Math.abs(p[i]) < 1e-9) { if (q[i] < 0) return false; }
+      if (Math.abs(p[i]) < 1e-9) { if (q[i] < 0) return null; }
       else {
         var t = q[i] / p[i];
-        if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
-        else { if (t < t0) return false; if (t < t1) t1 = t; }
+        if (p[i] < 0) { if (t > t1) return null; if (t > t0) t0 = t; }
+        else { if (t < t0) return null; if (t < t1) t1 = t; }
       }
     }
-    return t0 <= t1;
+    return t0 <= t1 ? [t0, t1] : null;
   }
+  function segHitsBox(x1, y1, x2, y2, o) {
+    return !!segBoxInterval(x1, y1, x2, y2, o);
+  }
+  // ground-level LOS for blasts / zombie AI: only tall cover blocks
   function losBlocked(x1, y1, x2, y2) {
     for (var i = 0; i < MAP_OBST.length; i++) {
       var o = MAP_OBST[i];
-      if (o.h < 1.6) continue; // half cover: you shoot over the crates
+      if (o.h < 1.6) continue; // half cover: blasts and sight pass over crates
       if (segHitsBox(x1, y1, x2, y2, o)) return true;
+    }
+    return false;
+  }
+  // bullet LOS in 3D: the ray runs from height h1 to h2; a box blocks it
+  // when the ray is below the box top anywhere inside its footprint.
+  // Head over a crate = clear; body behind the same crate = blocked;
+  // a shot over a near crate down into a far body = clear, exactly as
+  // the clipped sprite shows it.
+  function losBlockedH(x1, y1, h1, x2, y2, h2) {
+    for (var i = 0; i < MAP_OBST.length; i++) {
+      var o = MAP_OBST[i];
+      var iv = segBoxInterval(x1, y1, x2, y2, o);
+      if (!iv) continue;
+      var ha = lerp(h1, h2, iv[0]), hb = lerp(h1, h2, iv[1]);
+      if (Math.min(ha, hb) < o.h - 0.02) return true;
     }
     return false;
   }
@@ -1577,8 +1882,8 @@
     z.summonT = st.summonT;
     z.abilityT = 2.4; z.bossPhase = 1; z.shieldUp = st.bossKind === 2;
     z.shieldT = 4; z.casting = 0; z.castT = 5; z.hinted = false;
-    if (mapMode) { // the boss always makes its entrance at the north gate
-      z.mx = 18; z.my = 34.2;
+    if (mapMode) { // the boss makes its entrance at this map's north gate
+      z.mx = curMap.bossGate.x; z.my = curMap.bossGate.y;
       portals.push({ x: z.mx, y: z.my, t: 0, boss: true });
       syncMapZombie(z);
     }
@@ -1704,7 +2009,7 @@
       var pm = projMap(z.mx, z.my, 0);
       var mh = Math.min(focalPx() * PERSON_H * t.scale * (z.sizeVar || 1) / pm.zcam, H * 1.7);
       return {
-        groundY: pm.y, height: mh, cx: pm.x, Z: pm.dist, rel: pm.rel,
+        groundY: pm.y, height: mh, cx: pm.x, Z: pm.dist, rel: pm.rel, zcam: pm.zcam,
         cy: pm.y - mh * 0.5,
         rx: mh * 0.19 * t.wide, ry: mh * 0.5,
         headX: pm.x, headY: pm.y - mh * headFrac(z), headR: mh * 0.082
@@ -1795,7 +2100,7 @@
     if (kills % 5 === 0 && state === "playing") { // kill-count reward
       if (grenades < 3) {
         grenades++; sfx("reward"); buzz(80);
-        toast("擊倒 " + kills + " 隻獎勵：手榴彈 +1！撳 AIM 上面個掣，準星對住邊度掟邊度");
+        toast("擊倒 " + kills + " 隻獎勵：手榴彈 +1！撳 FIRE 隔籬個掣，準星對住邊度掟邊度");
         floater(W / 2, H * 0.34, "手榴彈 +1", "#ffd95e");
       } else { score += 300; toast("手榴彈滿咗（3 粒），獎勵改為分數 +300"); }
     }
@@ -1837,7 +2142,7 @@
     if (mapMode && typeof pu.mx === "number") {
       var pm2 = projMap(pu.mx, pu.my, 0.95);
       return { x: pm2.x, y: pm2.y - Math.sin(timeAlive * 3.2 + pu.born * 5) * 9,
-               r: clamp(focalPx() * 0.17 / pm2.zcam, 13, 36), rel: pm2.rel, dist: pm2.dist };
+               r: clamp(focalPx() * 0.17 / pm2.zcam, 13, 36), rel: pm2.rel, dist: pm2.dist, zcam: pm2.zcam };
     }
     var p = projB(pu.bearing, 0.95, distOf(pu));
     var g = groundParams();
@@ -1845,12 +2150,20 @@
              r: clamp(g.focal * 0.17 / p.zcam, 15, 36), rel: p.rel };
   }
   function findPickup() {
+    var best = -1, bestDist = 1e9;
     for (var i = 0; i < powerups.length; i++) {
       var pp = puPos(powerups[i]);
       if (Math.abs(pp.rel) > 1.35) continue;
-      if (Math.hypot(aim.x - pp.x, aim.y - pp.y) < pp.r + 26) return i;
+      if (Math.hypot(aim.x - pp.x, aim.y - pp.y) >= pp.r + 26) continue;
+      // the orb floats at 0.95 m: cover taller than the bullet's path to
+      // that height blocks the collecting shot, a crate in front does not
+      if (mapMode && typeof powerups[i].mx === "number" &&
+          losBlockedH(player.x, player.y, CAM_H, powerups[i].mx, powerups[i].my, 0.95))
+        continue;
+      var d = mapMode && typeof pp.dist === "number" ? pp.dist : distOf(powerups[i]);
+      if (d < bestDist) { bestDist = d; best = i; } // nearest orb takes the bullet
     }
-    return -1;
+    return best;
   }
   function applyPowerup(type) {
     var info = PU_TYPES[type];
@@ -1866,7 +2179,7 @@
     if (pi < 0) return false;
     // a zombie standing in front of the orb takes the bullet instead
     if (mapMode) {
-      if (losBlocked(player.x, player.y, powerups[pi].mx, powerups[pi].my)) return false;
+      if (losBlockedH(player.x, player.y, CAM_H, powerups[pi].mx, powerups[pi].my, 0.95)) return false;
       if (hit.idx >= 0 && puPos(powerups[pi]).dist > zombies[hit.idx].mapDist + 0.5) return false;
     } else if (hit.idx >= 0 && powerups[pi].depth < zombies[hit.idx].depth - 0.02) return false;
     var pu = powerups.splice(pi, 1)[0];
@@ -1924,21 +2237,66 @@
   }
 
   // ---------- shooting ----------
+  // Is the bullet's actual crosshair segment clear to the hit point?
+  // The hit point sits on the target plane at the crosshair's lateral
+  // offset from the body axis (clamped to the body edge for aim assist)
+  // and at targetH metres up: head height for a headshot, the height
+  // the crosshair crosses the body plane for a body shot.
+  function bulletPointClear(px, g, tx, ty, targetH) {
+    var dx = tx - player.x, dy = ty - player.y, d = Math.hypot(dx, dy) || 1;
+    var lat = clamp((px - g.cx) * g.zcam / focalPx(),
+                    -g.rx * g.zcam / focalPx(), g.rx * g.zcam / focalPx());
+    // right vector of the player->target direction
+    var hx = tx + dy / d * lat, hy = ty - dx / d * lat;
+    return !losBlockedH(player.x, player.y, CAM_H, hx, hy, targetH);
+  }
   function findTargetAt(px, py) {
     var best = -1, bestScore = 1e9, bestHead = false;
+    var bestDist = 1e9, bestSolid = false;
     for (var i = 0; i < zombies.length; i++) {
       var z = zombies[i], g = zGeom(z);
       if (Math.abs(g.rel) > 1.35) continue;
-      if (mapMode && losBlocked(player.x, player.y, z.mx, z.my)) continue; // container in the way
       var headDist = Math.hypot(px - g.headX, py - g.headY);
       var head = headDist < Math.max(g.headR * 1.7, mapMode ? 11 : 27);
       var axisY = clamp(py, g.headY, g.groundY);
       var axisDist = Math.hypot(px - g.cx, py - axisY);
       var assist = clamp(g.height * 0.1, mapMode ? 9 : 26, 64);
-      if (head || axisDist < g.rx + assist * 0.55) {
-        var sc = (head ? headDist / Math.max(g.headR * 1.7, 27) * 0.6
-                       : axisDist / (g.rx + assist * 0.55)) - z.depth * 0.18;
-        if (sc < bestScore) { bestScore = sc; best = i; bestHead = head; }
+      if (!head && axisDist >= g.rx + assist * 0.55) continue;
+      if (mapMode) {
+        // head and body have separate LOS: a head peeking over a crate
+        // or round a container corner is shootable, the covered body
+        // behind the same cover is not (and vice versa)
+        var headH = PERSON_H * TYPES[z.type].scale * (z.sizeVar || 1) * headFrac(z);
+        var bodyH = clamp(CAM_H - (py - mapHorizon()) * g.zcam / focalPx(),
+                          0.12, Math.max(headH - 0.18, 0.2));
+        if (head) {
+          if (!bulletPointClear(px, g, z.mx, z.my, headH)) {
+            // head covered but the crosshair segment still reaches the
+            // visible body: downgrade to a body hit, never a free headshot
+            if (axisDist < g.rx + assist * 0.55 &&
+                bulletPointClear(px, g, z.mx, z.my, bodyH)) head = false;
+            else continue;
+          }
+        } else if (!bulletPointClear(px, g, z.mx, z.my, bodyH)) continue;
+      }
+      var dist = mapMode ? z.mapDist : distOf(z);
+      // solid = the crosshair segment really intersects head/body;
+      // fringe = aim-assist only. Among solid hits the NEAREST zombie
+      // takes the bullet (it is physically in front); fringe hits only
+      // count when nothing solid is under the crosshair.
+      var solid = head ? headDist < Math.max(g.headR * 1.45, mapMode ? 9 : 22)
+                       : axisDist < g.rx + assist * 0.18;
+      var sc = head ? headDist / Math.max(g.headR * 1.7, 27) * 0.6
+                    : axisDist / (g.rx + assist * 0.55);
+      var take = false;
+      if (best < 0 || (solid && !bestSolid)) take = true;
+      else if (solid === bestSolid)
+        take = solid ? (dist < bestDist - 0.05 ||
+                        (dist < bestDist + 0.05 && sc < bestScore))
+                     : sc < bestScore;
+      if (take) {
+        best = i; bestHead = head; bestDist = dist;
+        bestScore = sc; bestSolid = solid;
       }
     }
     return { idx: best, head: bestHead };
@@ -2224,6 +2582,10 @@
     splats.push({ bearing: gr.bearing, Z: lerp(Z_FAR, Z_ATK, clamp(gr.depth, 0, 1)),
       mx: gr.mx, my: gr.my, r: 0.62, t: 0, color: "#120d09" }); // scorched floor
     if (splats.length > 22) splats.shift();
+    var blastR = gr.radius || 3.4;
+    if (mapMode && gr.zone && typeof gr.mx === "number")
+      mapZones.push({ x: gr.mx, y: gr.my, r: gr.zone.r, type: gr.zone.type,
+                      dur: gr.zone.dur, dps: gr.zone.dps, t: 0 });
     var hitCount = 0, killCount = 0;
     for (i = zombies.length - 1; i >= 0; i--) {
       if (state !== "playing" || i >= zombies.length) break;
@@ -2231,17 +2593,23 @@
       var closeness;
       if (mapMode && typeof gr.mx === "number") {
         var md = Math.hypot(z.mx - gr.mx, z.my - gr.my);
-        if (md > 3.4) continue; // 3.4 m blast radius
-        closeness = 1 - md / 3.4;
+        if (md > blastR) continue;
+        if (md > 0.9 && losBlocked(gr.mx, gr.my, z.mx, z.my)) continue; // cover blocks blast
+        closeness = 1 - md / blastR;
       } else {
         var bd = Math.abs(wrapPi(z.bearing - gr.bearing));
         var dd = Math.abs(z.depth - gr.depth);
         if (bd > 0.46 || dd > 0.36) continue;
         closeness = 1 - Math.max(bd / 0.46, dd / 0.36);
       }
-      var dmg = Math.round(40 + closeness * 55); // 40..95: a tight group of 2-3 goes down
+      var dmg = Math.round((40 + closeness * 55) * (gr.dmgMul || 1));
       hitCount++;
       z.hp -= dmg; z.flash = 0.25; z.stagger = Math.max(z.stagger, 0.65);
+      if (gr.stun) { z.stunT = Math.max(z.stunT || 0, gr.stun); z.charging = 0; }
+      if (gr.interrupt && z.type === 3 && z.bossKind === 4) {
+        z.summonT = Math.max(z.summonT, 9);
+        toast("爆竹籠打斷趕屍匠搖鈴召喚！");
+      }
       var side = wrapPi(z.bearing - gr.bearing);
       z.hitTilt = (side >= 0 ? 1 : -1) * 0.32;
       z.blastDir = side === 0 ? (Math.random() < 0.5 ? -1 : 1) : (side > 0 ? 1 : -1);
@@ -2255,8 +2623,20 @@
       floater(clamp(gz.cx, 40, W - 40), clamp(gz.cy, 80, H - 80), "-" + dmg, "#ffb020");
       if (z.hp <= 0) { killCount++; killZombie(z, i, false); }
     }
-    if (killCount >= 2) { banner("手榴彈一炸冧 " + killCount + " 隻！"); score += killCount * 50; }
-    else if (hitCount === 0) toast("炸咗個空位：準星對正喪屍先掟，中得準啲");
+    // chain reaction: nearby dangerous items cook off a beat later
+    if (mapMode && typeof gr.mx === "number") {
+      barrels.forEach(function (b, bi) {
+        if (b.dead > 0) return;
+        var bd2 = Math.hypot(b.x - gr.mx, b.y - gr.my);
+        if (bd2 > blastR + 0.45) return;
+        if (bd2 > 1.2 && losBlocked(gr.mx, gr.my, b.x, b.y)) return;
+        setTimeout(function () {
+          if (state === "playing" && mapMode) explodeBarrel(bi);
+        }, 170);
+      });
+    }
+    if (killCount >= 2) { banner("一炸冧 " + killCount + " 隻！"); score += killCount * 50; }
+    else if (hitCount === 0 && !gr.srcKind) toast("炸咗個空位：準星對正喪屍先掟，中得準啲");
     syncHud();
   }
   function drawBlasts() {
@@ -2341,14 +2721,189 @@
     var hit = rayHit(Math.atan2(dx, dy));
     return !!(hit && hit.t < dist - 0.35);
   }
+  // Unified multi-layer occlusion: the raycaster records the nearest
+  // 3 wall layers (depth + top/bottom) for EVERY screen column — even
+  // on low fx, which widens the columns instead of dropping a layer —
+  // so a
+  // half-cover crate in front of a tall container in front of a zombie
+  // occludes correctly at each height — the old single-layer record
+  // let the zombie show through the container above the crate. Anything
+  // drawn in the yard (zombie sprite, nameplate, HP bar, weak-point
+  // ring, props, pickups, lock-on box) is clipped column-by-column
+  // against the UNION of nearer layers' spans. Fully behind cover =
+  // not drawn at all; peeking round a corner or over a crate = only
+  // the visible part shows. Column/layer objects are pooled and reused
+  // every frame: no per-frame allocation in the raycast or the clip.
+  function ensureWallCols(count) {
+    if (wallCols && wallCols.length === count) return;
+    wallCols = [];
+    for (var i = 0; i < count; i++)
+      wallCols.push({ n: 0, layers: [{}, {}, {}] });
+  }
+  // scratch interval buffers (max 3 blocked, max 4 visible per column)
+  var _ivTop = [0, 0, 0], _ivBot = [0, 0, 0];
+  var _visTop = [0, 0, 0, 0], _visBot = [0, 0, 0, 0];
+  // merged blocked spans of layers nearer than zcam, sorted by top;
+  // returns the merged count, spans left in _ivTop/_ivBot
+  function blockedIntervals(col, zcam) {
+    var n = 0, li, layer;
+    for (li = 0; li < col.n; li++) {
+      layer = col.layers[li];
+      if (layer.d >= zcam - 0.15) break; // layers are nearest-first
+      _ivTop[n] = layer.top; _ivBot[n] = layer.bot; n++;
+    }
+    for (var a = 1; a < n; a++) { // insertion sort by top (n <= 3)
+      var tt = _ivTop[a], tb = _ivBot[a], b = a - 1;
+      while (b >= 0 && _ivTop[b] > tt) {
+        _ivTop[b + 1] = _ivTop[b]; _ivBot[b + 1] = _ivBot[b]; b--;
+      }
+      _ivTop[b + 1] = tt; _ivBot[b + 1] = tb;
+    }
+    var m = 0;
+    for (var c = 0; c < n; c++) {
+      if (m > 0 && _ivTop[c] <= _ivBot[m - 1]) {
+        if (_ivBot[c] > _ivBot[m - 1]) _ivBot[m - 1] = _ivBot[c];
+      } else { _ivTop[m] = _ivTop[c]; _ivBot[m] = _ivBot[c]; m++; }
+    }
+    return m;
+  }
+  // visible spans = complement of the blocked union; count returned,
+  // spans left in _visTop/_visBot
+  function colVisible(col, zcam) {
+    var bn = blockedIntervals(col, zcam), vn = 0, cur = -60;
+    for (var i = 0; i < bn; i++) {
+      if (_ivTop[i] > cur && cur < H + 60) {
+        _visTop[vn] = cur; _visBot[vn] = Math.min(_ivTop[i], H + 60); vn++;
+      }
+      if (_ivBot[i] > cur) cur = _ivBot[i];
+      if (cur >= H + 60) break;
+    }
+    if (cur < H + 60) { _visTop[vn] = cur; _visBot[vn] = H + 60; vn++; }
+    return vn;
+  }
+  function wallVis(cx, halfW, yTop, yBot, zcam) {
+    if (!mapMode || !wallCols) return 1;
+    var anyClear = false, anyBlock = false;
+    var i0 = Math.max(0, Math.floor((cx - halfW) / wallStep));
+    var i1 = Math.min(wallCols.length - 1, Math.floor((cx + halfW) / wallStep));
+    for (var i = i0; i <= i1; i++) {
+      var col = wallCols[i];
+      if (!col || !col.n) { anyClear = true; continue; }
+      var bn = blockedIntervals(col, zcam), cur = yTop;
+      for (var j = 0; j < bn; j++) {
+        if (_ivBot[j] <= yTop || _ivTop[j] >= yBot) continue;
+        anyBlock = true;
+        if (_ivTop[j] > cur) anyClear = true; // visible gap above this layer
+        if (_ivBot[j] > cur) cur = Math.min(_ivBot[j], yBot);
+      }
+      if (cur < yBot) anyClear = true;
+      if (anyClear && anyBlock) return 2;
+    }
+    return anyClear ? (anyBlock ? 2 : 1) : 0;
+  }
+  // caller has done ctx.save(). screenSpace=true when drawing after the
+  // zoom transform was restored (lock-on box): wall columns are in
+  // pre-zoom world coords, so map the clip rects through the same zoom.
+  function applyWallClip(zcam, screenSpace) {
+    if (!wallCols) return;
+    var zoomed = screenSpace && zoom > 1;
+    ctx.beginPath();
+    var runX = 0, runN = -1, runTop = [0, 0, 0, 0], runBot = [0, 0, 0, 0];
+    function flush(endX) {
+      if (runN < 0) return;
+      var sx = zoomed ? aim.x + (runX - aim.x) * zoom : runX;
+      var sw = (endX - runX) * (zoomed ? zoom : 1);
+      for (var i = 0; i < runN; i++) {
+        var sy = zoomed ? aim.y + (runTop[i] - aim.y) * zoom : runTop[i];
+        ctx.rect(sx, sy, sw, (runBot[i] - runTop[i]) * (zoomed ? zoom : 1));
+      }
+    }
+    for (var i = 0; i < wallCols.length; i++) {
+      var x = i * wallStep;
+      var vn = colVisible(wallCols[i], zcam);
+      var same = vn === runN;
+      if (same) for (var j = 0; j < vn; j++)
+        if (Math.round(_visTop[j] / 3) * 3 !== runTop[j] ||
+            Math.round(_visBot[j] / 3) * 3 !== runBot[j]) { same = false; break; }
+      if (!same) {
+        flush(x); runX = x; runN = vn;
+        for (var k = 0; k < vn; k++) {
+          runTop[k] = Math.round(_visTop[k] / 3) * 3;
+          runBot[k] = Math.round(_visBot[k] / 3) * 3;
+        }
+      }
+    }
+    flush(W + wallStep);
+    ctx.clip();
+  }
+  // is a world-coords screen point covered by a nearer wall layer?
+  function pointOccluded(x, y, zcam) {
+    if (!mapMode || !wallCols) return false;
+    var col = wallCols[clamp(Math.floor(x / wallStep), 0, wallCols.length - 1)];
+    if (!col) return false;
+    for (var i = 0; i < col.n; i++) {
+      var layer = col.layers[i];
+      if (layer.d >= zcam - 0.15) break;
+      if (y >= layer.top && y <= layer.bot) return true;
+    }
+    return false;
+  }
+  // lock-on label follows occlusion: below the crosshair normally, but
+  // when nearer cover covers that spot (head peeking over a crate) the
+  // label moves above the crosshair instead of printing over the cover
+  function lockLabelY(zcam) {
+    var below = aim.y + (zoom > 1 ? 74 : 58);
+    if (!mapMode || !wallCols) return below;
+    var wp = screenToWorld(aim.x, below);
+    if (!pointOccluded(wp.x, wp.y, zcam)) return below;
+    var above = aim.y - (zoom > 1 ? 74 : 58) - (combo >= 2 ? 30 : 0);
+    var wp2 = screenToWorld(aim.x, above);
+    return pointOccluded(wp2.x, wp2.y, zcam) ? below : above;
+  }
+  function drawClipped(cx, halfW, yTop, yBot, zcam, fn) {
+    var vis = wallVis(cx, halfW, yTop, yBot, zcam);
+    if (vis === 0) return false;
+    if (vis === 1) { fn(); return true; }
+    ctx.save(); applyWallClip(zcam); fn(); ctx.restore();
+    return true;
+  }
+  function drawZombieClipped(z) {
+    var g = zGeom(z);
+    var halfW = Math.min(Math.max(g.height * 0.44, z.type === 3 ? 210 : 90), 280);
+    // Nameplate floor: the wallVis probe must span the FULL boss
+    // nameplate / HP-bar width (plus sway), not just the sprite —
+    // otherwise a plate wider than the probe prints over nearer cover
+    // unclipped (vis=1), or vanishes while its edge still peeks past
+    // the cover (vis=0). Measured with the same font drawZombie uses;
+    // this floor overrides the 280 sprite cap above.
+    var plateHalf = 0;
+    if (z.type === 3) {
+      var fs = Math.max(14, Math.min(21, g.height * 0.045));
+      ctx.save();
+      ctx.font = "900 " + fs + "px sans-serif";
+      plateHalf = (ctx.measureText(bossInfo(z).title +
+        (z.bossKind === 5 && z.bossPhase > 1
+          ? "・第 " + z.bossPhase + " 階段" : "")).width + 26) / 2;
+      ctx.restore();
+    } else if (z.hp < z.maxHp) {
+      plateHalf = clamp(g.height * 0.34, 44, 96) / 2 + 2;
+    }
+    if (plateHalf) halfW = Math.max(halfW, plateHalf + g.height * 0.024 + 4);
+    drawClipped(g.cx, halfW, g.groundY - g.height - 52, g.groundY + 10, g.zcam,
+      function () { drawZombie(z); });
+  }
   function findBarrel() {
     var best = -1, bestDist = 1e9;
     for (var i = 0; i < barrels.length; i++) {
-      var b = barrels[i], pp = projMap(b.x, b.y, 0.55);
+      var b = barrels[i];
+      if (b.dead > 0) continue;
+      var info = EXPLOSIVES[b.kind];
+      var pp = projMap(b.x, b.y, info.cy);
       if (Math.abs(pp.rel) > 1.3) continue;
-      var r = clamp(focalPx() * 0.34 / pp.zcam, 11, 48);
+      var r = clamp(focalPx() * info.hitR / pp.zcam, 11, 54);
       if (Math.hypot(aim.x - pp.x, aim.y - pp.y) < r + 14 &&
-          !propOccluded(b.x, b.y) && pp.dist < bestDist) {
+          bulletPointClear(aim.x, { cx: pp.x, zcam: pp.zcam, rx: r },
+                           b.x, b.y, info.cy) && pp.dist < bestDist) {
         best = i; bestDist = pp.dist; b.dist = pp.dist;
       }
     }
@@ -2356,27 +2911,34 @@
   }
   function explodeBarrel(idx) {
     var b = barrels[idx];
-    if (!b) return;
-    barrels.splice(idx, 1);
+    if (!b || b.dead > 0) return;
+    var info = EXPLOSIVES[b.kind];
+    b.dead = 28; // dangerous items are restocked, so they stay in play
     var pp = projMap(b.x, b.y, 0.4);
-    var gr = { tx: pp.x, ty: pp.y, mx: b.x, my: b.y,
+    var gr = { tx: pp.x, ty: pp.y, mx: b.x, my: b.y, srcKind: b.kind,
+               radius: info.radius, dmgMul: info.dmg, stun: info.stun || 0,
+               zone: info.zone || null, interrupt: !!info.interrupt,
                bearing: pp.bearing, depth: clamp(1 - pp.dist / 16, 0.1, 0.95) };
-    floater(clamp(pp.x, 60, W - 60), clamp(pp.y - 60, 80, H), "油桶爆炸！", "#ffb020");
-    score += 50;
+    floater(clamp(pp.x, 60, W - 60), clamp(pp.y - 60, 80, H), info.boom, "#ffb020");
+    score += info.score;
     explodeGrenade(gr);
-    // chain reaction: neighbouring barrels cook off a beat later
-    for (var i = barrels.length - 1; i >= 0; i--) {
-      if (Math.hypot(barrels[i].x - b.x, barrels[i].y - b.y) < 3.2) {
-        (function (bx, by) {
-          setTimeout(function () {
-            if (state !== "playing" || !mapMode) return;
-            for (var j = 0; j < barrels.length; j++)
-              if (barrels[j].x === bx && barrels[j].y === by) { explodeBarrel(j); break; }
-          }, 180);
-        })(barrels[i].x, barrels[i].y);
+    syncHud();
+  }
+  function updateMapZones(dt) {
+    for (var i = mapZones.length - 1; i >= 0; i--) {
+      var zn = mapZones[i];
+      zn.t += dt;
+      if (zn.t > zn.dur) { mapZones.splice(i, 1); continue; }
+      for (var j = zombies.length - 1; j >= 0; j--) {
+        var z = zombies[j];
+        if (typeof z.mx !== "number") continue;
+        if (Math.hypot(z.mx - zn.x, z.my - zn.y) > zn.r) continue;
+        if (zn.type === "poison") z.zoneSlowT = 0.25;
+        z.hp -= zn.dps * dt; z.flash = Math.max(z.flash, 0.05);
+        if (z.hp <= 0) killZombie(z, j, false);
+        if (state !== "playing") return;
       }
     }
-    syncHud();
   }
   var MAP_PICKUP_INFO = {
     grenade: { icon: "彈", name: "手榴彈 +1", color: "#ffd95e" },
@@ -2464,6 +3026,8 @@
         applyPowerup(pu.type);
       }
     }
+    barrels.forEach(function (b) { if (b.dead > 0) b.dead -= dt; });
+    updateMapZones(dt);
     for (var pi = portals.length - 1; pi >= 0; pi--) {
       portals[pi].t += dt;
       if (portals[pi].t > 1.6) portals.splice(pi, 1);
@@ -2472,6 +3036,14 @@
   var MAP_SPEED = [1.02, 1.6, 0.82, 1.02, 1.25, 1.12]; // m/s by type
   function updateMapZombie(z, t, dt) {
     if (z.buffT > 0) z.buffT -= dt;
+    if (z.zoneSlowT > 0) z.zoneSlowT -= dt;
+    if (z.stunT > 0) { // 電暈 / 爆竹定身: rooted, cannot move or bite
+      z.stunT -= dt;
+      if (z.flash > 0) z.flash -= dt;
+      z.phase += dt * z.walkSpeed * 0.12;
+      syncMapZombie(z);
+      return;
+    }
     if (z.type === 3) updateBossAbility(z, dt, true);
     if (z.stagger > 0) z.stagger -= dt;
     if (z.flash > 0) z.flash -= dt;
@@ -2488,14 +3060,20 @@
     if (z.type === 3 && z.bossKind === 3 && z.mapDist <= 6.5 && z.mapDist > 1.55) {
       // plague bishop holds range and casts instead of closing in
     } else if (z.mapDist > 1.55) {
-      // straight at the player with a lively weave; AABB slide does the rest
+      // line of sight: straight at the player with a lively weave.
+      // Behind cover: follow the BFS flow field round the obstacle.
       var dx = player.x - z.mx, dy = player.y - z.my, d = Math.hypot(dx, dy) || 1;
       var weave = Math.sin(timeAlive * z.weaveFreq + z.phase) * (z.type === 1 || z.type === 4 ? 0.45 : 0.22);
       var vx = dx / d + (-dy / d) * weave, vy = dy / d + (dx / d) * weave;
+      if (d > 2.2 && losBlocked(z.mx, z.my, player.x, player.y)) {
+        var fd = flowDir(z.mx, z.my);
+        if (fd) { vx = fd.x * 0.88 + dx / d * 0.12; vy = fd.y * 0.88 + dy / d * 0.12; }
+      }
       var vl = Math.hypot(vx, vy) || 1;
       var lurch = 1 + Math.max(0, Math.sin(timeAlive * 1.7 + z.lurchPhase)) * 0.4;
       var sp = MAP_SPEED[z.type] * (z.speedMul || 1) * diff().speed *
-        (z.enraged ? 1.55 : 1) * (z.buffT > 0 ? 1.35 : 1) * lurch * (z.stagger > 0 ? 0.25 : 1);
+        (z.enraged ? 1.55 : 1) * (z.buffT > 0 ? 1.35 : 1) * lurch * (z.stagger > 0 ? 0.25 : 1) *
+        (z.zoneSlowT > 0 ? 0.55 : 1);
       // unstuck: if cover blocks progress, sidestep toward the nearest lane
       if (z.sideT > 0) {
         z.sideT -= dt;
@@ -2507,12 +3085,8 @@
           z.stuckT = (z.stuckT || 0) + dt;
           if (z.stuckT > 0.7) {
             z.stuckT = 0; z.sideT = 0.8;
-            var lanes = [6, 18, 30], lane = lanes[0];
-            lanes.forEach(function (L) {
-              if (Math.abs(L - z.mx) < Math.abs(lane - z.mx)) lane = L;
-            });
-            z.sideDir = lane >= z.mx ? 1 : -1;
-            if (Math.abs(lane - z.mx) < 0.6) z.sideDir = player.x >= z.mx ? 1 : -1;
+            var fd2 = flowDir(z.mx, z.my);
+            z.sideDir = fd2 ? (fd2.x >= 0 ? 1 : -1) : (player.x >= z.mx ? 1 : -1);
           }
         } else z.stuckT = 0;
       }
@@ -2555,8 +3129,8 @@
       if (stage !== hintStage && stage < 3) {
         hintStage = stage;
         el("controlHint").textContent = mapMode
-          ? (stage === 1 ? "繞貨櫃掩體打：爆頭扣 30，射身扣 10；紅油桶射爆全場"
-                         : "睇右上小地圖：紅點敵人、金點獎勵；中央／西巷／東巷拎獎勵")
+          ? (stage === 1 ? "繞掩體打：爆頭扣 30，射身扣 10；紅色危險品射爆全場"
+                         : "睇右上小地圖：紅點敵人、金點獎勵、橙點危險品")
           : stage === 1
           ? "準星對正個頭變金：爆頭扣 30，射身扣 10"
           : "睇頂部指南針同畫面邊箭嘴，轉身迎擊其他方向";
@@ -2607,7 +3181,11 @@
     if (bloom > 0) bloom = Math.max(0, bloom - dt * 5);
     if (recoil > 0) recoil = Math.max(0, recoil - dt * 6);
     // keyboard look / aim
-    if (mapMode) updateMapPlayer(dt);
+    if (mapMode) {
+      updateMapPlayer(dt);
+      flowT -= dt;
+      if (flowT <= 0) { flowT = 0.35; computeFlow(); }
+    }
     var kx = mapMode
       ? (keysDown.ArrowRight ? 1 : 0) - (keysDown.ArrowLeft ? 1 : 0)
       : (keysDown.ArrowRight || keysDown.KeyD ? 1 : 0) - (keysDown.ArrowLeft || keysDown.KeyA ? 1 : 0);
@@ -2714,9 +3292,9 @@
         // minions cleared: the stage boss is on its way
         bossSpawned = true;
         bossTimer = 1.5; // counted down here, so pausing cannot swallow the boss
-        banner(mapMode ? "卒仔清晒…大佬由北門嚟緊！" : "卒仔清晒…大佬嚟緊！", true);
+        banner(mapMode ? "卒仔清晒…大佬由" + curMap.gateName + "嚟緊！" : "卒仔清晒…大佬嚟緊！", true);
         toast(bossInfo({ bossKind: stageInfo().bossKind }).title +
-          (mapMode ? " 即將由北門出場，睇小地圖金點！" : " 即將出現，爆頭打得快啲！"));
+          (mapMode ? " 即將由" + curMap.gateName + "出場，睇小地圖金點！" : " 即將出現，爆頭打得快啲！"));
         sfx("roar"); buzz(160); shake = Math.max(shake, 8);
       }
     }
@@ -3088,20 +3666,17 @@
     "zombie-waiter": ["assets/img19.png", "assets/img20.png"],
     "zombie-monk": ["assets/img21.png", "assets/img22.png"]
   };
+  // Lazy per-stage loading: only the sprites a stage can actually
+  // spawn (its boss + minion types with weight + boss summons) are
+  // fetched, plus the menu/calibration trio. The next stage preloads
+  // in the background once the current one is running, so a first
+  // visit downloads ~6-8 frames instead of all 22 (~11 MB), and later
+  // stages are already warm. Anything not ready yet draws the fallback
+  // figure — never an invisible zombie.
   var SPRITES = {};
   var spriteFailWarned = false;
-  function spritesStatus() {
-    var ready = 0, failed = 0, pending = 0;
-    Object.keys(SPRITES).forEach(function (name) {
-      SPRITES[name].forEach(function (im) {
-        if (spriteReady(im)) ready++;
-        else if (im._failed) failed++;
-        else pending++;
-      });
-    });
-    return { ready: ready, failed: failed, pending: pending };
-  }
-  Object.keys(SPRITE_SRC).forEach(function (name) {
+  function loadSprite(name) {
+    if (SPRITES[name] || !SPRITE_SRC[name]) return;
     SPRITES[name] = SPRITE_SRC[name].map(function (src) {
       var im = new Image();
       var tries = 0;
@@ -3125,7 +3700,48 @@
       if (im.decode) { var dp = im.decode(); if (dp && dp.catch) dp.catch(function () {}); }
       return im;
     });
-  });
+  }
+  function stageSpriteNames(stage) { // stage 1-6 (endless cycles)
+    var st = STAGES[(clamp(stage, 1, 99) - 1) % 6];
+    var names = [BOSS_SPRITE[st.bossKind]];
+    st.weights.forEach(function (w, ti) {
+      if (w > 0 && names.indexOf(TYPE_SPRITE[ti]) < 0) names.push(TYPE_SPRITE[ti]);
+    });
+    (st.summon || []).forEach(function (ti) {
+      if (names.indexOf(TYPE_SPRITE[ti]) < 0) names.push(TYPE_SPRITE[ti]);
+    });
+    return names;
+  }
+  function ensureStageSprites(stage) {
+    stageSpriteNames(stage).forEach(loadSprite);
+  }
+  var nextSpriteTimer = 0;
+  function preloadNextStageSprites(stage) {
+    // warm the next stage off the critical path: idle time if the
+    // browser offers it, else a short delay so it never competes with
+    // the current stage's own frames
+    if (nextSpriteTimer) clearTimeout(nextSpriteTimer);
+    var load = function () { ensureStageSprites(stage + 1); };
+    if (window.requestIdleCallback)
+      nextSpriteTimer = setTimeout(function () {
+        window.requestIdleCallback(load, { timeout: 4000 });
+      }, 6000);
+    else nextSpriteTimer = setTimeout(load, 8000);
+  }
+  // status of one stage's sprite set only — the start gate must not
+  // wait on frames for stages the player is not entering
+  function spritesStatus(stage) {
+    var ready = 0, failed = 0, pending = 0;
+    stageSpriteNames(stage || selectedStage).forEach(function (name) {
+      (SPRITES[name] || []).forEach(function (im) {
+        if (spriteReady(im)) ready++;
+        else if (im._failed) failed++;
+        else pending++;
+      });
+      if (!SPRITES[name]) pending += SPRITE_SRC[name].length;
+    });
+    return { ready: ready, failed: failed, pending: pending };
+  }
   function spriteReady(im) { return !!(im && im.complete && im.naturalWidth); }
   // Drawn stand-in figure (feet at origin, body up -h) used whenever the
   // photo sprite is not ready yet, so an enemy is always on screen.
@@ -3196,7 +3812,8 @@
     if (Math.abs(g.rel) > 1.35 || g.cx < -g.height || g.cx > W + g.height) return;
     var isBoss = z.type === 3;
     var spriteName = isBoss ? BOSS_SPRITE[z.bossKind || 0] : TYPE_SPRITE[z.type];
-    var frames = SPRITES[spriteName];
+    if (!SPRITES[spriteName]) loadSprite(spriteName); // on-demand safety net
+    var frames = SPRITES[spriteName] || [];
     var step = z.phase;
     var img = frames[Math.sin(step) >= 0 ? 0 : 1];
     if (!spriteReady(img) && spriteReady(frames[0])) img = frames[0];
@@ -3210,7 +3827,7 @@
       (z.charging > 0 ? Math.sin(timeAlive * 30) * 0.02 : 0);
     var lunge = z.charging > 0 ? 1.1 : 1;
     var drawH = height * lunge * (0.9 + 0.1 * clamp((timeAlive - z.born) / 0.45, 0, 1));
-    var aspect = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 0.5;
+    var aspect = (img && img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 0.5;
     var drawW = drawH * aspect;
     var feetY = g.groundY - bob - hop;
     var cx = g.cx + swayX;
@@ -3254,7 +3871,7 @@
       ctx.closePath(); ctx.fill();
       ctx.restore();
     }
-    if (img.complete && img.naturalWidth) {
+    if (img && img.complete && img.naturalWidth) {
       var bright = clamp(1.24 - g.Z * 0.06, 0.8, 1.12) * (isBoss ? 1.06 : 0.9);
       var sat = clamp(1.15 - g.Z * 0.06, 0.7, 1.05) * (isBoss ? 1.05 : 0.82);
       if (mapMode) { bright *= 0.94; sat *= 1.12; } // punch against bright snow
@@ -3655,6 +4272,9 @@
       var br = worldToScreen(g.cx + g.rx + 8, g.groundY + 6);
       var L = 22;
       ctx.save();
+      // lock-on box follows occlusion: corners behind nearer cover are
+      // clipped away column-by-column, same union clip as the sprite
+      if (mapMode) applyWallClip(g.zcam, true);
       ctx.strokeStyle = col; ctx.lineWidth = 3.5;
       ctx.shadowColor = col; ctx.shadowBlur = 8; ctx.lineCap = "round";
       var corners = [[tl.x, tl.y, 1, 1], [br.x, tl.y, -1, 1], [tl.x, br.y, 1, -1], [br.x, br.y, -1, -1]];
@@ -3672,14 +4292,19 @@
       ctx.save();
       ctx.font = "800 13.5px sans-serif"; ctx.textAlign = "center";
       ctx.fillStyle = col; ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 6;
-      ctx.fillText(label, x, y + (zoom > 1 ? 74 : 58));
+      ctx.fillText(label, x, lockLabelY(g.zcam));
       ctx.restore();
     } else if (mapMode && findBarrel() >= 0) {
       col = "#ffb020";
+      var barrelHit = barrels[findBarrel()];
+      var bInfo = EXPLOSIVES[barrelHit.kind];
       ctx.save();
       ctx.font = "800 13.5px sans-serif"; ctx.textAlign = "center";
       ctx.fillStyle = col; ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 6;
-      ctx.fillText("紅油桶 · 射爆佢", x, y + (zoom > 1 ? 74 : 58));
+      ctx.fillText(bInfo.name + " · 射爆佢" +
+        (bInfo.interrupt ? "（打斷召喚）" : bInfo.stun ? "（定身）"
+         : bInfo.zone ? (bInfo.zone.type === "fire" ? "（火牆）" : "（毒霧）") : ""),
+        x, lockLabelY(projMap(barrelHit.x, barrelHit.y, bInfo.cy).zcam));
       ctx.restore();
     } else {
       var pi2 = findPickup();
@@ -3689,7 +4314,8 @@
         ctx.save();
         ctx.font = "800 13.5px sans-serif"; ctx.textAlign = "center";
         ctx.fillStyle = col; ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 6;
-        ctx.fillText(pinfo.name + "道具 · 開火拎", x, y + (zoom > 1 ? 74 : 58));
+        var puZcam = mapMode ? puPos(powerups[pi2]).zcam : 1e9;
+        ctx.fillText(pinfo.name + "道具 · 開火拎", x, lockLabelY(puZcam));
         ctx.restore();
       }
     }
@@ -3744,6 +4370,15 @@
     powerups.forEach(function (pu) {
       var pp = puPos(pu);
       if (Math.abs(pp.rel) > 1.35 || pp.x < -60 || pp.x > W + 60) return;
+      if (mapMode && typeof pu.mx === "number") {
+        drawClipped(pp.x, pp.r * 1.6, pp.y - pp.r * 1.6, pp.y + pp.r * 1.8, pp.zcam,
+          function () { drawPowerupOrb(pu, pp); });
+        return;
+      }
+      drawPowerupOrb(pu, pp);
+    });
+  }
+  function drawPowerupOrb(pu, pp) {
       var info = PU_TYPES[pu.type];
       var blink = pu.t > 6.5 && Math.sin(timeAlive * 12) > 0.3; // about to expire
       ctx.save();
@@ -3773,7 +4408,6 @@
       ctx.fillText(info.name, pp.x, pp.y + pp.r + 14);
       ctx.textBaseline = "alphabetic";
       ctx.restore();
-    });
   }
   function drawPuChips() {
     var chips = [];
@@ -4204,8 +4838,8 @@
       }
       g.stroke();
     }
-    stencilText(g, "雪地貨櫃場 SNOW YARD 36", 384, 150, 54, "rgba(235,242,246,.4)", "center");
-    stencilText(g, "KEEP OUT ・ 閒人免進", 384, 292, 34, "rgba(255,120,90,.5)", "center");
+    stencilText(g, curMap.theme.wallText, 384, 150, 50, "rgba(235,242,246,.42)", "center");
+    stencilText(g, "KEEP OUT ・ " + curMap.theme.wallSub, 384, 292, 34, "rgba(255,120,90,.5)", "center");
     // worn hazard chevrons along the base
     g.save(); g.beginPath(); g.rect(0, 384, 768, 52); g.clip();
     for (var hx = -52; hx < 820; hx += 64) {
@@ -4230,16 +4864,153 @@
     weatherTex(g, 768, 436, rand, 14);
     return t.cv;
   }
-  var TEX_CACHE = {};
+  // Themed block textures for the six maps, painted procedurally like the
+  // container steel: night-market stalls, brick, paper houses, stone
+  // sarcophagi, coffin wood, altar stone with talismans.
+  function blockTex(o, seed) {
+    var t = makeTex(768, 384), g = t.g, rand = seededRand(seed);
+    var base = g.createLinearGradient(0, 0, 0, 384);
+    base.addColorStop(0, rgbCss(o.c, 1.14)); base.addColorStop(0.55, rgbCss(o.c, 0.98));
+    base.addColorStop(1, rgbCss(o.c, 0.7));
+    g.fillStyle = base; g.fillRect(0, 0, 768, 384);
+    var i, x, y;
+    if (o.tex === "stall") {
+      // awning stripes + glass counter with goods + sign band
+      for (x = 0; x < 768; x += 64) {
+        g.fillStyle = (x / 64) % 2 ? "rgba(255,255,255,.32)" : "rgba(0,0,0,.22)";
+        g.fillRect(x, 0, 64, 74);
+      }
+      g.fillStyle = "rgba(8,10,18,.92)"; g.fillRect(0, 74, 768, 62);
+      stencilText(g, o.name, 384, 106, 46, "rgba(255,214,120,.96)", "center");
+      var glass = g.createLinearGradient(0, 136, 0, 330);
+      glass.addColorStop(0, "rgba(190,235,250,.5)"); glass.addColorStop(1, "rgba(70,120,140,.55)");
+      g.fillStyle = glass; g.fillRect(24, 146, 720, 184);
+      for (i = 0; i < 46; i++) { // goods on shelves
+        g.fillStyle = ["#e8b81e", "#c42a3a", "#35b558", "#57a8d8", "#f0e0c0"][(rand() * 5) | 0];
+        g.globalAlpha = 0.55 + rand() * 0.4;
+        g.fillRect(40 + rand() * 680, 160 + rand() * 150, 16 + rand() * 30, 14 + rand() * 26);
+      }
+      g.globalAlpha = 1;
+      g.fillStyle = "rgba(240,250,255,.35)";
+      g.beginPath(); g.moveTo(90, 330); g.lineTo(300, 146); g.lineTo(390, 146); g.lineTo(180, 330);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(16,20,26,.9)"; g.lineWidth = 7;
+      g.strokeRect(24, 146, 720, 184);
+      for (x = 204; x < 768; x += 180) { g.beginPath(); g.moveTo(x, 146); g.lineTo(x, 330); g.stroke(); }
+      g.fillStyle = "rgba(20,16,12,.9)"; g.fillRect(0, 330, 768, 54);
+    } else if (o.tex === "paper") {
+      // cream paper walls, red lattice windows, tiled roof band
+      g.fillStyle = "rgba(70,44,40,.95)"; g.fillRect(0, 0, 768, 52);
+      for (x = 0; x < 768; x += 42) {
+        g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 3;
+        g.beginPath(); g.arc(x + 21, 52, 21, Math.PI, 0); g.stroke();
+      }
+      g.fillStyle = "rgba(196,42,42,.92)"; g.fillRect(0, 52, 768, 16);
+      for (var wnd = 0; wnd < 3; wnd++) {
+        var wx = 70 + wnd * 250;
+        g.fillStyle = "rgba(255,226,170,.9)"; g.fillRect(wx, 110, 168, 190);
+        g.strokeStyle = "#8a1e1e"; g.lineWidth = 8; g.strokeRect(wx, 110, 168, 190);
+        g.lineWidth = 4;
+        for (i = 1; i < 4; i++) {
+          g.beginPath(); g.moveTo(wx + i * 42, 110); g.lineTo(wx + i * 42, 300); g.stroke();
+          g.beginPath(); g.moveTo(wx, 110 + i * 47.5); g.lineTo(wx + 168, 110 + i * 47.5); g.stroke();
+        }
+      }
+      stencilText(g, o.name, 384, 342, 42, "rgba(120,24,24,.92)", "center");
+    } else if (o.tex === "stone") {
+      for (y = 0; y < 384; y += 64) {
+        var off = (y / 64) % 2 ? 96 : 0;
+        for (x = -96; x < 768; x += 192) {
+          g.fillStyle = rgbCss(o.c, 0.92 + rand() * 0.22);
+          g.fillRect(x + off + 3, y + 3, 186, 58);
+        }
+      }
+      g.strokeStyle = "rgba(18,24,20,.75)"; g.lineWidth = 4;
+      for (y = 0; y <= 384; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(768, y); g.stroke(); }
+      for (i = 0; i < 26; i++) { // moss
+        g.fillStyle = "rgba(70,130,80," + (0.16 + rand() * 0.3) + ")";
+        g.beginPath();
+        g.ellipse(rand() * 768, 200 + rand() * 184, 22 + rand() * 60, 10 + rand() * 26, rand(), 0, Math.PI * 2);
+        g.fill();
+      }
+      stencilText(g, o.name, 384, 120, 54, "rgba(235,240,230,.55)", "center");
+      stencilText(g, o.tag, 384, 182, 34, "rgba(235,240,230,.4)", "center");
+    } else if (o.tex === "wood") {
+      for (x = 0; x < 768; x += 64) {
+        var pg = g.createLinearGradient(x, 0, x + 64, 0);
+        pg.addColorStop(0, rgbCss(o.c, 0.78)); pg.addColorStop(0.5, rgbCss(o.c, 1.1));
+        pg.addColorStop(1, rgbCss(o.c, 0.72));
+        g.fillStyle = pg; g.fillRect(x, 0, 64, 384);
+        g.strokeStyle = "rgba(50,32,14,.55)"; g.lineWidth = 1.6;
+        for (i = 0; i < 4; i++) {
+          g.beginPath();
+          var gx = x + 8 + rand() * 48;
+          g.moveTo(gx, 0); g.bezierCurveTo(gx + 6, 128, gx - 6, 256, gx + 3, 384); g.stroke();
+        }
+      }
+      g.fillStyle = "rgba(52,34,16,.92)";
+      g.fillRect(0, 26, 768, 30); g.fillRect(0, 328, 768, 30);
+      stencilText(g, o.name, 384, 170, 72, "rgba(245,230,200,.85)", "center");
+      stencilText(g, o.tag, 384, 238, 38, "rgba(245,230,200,.6)", "center");
+    } else if (o.tex === "altar") {
+      for (y = 0; y < 384; y += 96) {
+        g.fillStyle = rgbCss(o.c, 0.9 + rand() * 0.2);
+        g.fillRect(0, y + 3, 768, 90);
+      }
+      g.strokeStyle = "rgba(12,8,6,.8)"; g.lineWidth = 5;
+      for (y = 0; y <= 384; y += 96) { g.beginPath(); g.moveTo(0, y); g.lineTo(768, y); g.stroke(); }
+      g.fillStyle = "rgba(196,154,68,.9)"; g.fillRect(0, 0, 768, 14); g.fillRect(0, 370, 768, 14);
+      // talisman strips
+      for (var ts = 0; ts < 5; ts++) {
+        var tx = 70 + ts * 160;
+        g.fillStyle = "#e8b81e"; g.fillRect(tx, 40, 52, 190);
+        g.strokeStyle = "rgba(120,80,10,.9)"; g.lineWidth = 3; g.strokeRect(tx, 40, 52, 190);
+        g.fillStyle = "#8a1408";
+        g.font = "900 40px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText("符", tx + 26, 92); g.fillText("令", tx + 26, 152);
+        g.fillRect(tx + 10, 192, 32, 5); g.fillRect(tx + 16, 206, 20, 5);
+      }
+      g.textBaseline = "alphabetic";
+      stencilText(g, o.name, 384, 312, 56, "rgba(255,217,120,.92)", "center");
+    } else { // brick
+      for (y = 0; y < 384; y += 42) {
+        var boff = (y / 42) % 2 ? 64 : 0;
+        for (x = -64; x < 768; x += 128) {
+          g.fillStyle = rgbCss(o.c, 0.88 + rand() * 0.26);
+          g.fillRect(x + boff + 3, y + 3, 122, 36);
+        }
+      }
+      g.fillStyle = "rgba(30,24,20,.9)"; g.fillRect(0, 0, 768, 34);
+      stencilText(g, o.name, 384, 130, 62, "rgba(245,238,225,.8)", "center");
+      stencilText(g, o.tag, 384, 196, 36, "rgba(245,238,225,.55)", "center");
+      for (i = 0; i < 3; i++) { // dark windows
+        g.fillStyle = "rgba(14,18,26,.88)";
+        g.fillRect(90 + i * 260, 238, 110, 104);
+        g.strokeStyle = "rgba(0,0,0,.7)"; g.lineWidth = 6;
+        g.strokeRect(90 + i * 260, 238, 110, 104);
+      }
+    }
+    weatherTex(g, 768, 384, rand, 10);
+    return t.cv;
+  }
+  // Texture cache holds ONLY the current map's canvases: entering a
+  // different map (or leaving map mode) drops the previous map's
+  // textures instead of accumulating all six maps' worth in memory.
+  var TEX_CACHE = {}, texCacheMap = -1;
+  function clearTexCache() { TEX_CACHE = {}; texCacheMap = -1; }
   function obstTex(o, faceLen) {
+    if (texCacheMap !== curMapIdx) { TEX_CACHE = {}; texCacheMap = curMapIdx; }
     var idx = MAP_OBST.indexOf(o);
-    var kind = o.kind === "box" ? (faceLen <= 3.2 ? "door" : "side") : o.kind;
-    var key = kind + ":" + idx;
+    var kind = o.kind === "box"
+      ? (o.tex === "container" ? (faceLen <= 3.2 ? "door" : "side") : "block")
+      : o.kind;
+    var key = curMapIdx + ":" + kind + ":" + idx;
     if (!TEX_CACHE[key]) {
       TEX_CACHE[key] = kind === "side" ? containerSideTex(o, 1000 + idx * 77)
         : kind === "door" ? containerDoorTex(o, 2000 + idx * 77)
+        : kind === "block" ? blockTex(o, 5000 + curMapIdx * 1000 + idx * 77)
         : kind === "crate" ? crateTex(o, 3000 + idx * 77)
-        : wallTex(4000 + idx * 77);
+        : wallTex(4000 + curMapIdx * 100 + idx * 77);
     }
     return TEX_CACHE[key];
   }
@@ -4259,25 +5030,7 @@
         rx: 0.07 + rand() * 0.16, ry: 0.05 + rand() * 0.1, rot: rand() * Math.PI, seed: rand() * 10 });
     return out;
   })();
-  // set dressing props (visual only, no collision): lamps, cones, tires,
-  // sandbags, pallets, warning sign, one snowman by the spawn
-  var MAP_DECOR = [
-    { kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
-    { kind: "lamp", x: 2.3, y: 2.3 }, { kind: "lamp", x: 33.7, y: 2.3 },
-    { kind: "snowman", x: 12.9, y: 13.9 },
-    { kind: "sign", x: 13.6, y: 32.6 }, { kind: "sign", x: 22.4, y: 32.6 },
-    { kind: "tires", x: 12.8, y: 11.1 }, { kind: "tires", x: 23.2, y: 25.3 },
-    { kind: "tires", x: 15.4, y: 23.2 },
-    { kind: "sandbags", x: 15.7, y: 19.1 }, { kind: "sandbags", x: 20.3, y: 16.9 },
-    { kind: "pallet", x: 23.1, y: 13.4 }, { kind: "pallet", x: 12.9, y: 22.6 },
-    { kind: "cone", x: 15.1, y: 8.2 }, { kind: "cone", x: 20.9, y: 8.2 },
-    { kind: "cone", x: 15.1, y: 26.8 }, { kind: "cone", x: 20.9, y: 26.8 },
-    { kind: "cone", x: 3.1, y: 15.6 }, { kind: "cone", x: 32.9, y: 15.6 },
-    { kind: "cone", x: 9.4, y: 31.8 }, { kind: "cone", x: 26.6, y: 31.8 },
-    { kind: "cone", x: 18.9, y: 12.9 }, { kind: "cone", x: 17.1, y: 31.2 }
-  ];
-
-  // ---------- map mode rendering: raycast container yard ----------
+  // ---------- map mode rendering: raycast yard (six themed maps) ----------
   function shade(c, k, fogAmt) {
     var th = mapTheme();
     var r = c[0] * th.tint[0] * k, g = c[1] * th.tint[1] * k, b = c[2] * th.tint[2] * k;
@@ -4285,9 +5038,14 @@
     return "rgb(" + Math.round(clamp(r, 0, 255)) + "," + Math.round(clamp(g, 0, 255)) +
            "," + Math.round(clamp(b, 0, 255)) + ")";
   }
-  function rayHit(angle) {
+  // Raycast one screen column into a pooled column record: keeps the
+  // nearest maxLayers obstacles (always 3, even on low fx), nearest-first, so
+  // walls behind half-cover still render and occlude. Layer objects
+  // are reused frame to frame — insertion shifts references, the
+  // dropped farthest object becomes the slot for the new hit.
+  function rayHitsInto(angle, col, maxLayers) {
     var dx = Math.sin(angle), dy = Math.cos(angle);
-    var best = null;
+    col.n = 0;
     for (var i = 0; i < MAP_OBST.length; i++) {
       var o = MAP_OBST[i];
       var tmin = 0, tmax = 80, side = 0;
@@ -4306,13 +5064,28 @@
         tmax = Math.min(tmax, t4);
       }
       if (tmax < tmin || tmin <= 0.05) continue;
-      if (!best || tmin < best.t) {
-        var hx = player.x + dx * tmin, hy = player.y + dy * tmin;
-        best = { t: tmin, o: o, side: side, hx: hx, hy: hy,
-                 u: side === 0 ? hy - o.y : hx - o.x };
+      var pos = col.n;
+      while (pos > 0 && col.layers[pos - 1].t > tmin) pos--;
+      if (pos >= maxLayers) continue; // farther than every kept layer
+      var slot;
+      if (col.n < maxLayers) {
+        slot = col.layers[col.n];
+        for (var k = col.n; k > pos; k--) col.layers[k] = col.layers[k - 1];
+        col.n++;
+      } else {
+        slot = col.layers[maxLayers - 1];
+        for (var k2 = maxLayers - 1; k2 > pos; k2--) col.layers[k2] = col.layers[k2 - 1];
       }
+      col.layers[pos] = slot;
+      slot.t = tmin; slot.o = o; slot.side = side;
+      slot.hx = player.x + dx * tmin; slot.hy = player.y + dy * tmin;
+      slot.u = side === 0 ? slot.hy - o.y : slot.hx - o.x;
     }
-    return best;
+    return col.n;
+  }
+  var _singleCol = { n: 0, layers: [{}] };
+  function rayHit(angle) { // nearest only (prop occlusion checks)
+    return rayHitsInto(angle, _singleCol, 1) ? _singleCol.layers[0] : null;
   }
   function projPoly(pts, height, fill, stroke, lw) {
     var sp = [];
@@ -4340,13 +5113,35 @@
     return projPoly(pts, 0, fill, stroke, lw);
   }
   function drawGroundDressing(th) {
-    // worn lane paint: centre dashes + side lane lines
     ctx.lineCap = "round";
-    for (var ly = 1.5; ly < MAP_SIZE - 1; ly += 3) {
+    // per-map ground paths (red carpet, nave, ritual axis...)
+    (curMap.paths || []).forEach(function (pth) {
+      var hw = pth[4] / 2;
+      var pts = pth[0] === pth[2]
+        ? [[pth[0] - hw, pth[1]], [pth[0] + hw, pth[1]], [pth[0] + hw, pth[3]], [pth[0] - hw, pth[3]]]
+        : [[pth[0], pth[1] - hw], [pth[2], pth[1] - hw], [pth[2], pth[1] + hw], [pth[0], pth[1] + hw]];
+      projPoly(pts, 0, pth[5]);
+    });
+    if (curMap.ring) { // bagua ritual ring round the altar
+      var ringPts = [];
+      for (var ri = 0; ri < 40; ri++) {
+        var ra = ri / 40 * Math.PI * 2;
+        ringPts.push([curMap.ring.x + Math.cos(ra) * curMap.ring.r,
+                      curMap.ring.y + Math.sin(ra) * curMap.ring.r]);
+      }
+      projPoly(ringPts, 0, null, "rgba(255,196,64,.55)", 3);
+      var ringPts2 = ringPts.map(function (pt) {
+        return [curMap.ring.x + (pt[0] - curMap.ring.x) * 0.86,
+                curMap.ring.y + (pt[1] - curMap.ring.y) * 0.86];
+      });
+      projPoly(ringPts2, 0, null, "rgba(255,120,60,.4)", 2);
+    }
+    // worn lane paint: centre dashes + side lane lines (snow yard only)
+    if (th.backdrop === "yard") for (var ly = 1.5; ly < MAP_SIZE - 1; ly += 3) {
       projPoly([[17.82, ly], [18.18, ly], [18.18, ly + 1.7], [17.82, ly + 1.7]], 0,
         "rgba(232,184,64,.32)");
     }
-    [4.2, 31.8].forEach(function (lx) {
+    if (th.backdrop === "yard") [4.2, 31.8].forEach(function (lx) {
       for (var sy = 1; sy < MAP_SIZE - 1; sy += 4) {
         projPoly([[lx - 0.09, sy], [lx + 0.09, sy], [lx + 0.09, sy + 2.6], [lx - 0.09, sy + 2.6]], 0,
           "rgba(235,242,246,.3)");
@@ -4367,7 +5162,7 @@
       }
     });
     // tyre tracks down the centre lane, footprints along all three lanes
-    if (fxLevel < 2) {
+    if (fxLevel < 2 && th.backdrop === "yard") {
       [16.85, 19.15].forEach(function (tx) {
         for (var ty = 1.2; ty < MAP_SIZE - 1; ty += 0.72) {
           if (Math.hypot(tx - player.x, ty - player.y) > 22) continue;
@@ -4400,19 +5195,19 @@
       var fade = clamp(1.12 - rec.d / 36, 0.3, 1);
       if (p.kind === "ice") {
         groundEllipse(p.x, p.y, p.rx, p.ry, p.rot,
-          "rgba(116,178,222," + (0.34 * fade) + ")", "rgba(220,242,252," + (0.4 * fade) + ")", 1.6);
+          "rgba(" + th.patch[0] + "," + (0.34 * fade) + ")", "rgba(" + th.patch[3] + "," + (0.4 * fade) + ")", 1.6);
         groundEllipse(p.x - p.rx * 0.2, p.y + p.ry * 0.15, p.rx * 0.55, p.ry * 0.5, p.rot,
-          "rgba(196,230,248," + (0.3 * fade) + ")");
+          "rgba(" + th.patch[3] + "," + (0.3 * fade) + ")");
       } else if (p.kind === "asphalt") {
-        groundEllipse(p.x, p.y, p.rx, p.ry, p.rot, "rgba(52,60,68," + (0.26 * fade) + ")");
-        groundEllipse(p.x, p.y, p.rx * 0.7, p.ry * 0.66, p.rot, "rgba(70,80,90," + (0.28 * fade) + ")");
+        groundEllipse(p.x, p.y, p.rx, p.ry, p.rot, "rgba(" + th.patch[1] + "," + (0.3 * fade) + ")");
+        groundEllipse(p.x, p.y, p.rx * 0.7, p.ry * 0.66, p.rot, "rgba(" + th.patch[1] + "," + (0.34 * fade) + ")");
       } else if (p.kind === "dirt") {
-        groundEllipse(p.x, p.y, p.rx, p.ry, p.rot, "rgba(98,80,58," + (0.3 * fade) + ")");
+        groundEllipse(p.x, p.y, p.rx, p.ry, p.rot, "rgba(" + th.patch[2] + "," + (0.32 * fade) + ")");
       } else if (p.kind === "drift") {
-        groundEllipse(p.x + 0.14, p.y - 0.12, p.rx, p.ry, p.rot, "rgba(120,152,182," + (0.4 * fade) + ")");
-        groundEllipse(p.x, p.y, p.rx * 0.92, p.ry * 0.88, p.rot, "rgba(252,254,255," + (0.62 * fade) + ")");
+        groundEllipse(p.x + 0.14, p.y - 0.12, p.rx, p.ry, p.rot, "rgba(" + th.patch[0] + "," + (0.36 * fade) + ")");
+        groundEllipse(p.x, p.y, p.rx * 0.92, p.ry * 0.88, p.rot, "rgba(" + th.patch[3] + "," + (0.5 * fade) + ")");
       } else {
-        groundEllipse(p.x, p.y, p.rx, p.ry, p.rot, "rgba(74,84,94," + (0.75 * fade) + ")");
+        groundEllipse(p.x, p.y, p.rx, p.ry, p.rot, "rgba(" + th.patch[1] + "," + (0.75 * fade) + ")");
       }
     });
     // contact shadows: every container/crate grounds itself on the snow,
@@ -4426,8 +5221,8 @@
                 [o.x + o.w + shX, o.y + o.d + shY], [o.x + shX, o.y + o.d + shY]], 0,
         "rgba(38,58,82," + (0.34 - th.dark * 0.12) + ")");
     });
-    // snow sparkle glints near the player
-    if (fxLevel === 0 && !REDUCED_MOTION) {
+    // snow sparkle glints near the player (snow map only)
+    if (fxLevel === 0 && !REDUCED_MOTION && th.particle === "snow") {
       ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.3;
       for (var gi = 0; gi < 26; gi++) {
         var gx = ((gi * 37.7) % 34) + 1, gy = ((gi * 53.3) % 34) + 1;
@@ -4446,8 +5241,102 @@
       ctx.globalAlpha = 1;
     }
   }
+  function drawBackdropSilhouettes(horizon, f, th) {
+    // skyline identity per map: rooftops / paper roofs / church spire /
+    // bamboo / temple pagoda, anchored to world bearings
+    for (var i = 0; i < 16; i++) {
+      var b = i * (Math.PI * 2 / 16) + 0.19;
+      var rel = wrapPi(b - look.yaw);
+      if (Math.abs(rel) > 1.28) continue;
+      var bx = W / 2 + f * Math.tan(rel);
+      var hash = Math.abs(Math.sin(i * 37.7) * 43758.5) % 1;
+      var bw = H * (0.1 + hash * 0.09), bh = H * (0.05 + hash * 0.1);
+      ctx.fillStyle = th.mtnNear;
+      ctx.fillRect(bx - bw / 2, horizon + 3 - bh, bw, bh);
+      if (th.backdrop === "rooftops") {
+        ctx.fillStyle = "rgba(255,214,140,.85)";
+        for (var wy = 0; wy < 3; wy++)
+          for (var wx = 0; wx < 3; wx++)
+            if ((i * 7 + wy * 3 + wx) % 3 !== 0)
+              ctx.fillRect(bx - bw * 0.32 + wx * bw * 0.26,
+                           horizon - bh * (0.78 - wy * 0.26), 3.4, 4.6);
+        if (i % 5 === 2) { // water tower
+          ctx.fillStyle = th.mtnNear;
+          ctx.fillRect(bx - bw * 0.16, horizon - bh - H * 0.045, bw * 0.32, H * 0.04);
+          ctx.beginPath();
+          ctx.moveTo(bx - bw * 0.2, horizon - bh - H * 0.045);
+          ctx.lineTo(bx, horizon - bh - H * 0.075);
+          ctx.lineTo(bx + bw * 0.2, horizon - bh - H * 0.045);
+          ctx.closePath(); ctx.fill();
+        }
+        if (i % 4 === 1) { // antenna + beacon
+          ctx.strokeStyle = th.mtnNear; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(bx, horizon - bh);
+          ctx.lineTo(bx, horizon - bh - H * 0.07); ctx.stroke();
+          var blink2 = REDUCED_MOTION ? 0.8 : (Math.sin(timeAlive * 2.4 + i) > 0 ? 1 : 0.15);
+          ctx.fillStyle = "rgba(255,64,64," + blink2 + ")";
+          ctx.beginPath(); ctx.arc(bx, horizon - bh - H * 0.072, 3, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (th.backdrop === "paper") {
+        ctx.beginPath(); // tiled roof ridge
+        ctx.moveTo(bx - bw * 0.62, horizon + 3 - bh);
+        ctx.lineTo(bx, horizon + 3 - bh - H * 0.035);
+        ctx.lineTo(bx + bw * 0.62, horizon + 3 - bh);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(255,150,90,.9)"; // lantern dots
+        for (var ld = 0; ld < 3; ld++) {
+          ctx.beginPath();
+          ctx.arc(bx - bw * 0.3 + ld * bw * 0.3, horizon - bh * 0.55, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (th.backdrop === "church") {
+        if (i % 5 === 2) { // spire + cross
+          ctx.beginPath();
+          ctx.moveTo(bx - bw * 0.2, horizon + 3 - bh);
+          ctx.lineTo(bx, horizon + 3 - bh - H * 0.11);
+          ctx.lineTo(bx + bw * 0.2, horizon + 3 - bh);
+          ctx.closePath(); ctx.fill();
+          ctx.fillRect(bx - 1.6, horizon - bh - H * 0.145, 3.2, H * 0.04);
+          ctx.fillRect(bx - H * 0.011, horizon - bh - H * 0.132, H * 0.022, 3.2);
+        }
+        ctx.fillStyle = "rgba(255,226,170,.75)"; // arched window glow
+        ctx.beginPath();
+        ctx.ellipse(bx, horizon - bh * 0.45, bw * 0.09, bh * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (th.backdrop === "bamboo") {
+        ctx.strokeStyle = th.mtnNear; ctx.lineCap = "round";
+        for (var st2 = 0; st2 < 4; st2++) {
+          var sx2 = bx - bw * 0.36 + st2 * bw * 0.24;
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.moveTo(sx2, horizon + 3);
+          ctx.quadraticCurveTo(sx2 + 4, horizon - bh * 0.7, sx2 + (st2 - 1.5) * 7, horizon - bh - H * 0.05);
+          ctx.stroke();
+        }
+      } else if (th.backdrop === "temple") {
+        if (i % 6 === 3) { // pagoda tiers
+          for (var tier = 0; tier < 3; tier++) {
+            var tw2 = bw * (0.9 - tier * 0.22), ty2 = horizon + 3 - bh - tier * H * 0.042;
+            ctx.beginPath();
+            ctx.moveTo(bx - tw2 / 2, ty2);
+            ctx.lineTo(bx, ty2 - H * 0.026);
+            ctx.lineTo(bx + tw2 / 2, ty2);
+            ctx.closePath(); ctx.fill();
+            ctx.fillRect(bx - tw2 * 0.3, ty2, tw2 * 0.6, H * 0.02);
+          }
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(bx - bw * 0.6, horizon + 3 - bh);
+          ctx.quadraticCurveTo(bx, horizon + 3 - bh - H * 0.045, bx + bw * 0.6, horizon + 3 - bh);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = "rgba(255,170,80,.85)";
+        ctx.beginPath(); ctx.arc(bx, horizon - bh * 0.5, 3.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
   function drawSkyBackdrop(horizon, f, th) {
-    var stage = Math.min(2, Math.floor(((wave || 1) - 1) / 2));
+    var stage = th.dark > 0.16 ? 1 : 0;
     // stars after dusk
     if (stage > 0) {
       ctx.fillStyle = "rgba(255,255,255,.8)";
@@ -4469,17 +5358,17 @@
     if (Math.abs(sunRel) < 1.25) {
       var sunX = W / 2 + f * Math.tan(sunRel);
       var sunY = horizon - H * (stage === 0 ? 0.2 : 0.27);
-      var sunR = H * (stage === 2 ? 0.052 : 0.036);
-      var glowCol = stage === 0 ? "255,226,160" : stage === 1 ? "216,200,255" : "255,92,64";
+      var sunR = H * th.sun[2];
+      var glowCol = th.sun[1];
       var sg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, sunR * 5.2);
       sg.addColorStop(0, "rgba(" + glowCol + ",.55)");
       sg.addColorStop(1, "rgba(" + glowCol + ",0)");
       ctx.fillStyle = sg;
       ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 5.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = stage === 0 ? "#fff3d4" : stage === 1 ? "#e9e4f6" : "#ff7a52";
+      ctx.fillStyle = th.sun[0];
       ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
       if (stage > 0) { // craters
-        ctx.fillStyle = stage === 1 ? "rgba(160,150,190,.5)" : "rgba(150,44,28,.55)";
+        ctx.fillStyle = "rgba(120,110,120,.45)";
         [[-0.3, -0.15, 0.2], [0.28, 0.22, 0.15], [0.05, -0.42, 0.11]].forEach(function (cr) {
           ctx.beginPath();
           ctx.arc(sunX + cr[0] * sunR, sunY + cr[1] * sunR, cr[2] * sunR, 0, Math.PI * 2);
@@ -4528,9 +5417,10 @@
         ctx.stroke();
       }
     }
-    ridge(0.045, 0.13, 5.2, 1.3, th.mtnFar, "rgba(245,250,252,.4)");
-    ridge(0.012, 0.075, 8.6, 4.1, th.mtnNear, "rgba(240,248,252,.28)");
+    ridge(0.045, 0.13, 5.2, 1.3, th.mtnFar, th.particle === "snow" ? "rgba(245,250,252,.4)" : null);
+    ridge(0.012, 0.075, 8.6, 4.1, th.mtnNear, th.particle === "snow" ? "rgba(240,248,252,.28)" : null);
     ctx.fillStyle = th.pine;
+    if (th.backdrop === "yard" || th.backdrop === "bamboo" || th.backdrop === "church")
     for (var pi = 0; pi < 64; pi++) {
       var pb = pi * (Math.PI * 2 / 64);
       var prel = wrapPi(pb - look.yaw);
@@ -4549,6 +5439,7 @@
       ctx.lineTo(px - pw * 0.66, horizon + 3 - ph * 0.42);
       ctx.closePath(); ctx.fill();
     }
+    if (th.backdrop !== "yard") { drawBackdropSilhouettes(horizon, f, th); return; }
     // distant container stacks + gantry crane beyond the perimeter wall:
     // the yard's skyline identity, visible over the wall to the north
     function stackAt(bearing, scale, cols) {
@@ -4567,7 +5458,7 @@
           ctx.fillRect(bx - bw / 2 + rib * bw / 7, y + 3, 2, bh - 3);
       });
     }
-    var dim = stage === 0 ? 1 : stage === 1 ? 0.62 : 0.45;
+    var dim = 1;
     stackAt(-0.92, 1, ["rgba(52,96,128," + dim + ")", "rgba(150,70,48," + dim + ")", "rgba(64,116,84," + dim + ")"]);
     stackAt(-0.58, 0.8, ["rgba(120,92,44," + dim + ")", "rgba(74,86,140," + dim + ")"]);
     stackAt(1.02, 0.92, ["rgba(96,72,128," + dim + ")", "rgba(44,116,116," + dim + ")", "rgba(150,84,104," + dim + ")"]);
@@ -4635,12 +5526,12 @@
     sky.addColorStop(1, shade([232, 240, 244], 1, 0.25));
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, Math.max(horizon, 0));
     drawSkyBackdrop(horizon, f, th);
-    // snow floor: blue-shadowed, never flat white
+    // themed floor, never flat
     var fl = ctx.createLinearGradient(0, horizon, 0, H);
-    fl.addColorStop(0, th.snow1);
-    fl.addColorStop(0.3, th.snow0);
-    fl.addColorStop(0.78, th.snow0);
-    fl.addColorStop(1, th.snow1);
+    fl.addColorStop(0, th.floor1);
+    fl.addColorStop(0.3, th.floor0);
+    fl.addColorStop(0.78, th.floor0);
+    fl.addColorStop(1, th.floor1);
     ctx.fillStyle = fl; ctx.fillRect(0, Math.max(horizon, 0), W, H - Math.max(horizon, 0));
     // faint expansion joints every 6 m
     ctx.lineWidth = 1.2;
@@ -4667,17 +5558,21 @@
     haze.addColorStop(1, "rgba(" + th.fog[0] + "," + th.fog[1] + "," + th.fog[2] + ",0)");
     ctx.fillStyle = haze;
     ctx.fillRect(0, horizon - H * 0.03, W, H * 0.13);
-    // raycast textured walls / containers / crates, one strip at a time
-    var step = fxLevel === 2 ? 6 : fxLevel === 1 ? 4 : 3;
+    // raycast textured walls / cover, one strip at a time; record each
+    // column's nearest 3 wall layers (depth + span) so sprites clip
+    // against the union of nearer cover, and draw the layers far-to-
+    // near so a tall block behind a crate still shows above it. Low fx
+    // keeps all 3 layers (dropping to 2 let sprites show through the
+    // third cover layer) and claws the perf back with wider columns:
+    // step 9 x 3 layers = same max strip draws as step 6 x 2, with a
+    // third fewer raycasts.
+    var step = fxLevel === 2 ? 9 : fxLevel === 1 ? 4 : 3;
+    var maxLayers = 3;
+    wallStep = step;
+    ensureWallCols(Math.ceil(W / step) + 1);
     var prevKey = "";
-    for (var x = 0; x < W; x += step) {
-      var off = Math.atan((x + step / 2 - W / 2) / f);
-      var angle = look.yaw + off;
-      var hit = rayHit(angle);
-      if (!hit) { prevKey = ""; continue; }
-      var perp = Math.max(hit.t * Math.cos(off), 0.25);
-      var top = horizon + f * (CAM_H - hit.o.h) / perp;
-      var bot = horizon + f * CAM_H / perp;
+    function drawWallStrip(hit, x, angle, isNearest) {
+      var perp = hit.d, top = hit.top, bot = hit.bot;
       var fogAmt = clamp((perp - 9) / 30, 0, 0.72);
       var faceLen = hit.side === 0 ? hit.o.d : hit.o.w;
       var tex = obstTex(hit.o, faceLen);
@@ -4714,12 +5609,12 @@
           (fogAmt * 0.85).toFixed(3) + ")";
         ctx.fillRect(x, top, step + 0.7, bot - top);
       }
-      // irregular snow cap + occasional icicle, AO at the base
+      // irregular cap (snow / ash / moss per map) + icicles, AO at base
       var capHash = Math.abs(Math.sin(hit.u * 12.9 + hit.o.x * 3.1 + hit.o.y) * 43758.5) % 1;
-      var capH = Math.max(2, (bot - top) * (0.035 + capHash * 0.045));
-      ctx.fillStyle = "rgba(246,251,253," + (0.95 - fogAmt * 0.55 - th.dark * 0.3) + ")";
+      var capH = Math.max(1.5, (bot - top) * (0.035 + capHash * 0.045) * th.capAmt);
+      ctx.fillStyle = th.cap + clamp(0.95 - fogAmt * 0.55 - th.dark * 0.3, 0, 1) + ")";
       ctx.fillRect(x, top, step + 0.7, capH);
-      if (capHash > 0.84 && perp < 16) {
+      if (th.particle === "snow" && capHash > 0.84 && perp < 16) {
         ctx.fillStyle = "rgba(222,242,250,.8)";
         ctx.beginPath();
         ctx.moveTo(x, top + capH);
@@ -4733,39 +5628,103 @@
       ctx.fillStyle = "rgba(16,28,40,.16)";
       ctx.fillRect(x, bot - Math.max(4, (bot - top) * 0.13), step + 0.7,
                    Math.max(2, (bot - top) * 0.075));
-      // corner edge: dark seam + light rim where the face changes
-      var key = MAP_OBST.indexOf(hit.o) + ":" + hit.side;
-      if (key !== prevKey && x > 0) {
-        ctx.fillStyle = "rgba(8,12,18,.55)";
-        ctx.fillRect(x, top, 2, bot - top);
-        ctx.fillStyle = "rgba(255,255,255,.28)";
-        ctx.fillRect(x + 2, top, 1.4, bot - top);
+      if (isNearest) {
+        // corner edge: dark seam + light rim where the front face changes
+        var key = MAP_OBST.indexOf(hit.o) + ":" + hit.side;
+        if (key !== prevKey && x > 0) {
+          ctx.fillStyle = "rgba(8,12,18,.55)";
+          ctx.fillRect(x, top, 2, bot - top);
+          ctx.fillStyle = "rgba(255,255,255,.28)";
+          ctx.fillRect(x + 2, top, 1.4, bot - top);
+        }
+        prevKey = key;
       }
-      prevKey = key;
     }
-    // falling snow, two depth layers with wind drift
+    for (var x = 0; x < W; x += step) {
+      var off = Math.atan((x + step / 2 - W / 2) / f);
+      var angle = look.yaw + off;
+      var col = wallCols[x / step];
+      rayHitsInto(angle, col, maxLayers);
+      if (!col.n) { prevKey = ""; continue; }
+      var cosOff = Math.cos(off);
+      for (var li = 0; li < col.n; li++) {
+        var layer = col.layers[li];
+        layer.d = Math.max(layer.t * cosOff, 0.25);
+        layer.top = horizon + f * (CAM_H - layer.o.h) / layer.d;
+        layer.bot = horizon + f * CAM_H / layer.d;
+      }
+      // far-to-near; skip a layer the nearer union already covers fully
+      for (var lj = col.n - 1; lj >= 0; lj--) {
+        if (lj > 0) {
+          var far = col.layers[lj], cur = far.top, covered = true;
+          // nearer spans sorted by top via the shared interval merge:
+          // zcam = far.d keeps only layers nearer than this one
+          var bn = blockedIntervals(col, far.d + 0.15);
+          for (var bj = 0; bj < bn; bj++) {
+            if (_ivTop[bj] > cur) { covered = false; break; }
+            if (_ivBot[bj] > cur) cur = _ivBot[bj];
+            if (cur >= far.bot) break;
+          }
+          if (covered && cur >= far.bot) continue;
+        }
+        drawWallStrip(col.layers[lj], x, angle, lj === 0);
+      }
+    }
+    // themed air: snow / rain / petals / spores / fireflies / embers
     if (!REDUCED_MOTION && fxLevel < 2) {
       var wind = Math.sin(timeAlive * 0.4) * 16;
-      for (var layer = 0; layer < 2; layer++) {
-        var count = layer === 0 ? 42 : 22;
-        ctx.fillStyle = layer === 0 ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.85)";
-        for (var sn = 0; sn < count; sn++) {
-          var seed = sn * 173.3 + layer * 977;
-          var sx2 = ((seed + timeAlive * (10 + (sn % 5) * 5 + wind * (layer + 1) * 0.4)) % (W + 40)) - 20;
-          if (sx2 < -20) sx2 += W + 40;
-          var sy2 = ((sn * 211.7 + layer * 331 + timeAlive * (30 + (sn % 4) * 13) * (layer + 1)) % (H + 24)) - 12;
+      if (th.particle === "snow") {
+        for (var layer = 0; layer < 2; layer++) {
+          var count = layer === 0 ? 42 : 22;
+          ctx.fillStyle = layer === 0 ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.85)";
+          for (var sn = 0; sn < count; sn++) {
+            var seed = sn * 173.3 + layer * 977;
+            var sx2 = ((seed + timeAlive * (10 + (sn % 5) * 5 + wind * (layer + 1) * 0.4)) % (W + 40)) - 20;
+            if (sx2 < -20) sx2 += W + 40;
+            var sy2 = ((sn * 211.7 + layer * 331 + timeAlive * (30 + (sn % 4) * 13) * (layer + 1)) % (H + 24)) - 12;
+            ctx.beginPath();
+            ctx.arc(sx2 + Math.sin(timeAlive * 1.6 + sn) * (3 + layer * 4), sy2,
+                    (layer === 0 ? 1.1 : 2.3) + (sn % 3) * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else if (th.particle === "rain") {
+        ctx.strokeStyle = "rgba(170,215,245,.42)"; ctx.lineWidth = 1.3; ctx.lineCap = "round";
+        for (var rn = 0; rn < 64; rn++) {
+          var rx2 = ((rn * 173.3 + timeAlive * 130) % (W + 60)) - 30;
+          var ry2 = ((rn * 211.7 + timeAlive * (620 + (rn % 4) * 90)) % (H + 40)) - 20;
+          ctx.beginPath(); ctx.moveTo(rx2, ry2); ctx.lineTo(rx2 - 5, ry2 + 17); ctx.stroke();
+        }
+      } else {
+        var pCol = th.particle === "petal" ? "255,170,190" :
+                   th.particle === "ember" ? "255,150,70" : "150,255,190";
+        var pCount = th.particle === "firefly" ? 30 : 44;
+        for (var pn = 0; pn < pCount; pn++) {
+          var px2 = ((pn * 173.3 + timeAlive * (14 + (pn % 5) * 6) + wind) % (W + 40)) - 20;
+          if (px2 < -20) px2 += W + 40;
+          var rise = th.particle === "ember" ? -1 : 1;
+          var py2 = ((pn * 211.7 + rise * timeAlive * (22 + (pn % 4) * 11)) % (H + 24) + H + 24) % (H + 24) - 12;
+          var tw2 = th.particle === "firefly"
+            ? Math.max(0, Math.sin(timeAlive * 2.2 + pn * 2.9)) : 0.55 + Math.sin(timeAlive * 3 + pn) * 0.3;
+          if (tw2 <= 0.04) continue;
+          ctx.fillStyle = "rgba(" + pCol + "," + (tw2 * 0.8) + ")";
+          if (th.particle === "firefly" || th.particle === "ember") {
+            ctx.shadowColor = "rgba(" + pCol + ",.9)"; ctx.shadowBlur = 8;
+          }
           ctx.beginPath();
-          ctx.arc(sx2 + Math.sin(timeAlive * 1.6 + sn) * (3 + layer * 4), sy2,
-                  (layer === 0 ? 1.1 : 2.3) + (sn % 3) * 0.6, 0, Math.PI * 2);
+          if (th.particle === "petal")
+            ctx.ellipse(px2 + Math.sin(timeAlive * 2 + pn) * 9, py2, 4.6, 2.6,
+                        timeAlive * 1.7 + pn, 0, Math.PI * 2);
+          else ctx.arc(px2, py2, th.particle === "spore" ? 1.7 : 2.3, 0, Math.PI * 2);
           ctx.fill();
+          ctx.shadowBlur = 0;
         }
       }
     }
   }
-  function drawDecorItem(it, th) {
+  function drawDecorItemRaw(it, th) {
     var pp = projMap(it.x, it.y, 0);
     if (Math.abs(pp.rel) > 1.38) return;
-    if (it.kind !== "lamp" && propOccluded(it.x, it.y)) return;
     var u = focalPx() / pp.zcam; // pixels per metre at this depth
     var dark = th.dark;
     ctx.save();
@@ -4917,6 +5876,123 @@
       ctx.fillStyle = "rgba(246,251,253,.9)";
       ctx.beginPath();
       ctx.ellipse(pp.x, sy2 - 0.42 * u, 0.16 * u, 0.045 * u, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (it.kind === "neon") {
+      ctx.strokeStyle = "#39434d"; ctx.lineWidth = Math.max(2, 0.05 * u);
+      ctx.beginPath(); ctx.moveTo(pp.x, pp.y); ctx.lineTo(pp.x, pp.y - 2.3 * u); ctx.stroke();
+      var neonCol = (Math.round(it.x * 10) % 2) ? "#ff5fa2" : "#57d8ff";
+      ctx.save();
+      ctx.shadowColor = neonCol; ctx.shadowBlur = fxLevel === 0 ? 16 : 0;
+      ctx.fillStyle = "rgba(10,12,26,.92)";
+      roundRect(pp.x - 0.42 * u, pp.y - 2.55 * u, 0.84 * u, 1.15 * u, 0.1 * u); ctx.fill();
+      ctx.strokeStyle = neonCol; ctx.lineWidth = Math.max(2, 0.04 * u); ctx.stroke();
+      ctx.fillStyle = neonCol;
+      ctx.font = "900 " + Math.max(11, 0.52 * u) + "px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("夜", pp.x, pp.y - 2.22 * u);
+      ctx.fillText("市", pp.x, pp.y - 1.68 * u);
+      ctx.textBaseline = "alphabetic";
+      ctx.restore();
+    } else if (it.kind === "lantern") {
+      ctx.strokeStyle = "#3a2c1c"; ctx.lineWidth = Math.max(2, 0.05 * u);
+      ctx.beginPath(); ctx.moveTo(pp.x, pp.y); ctx.lineTo(pp.x, pp.y - 2.3 * u); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pp.x - 0.3 * u, pp.y - 2.3 * u);
+      ctx.lineTo(pp.x + 0.3 * u, pp.y - 2.3 * u); ctx.stroke();
+      var sway = REDUCED_MOTION ? 0 : Math.sin(timeAlive * 1.8 + it.x) * 0.05 * u;
+      ctx.strokeStyle = "#8a6a3a"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(pp.x + sway, pp.y - 2.3 * u);
+      ctx.lineTo(pp.x + sway, pp.y - 2.08 * u); ctx.stroke();
+      var lg2 = ctx.createRadialGradient(pp.x + sway, pp.y - 1.78 * u, 0,
+                                         pp.x + sway, pp.y - 1.78 * u, 0.55 * u);
+      lg2.addColorStop(0, "rgba(255,190,120,.95)");
+      lg2.addColorStop(0.55, "rgba(230,60,50,.92)");
+      lg2.addColorStop(1, "rgba(160,30,30,.9)");
+      ctx.save();
+      ctx.shadowColor = "#ff7a3a"; ctx.shadowBlur = fxLevel === 0 ? 16 : 0;
+      ctx.fillStyle = lg2;
+      ctx.beginPath();
+      ctx.ellipse(pp.x + sway, pp.y - 1.78 * u, 0.34 * u, 0.3 * u, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = "rgba(120,20,20,.7)"; ctx.lineWidth = 1.4;
+      for (var rib2 = -2; rib2 <= 2; rib2++) {
+        ctx.beginPath();
+        ctx.ellipse(pp.x + sway, pp.y - 1.78 * u, Math.abs(rib2) * 0.13 * u + 2, 0.3 * u, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#ffd95e";
+      ctx.font = "900 " + Math.max(10, 0.34 * u) + "px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("喜", pp.x + sway, pp.y - 1.78 * u);
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#c42a12";
+      ctx.fillRect(pp.x + sway - 0.03 * u, pp.y - 1.48 * u, 0.06 * u, 0.3 * u);
+    } else if (it.kind === "cross") {
+      ctx.fillStyle = "rgba(20,34,28,.4)";
+      ctx.beginPath();
+      ctx.ellipse(pp.x, pp.y, 0.4 * u, 0.1 * u, 0, 0, Math.PI * 2); ctx.fill();
+      var cg2 = ctx.createLinearGradient(pp.x - 0.3 * u, 0, pp.x + 0.3 * u, 0);
+      cg2.addColorStop(0, "#5c665e"); cg2.addColorStop(0.5, "#8a968c"); cg2.addColorStop(1, "#4c564e");
+      ctx.fillStyle = cg2;
+      ctx.fillRect(pp.x - 0.11 * u, pp.y - 1.7 * u, 0.22 * u, 1.7 * u);
+      ctx.fillRect(pp.x - 0.42 * u, pp.y - 1.38 * u, 0.84 * u, 0.2 * u);
+      ctx.fillRect(pp.x - 0.34 * u, pp.y - 0.16 * u, 0.68 * u, 0.16 * u);
+      ctx.fillStyle = "rgba(90,140,90,.55)";
+      ctx.beginPath();
+      ctx.ellipse(pp.x - 0.05 * u, pp.y - 0.5 * u, 0.16 * u, 0.3 * u, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (it.kind === "bamboo") {
+      for (var bi2 = 0; bi2 < 5; bi2++) {
+        var bx2 = pp.x + (bi2 - 2) * 0.24 * u;
+        var bh6 = (2.7 + ((bi2 * 37) % 10) / 12) * u;
+        var lean2 = (bi2 - 2) * 0.05 * u +
+          (REDUCED_MOTION ? 0 : Math.sin(timeAlive * 1.1 + it.x + bi2) * 0.03 * u);
+        ctx.strokeStyle = bi2 % 2 ? "#3e7a4a" : "#57a05e";
+        ctx.lineWidth = Math.max(2.5, 0.07 * u); ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(bx2, pp.y);
+        ctx.quadraticCurveTo(bx2 + lean2 * 0.4, pp.y - bh6 * 0.55, bx2 + lean2, pp.y - bh6);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(20,50,28,.8)"; ctx.lineWidth = Math.max(1.4, 0.03 * u);
+        for (var seg3 = 1; seg3 < 5; seg3++) {
+          var sy3 = pp.y - bh6 * seg3 / 5;
+          ctx.beginPath();
+          ctx.moveTo(bx2 + lean2 * seg3 / 5 - 0.05 * u, sy3);
+          ctx.lineTo(bx2 + lean2 * seg3 / 5 + 0.05 * u, sy3);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = "rgba(110,200,130,.85)"; ctx.lineWidth = Math.max(1.6, 0.035 * u);
+        for (var lf = 0; lf < 3; lf++) {
+          var ly2 = pp.y - bh6 * (0.72 + lf * 0.12);
+          ctx.beginPath();
+          ctx.moveTo(bx2 + lean2 * 0.85, ly2);
+          ctx.quadraticCurveTo(bx2 + lean2 + (lf % 2 ? 0.4 : -0.4) * u, ly2 - 0.14 * u,
+                               bx2 + lean2 + (lf % 2 ? 0.62 : -0.62) * u, ly2 + 0.06 * u);
+          ctx.stroke();
+        }
+      }
+    } else if (it.kind === "banner") {
+      ctx.strokeStyle = "#3a2c1c"; ctx.lineWidth = Math.max(2, 0.05 * u);
+      ctx.beginPath(); ctx.moveTo(pp.x, pp.y); ctx.lineTo(pp.x, pp.y - 2.6 * u); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pp.x - 0.34 * u, pp.y - 2.6 * u);
+      ctx.lineTo(pp.x + 0.34 * u, pp.y - 2.6 * u); ctx.stroke();
+      var wave2 = REDUCED_MOTION ? 0 : Math.sin(timeAlive * 2.6 + it.y) * 0.06 * u;
+      var bg6 = ctx.createLinearGradient(0, pp.y - 2.6 * u, 0, pp.y - 1.1 * u);
+      bg6.addColorStop(0, "#e8b81e"); bg6.addColorStop(1, "#c4901a");
+      ctx.fillStyle = bg6;
+      ctx.beginPath();
+      ctx.moveTo(pp.x - 0.3 * u, pp.y - 2.6 * u);
+      ctx.lineTo(pp.x + 0.3 * u, pp.y - 2.6 * u);
+      ctx.lineTo(pp.x + 0.3 * u + wave2, pp.y - 1.15 * u);
+      ctx.lineTo(pp.x + wave2, pp.y - 1.32 * u);
+      ctx.lineTo(pp.x - 0.3 * u + wave2, pp.y - 1.15 * u);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(120,80,10,.8)"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#8a1408";
+      ctx.font = "900 " + Math.max(11, 0.44 * u) + "px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("符", pp.x + wave2 * 0.4, pp.y - 2.15 * u);
+      ctx.fillText("令", pp.x + wave2 * 0.7, pp.y - 1.62 * u);
+      ctx.textBaseline = "alphabetic";
     } else if (it.kind === "snowman") {
       ctx.fillStyle = "rgba(70,104,138,.4)";
       ctx.beginPath();
@@ -4960,157 +6036,431 @@
     }
     ctx.restore();
   }
-  function drawMapProps() {
+  function drawDecorItem(it, th) {
+    var pp = projMap(it.x, it.y, 0);
+    if (Math.abs(pp.rel) > 1.38) return;
+    var u = focalPx() / pp.zcam;
+    var hgt = (it.kind === "lamp" ? 5.8 : it.kind === "bamboo" ? 3.4 :
+               it.kind === "banner" ? 2.7 : it.kind === "neon" ? 2.6 :
+               it.kind === "lantern" ? 2.5 : it.kind === "sign" ? 2.45 :
+               it.kind === "snowman" ? 1.95 : it.kind === "cross" ? 1.9 : 1.45) * u;
+    drawClipped(pp.x, Math.max(u * 0.98, 26), pp.y - hgt, pp.y + 6, pp.zcam,
+      function () { drawDecorItemRaw(it, th); });
+  }
+  function drawExplosive(b, th) {
+    var info = EXPLOSIVES[b.kind];
+    var pp = projMap(b.x, b.y, 0);
+    if (Math.abs(pp.rel) > 1.35) return;
+    var u = focalPx() / pp.zcam;
+    var topM = b.kind === "chandelier" ? 3.5 : b.kind === "electric" ? 1.45 :
+               b.kind === "furnace" ? 1.5 : b.kind === "gas" ? 1.35 : 1.05;
+    drawClipped(pp.x, Math.max(u * 0.62, 24), pp.y - topM * u, pp.y + 6, pp.zcam, function () {
+      ctx.save();
+      if (b.dead > 0) ctx.globalAlpha = clamp((0.8 - b.dead) / 0.8, 0, 1) * 0.85;
+      // pulsing hazard ring so dangerous items read at a glance
+      ctx.strokeStyle = "rgba(255,122,42," + (0.45 + Math.sin(timeAlive * 5 + b.x) * 0.2) + ")";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(pp.x, pp.y + 2, Math.max(u * 0.52, 12), Math.max(u * 0.15, 3.5), 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(20,34,48,.4)";
+      ctx.beginPath();
+      ctx.ellipse(pp.x + u * 0.08, pp.y, u * 0.4, Math.max(u * 0.1, 2), 0, 0, Math.PI * 2);
+      ctx.fill();
+      function cyl(wM, hM, cols) {
+        var bw = wM * u, bh = hM * u;
+        var bg = ctx.createLinearGradient(pp.x - bw / 2, 0, pp.x + bw / 2, 0);
+        bg.addColorStop(0, cols[0]); bg.addColorStop(0.35, cols[1]);
+        bg.addColorStop(0.55, cols[2]); bg.addColorStop(1, cols[0]);
+        ctx.fillStyle = bg;
+        roundRect(pp.x - bw / 2, pp.y - bh, bw, bh, Math.min(bw * 0.16, 8)); ctx.fill();
+        return { bw: bw, bh: bh };
+      }
+      function hazard(cyM, sM, glyph, col) {
+        if (u < 34) return;
+        ctx.save();
+        ctx.translate(pp.x, pp.y - cyM * u); ctx.rotate(Math.PI / 4);
+        var ds = sM * u;
+        ctx.fillStyle = "#f4f6f8"; ctx.fillRect(-ds, -ds, ds * 2, ds * 2);
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(-ds, -ds, ds * 2, ds * 2);
+        ctx.restore();
+        ctx.fillStyle = col;
+        ctx.font = "900 " + clamp(sM * u * 1.5, 9, 24) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(glyph, pp.x, pp.y - cyM * u);
+        ctx.textBaseline = "alphabetic";
+      }
+      function cap(hM, wM) {
+        if (th.capAmt < 0.4) return;
+        ctx.fillStyle = th.cap + (0.85 * th.capAmt) + ")";
+        ctx.beginPath();
+        ctx.ellipse(pp.x, pp.y - hM * u, wM * u * 0.46, Math.max(u * 0.045, 2), 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (b.kind === "barrel" || b.kind === "poison") {
+        var cols = b.kind === "poison" ? ["#0e3a1e", "#1e7a3c", "#35b558"] : ["#6e1206", "#c42a12", "#ec5426"];
+        var d1 = cyl(0.62, 0.95, cols);
+        [0.24, 0.5, 0.76].forEach(function (ry) {
+          ctx.fillStyle = "rgba(0,0,0,.34)";
+          ctx.fillRect(pp.x - d1.bw / 2, pp.y - d1.bh * ry, d1.bw, Math.max(d1.bh * 0.035, 1.6));
+          ctx.fillStyle = "rgba(255,255,255,.22)";
+          ctx.fillRect(pp.x - d1.bw / 2, pp.y - d1.bh * ry - Math.max(d1.bh * 0.03, 1.4), d1.bw,
+                       Math.max(d1.bh * 0.028, 1.2));
+        });
+        ctx.fillStyle = "rgba(255,217,94,.95)";
+        ctx.fillRect(pp.x - d1.bw / 2, pp.y - d1.bh * 0.63, d1.bw, Math.max(d1.bh * 0.085, 2));
+        hazard(0.34, 0.13, b.kind === "poison" ? "毒" : "!", b.kind === "poison" ? "#0e5a28" : "#c42a12");
+        cap(0.95, 0.62);
+      } else if (b.kind === "gas") {
+        var d2 = cyl(0.44, 1.18, ["#123a44", "#1e7a8c", "#35b5cc"]);
+        ctx.fillStyle = "#c8a97a";
+        ctx.fillRect(pp.x - u * 0.05, pp.y - 1.32 * u, u * 0.1, u * 0.16);
+        ctx.strokeStyle = "#8a6a3a"; ctx.lineWidth = Math.max(2, u * 0.035);
+        ctx.beginPath(); ctx.arc(pp.x, pp.y - 1.36 * u, u * 0.09, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(255,217,94,.95)";
+        ctx.fillRect(pp.x - d2.bw / 2, pp.y - d2.bh * 0.68, d2.bw, Math.max(d2.bh * 0.08, 2));
+        hazard(0.42, 0.11, "燃", "#0e5a6e");
+        cap(1.18, 0.44);
+      } else if (b.kind === "powder" || b.kind === "cage") {
+        var bw3 = 0.8 * u, bh3 = (b.kind === "cage" ? 0.95 : 0.66) * u;
+        var bg3 = ctx.createLinearGradient(pp.x - bw3 / 2, 0, pp.x + bw3 / 2, 0);
+        bg3.addColorStop(0, "#7a5a28"); bg3.addColorStop(0.5, "#c49a44"); bg3.addColorStop(1, "#6e4e20");
+        ctx.fillStyle = bg3;
+        roundRect(pp.x - bw3 / 2, pp.y - bh3, bw3, bh3, 4); ctx.fill();
+        ctx.strokeStyle = "rgba(52,36,14,.85)"; ctx.lineWidth = Math.max(2, u * 0.04);
+        ctx.strokeRect(pp.x - bw3 / 2, pp.y - bh3, bw3, bh3);
+        if (b.kind === "cage") { // bamboo slats over red firecrackers
+          ctx.fillStyle = "#c42a12";
+          for (var ci = 0; ci < 5; ci++)
+            ctx.fillRect(pp.x - bw3 * 0.36 + ci * bw3 * 0.16, pp.y - bh3 * 0.82, bw3 * 0.09, bh3 * 0.64);
+          ctx.strokeStyle = "rgba(120,150,70,.95)"; ctx.lineWidth = Math.max(2, u * 0.045);
+          for (var si = 0; si < 6; si++) {
+            ctx.beginPath();
+            ctx.moveTo(pp.x - bw3 / 2 + si * bw3 / 5, pp.y - bh3);
+            ctx.lineTo(pp.x - bw3 / 2 + si * bw3 / 5, pp.y);
+            ctx.stroke();
+          }
+          hazard(0.5, 0.12, "爆", "#c42a12");
+        } else {
+          ctx.fillStyle = "#c42a12";
+          ctx.font = "900 " + clamp(u * 0.3, 10, 30) + "px sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          if (u > 30) ctx.fillText("危險", pp.x, pp.y - bh3 * 0.52);
+          ctx.textBaseline = "alphabetic";
+          ctx.fillStyle = "rgba(20,16,8,.85)";
+          ctx.fillRect(pp.x - bw3 / 2, pp.y - bh3, bw3, Math.max(bh3 * 0.12, 2));
+        }
+        cap(b.kind === "cage" ? 0.95 : 0.66, 0.8);
+      } else if (b.kind === "electric") {
+        var bw4 = 0.72 * u, bh4 = 1.35 * u;
+        var bg4 = ctx.createLinearGradient(pp.x - bw4 / 2, 0, pp.x + bw4 / 2, 0);
+        bg4.addColorStop(0, "#2c3a34"); bg4.addColorStop(0.5, "#4a5e54"); bg4.addColorStop(1, "#22302a");
+        ctx.fillStyle = bg4;
+        roundRect(pp.x - bw4 / 2, pp.y - bh4, bw4, bh4, 5); ctx.fill();
+        ctx.strokeStyle = "rgba(10,16,12,.9)"; ctx.lineWidth = Math.max(2, u * 0.035);
+        ctx.strokeRect(pp.x - bw4 / 2, pp.y - bh4, bw4, bh4);
+        ctx.beginPath(); ctx.moveTo(pp.x, pp.y - bh4); ctx.lineTo(pp.x, pp.y); ctx.stroke();
+        // lightning bolt, sparking
+        var spark = REDUCED_MOTION ? 0.8 : 0.6 + Math.abs(Math.sin(timeAlive * 9 + b.x * 3)) * 0.4;
+        ctx.fillStyle = "rgba(255,233,74," + spark + ")";
+        ctx.shadowColor = "#ffe94a"; ctx.shadowBlur = fxLevel === 0 ? 12 : 0;
+        ctx.beginPath();
+        ctx.moveTo(pp.x + u * 0.06, pp.y - 1.18 * u);
+        ctx.lineTo(pp.x - u * 0.14, pp.y - 0.78 * u);
+        ctx.lineTo(pp.x - u * 0.01, pp.y - 0.78 * u);
+        ctx.lineTo(pp.x - u * 0.08, pp.y - 0.42 * u);
+        ctx.lineTo(pp.x + u * 0.16, pp.y - 0.86 * u);
+        ctx.lineTo(pp.x + u * 0.02, pp.y - 0.86 * u);
+        ctx.closePath(); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffd95e";
+        ctx.fillRect(pp.x - bw4 / 2, pp.y - bh4, bw4, Math.max(bh4 * 0.07, 2));
+      } else if (b.kind === "firecracker") {
+        for (var fi = 0; fi < 4; fi++) {
+          var fx = pp.x + (fi - 1.5) * u * 0.17;
+          var fg = ctx.createLinearGradient(fx - u * 0.08, 0, fx + u * 0.08, 0);
+          fg.addColorStop(0, "#7a0e06"); fg.addColorStop(0.5, "#e03a1e"); fg.addColorStop(1, "#6e0c04");
+          ctx.fillStyle = fg;
+          roundRect(fx - u * 0.085, pp.y - 0.72 * u, u * 0.17, 0.72 * u, 3); ctx.fill();
+        }
+        ctx.fillStyle = "#ffd95e";
+        ctx.fillRect(pp.x - u * 0.36, pp.y - 0.52 * u, u * 0.72, Math.max(u * 0.09, 2));
+        ctx.fillRect(pp.x - u * 0.36, pp.y - 0.2 * u, u * 0.72, Math.max(u * 0.09, 2));
+        if (!REDUCED_MOTION) { // fuse spark
+          ctx.fillStyle = "#fff3b0";
+          ctx.shadowColor = "#ffb020"; ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(pp.x + Math.sin(timeAlive * 17) * 3, pp.y - 0.8 * u,
+                  Math.max(u * 0.045, 2), 0, Math.PI * 2);
+          ctx.fill(); ctx.shadowBlur = 0;
+        }
+      } else if (b.kind === "josspaper") {
+        for (var ji = 0; ji < 4; ji++) {
+          var jy = pp.y - ji * u * 0.13;
+          ctx.fillStyle = ji % 2 ? "#e8d9a8" : "#f4e8c4";
+          ctx.beginPath();
+          ctx.ellipse(pp.x + (ji % 2 ? u * 0.04 : -u * 0.03), jy - u * 0.08,
+                      u * (0.44 - ji * 0.045), u * 0.13, ji * 0.12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(160,120,50,.6)"; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+        ctx.fillStyle = "#c42a12";
+        ctx.beginPath(); ctx.arc(pp.x, pp.y - 0.52 * u, Math.max(u * 0.13, 4), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffd95e";
+        ctx.font = "900 " + clamp(u * 0.17, 8, 20) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        if (u > 30) ctx.fillText("冥", pp.x, pp.y - 0.52 * u);
+        ctx.textBaseline = "alphabetic";
+      } else if (b.kind === "chandelier") {
+        var cy = pp.y - 2.15 * u;
+        ctx.strokeStyle = "rgba(30,30,36,.95)"; ctx.lineWidth = Math.max(2, u * 0.04);
+        ctx.beginPath(); ctx.moveTo(pp.x, cy - 1.3 * u); ctx.lineTo(pp.x, cy); ctx.stroke();
+        for (var li2 = 0; li2 < 5; li2++) {
+          var lx = pp.x + (li2 - 2) * u * 0.3;
+          ctx.beginPath();
+          ctx.moveTo(pp.x, cy + u * 0.22);
+          ctx.quadraticCurveTo(lx, cy + u * 0.3, lx, cy - u * 0.08);
+          ctx.stroke();
+          ctx.fillStyle = "#f4ecd8";
+          ctx.fillRect(lx - u * 0.035, cy - u * 0.3, u * 0.07, u * 0.22);
+          var fl = REDUCED_MOTION ? 1 : 0.8 + Math.sin(timeAlive * 11 + li2 * 2.3) * 0.25;
+          ctx.fillStyle = "rgba(255,214,120," + fl + ")";
+          ctx.shadowColor = "#ffb020"; ctx.shadowBlur = fxLevel === 0 ? 12 : 0;
+          ctx.beginPath();
+          ctx.ellipse(lx, cy - u * 0.38, Math.max(u * 0.045, 2), Math.max(u * 0.09, 3), 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.shadowBlur = 0;
+        }
+        ctx.strokeStyle = "#8a6a2a"; ctx.lineWidth = Math.max(2.5, u * 0.055);
+        ctx.beginPath();
+        ctx.ellipse(pp.x, cy + u * 0.1, u * 0.68, u * 0.16, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(220,240,255,.85)";
+        for (var di = 0; di < 7; di++) {
+          var dx2 = pp.x + (di - 3) * u * 0.2;
+          ctx.beginPath();
+          ctx.moveTo(dx2, cy + u * 0.2); ctx.lineTo(dx2 + u * 0.05, cy + u * 0.34);
+          ctx.lineTo(dx2, cy + u * 0.46); ctx.lineTo(dx2 - u * 0.05, cy + u * 0.34);
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (b.kind === "furnace") {
+        var bw5 = 1.0 * u, bh5 = 1.3 * u;
+        var bg5 = ctx.createRadialGradient(pp.x - bw5 * 0.2, pp.y - bh5 * 0.7, bw5 * 0.1,
+                                           pp.x, pp.y - bh5 * 0.5, bw5 * 0.85);
+        bg5.addColorStop(0, "#7a5a3a"); bg5.addColorStop(0.6, "#4a3423"); bg5.addColorStop(1, "#2c1e14");
+        ctx.fillStyle = bg5;
+        ctx.beginPath();
+        ctx.ellipse(pp.x, pp.y - bh5 * 0.52, bw5 / 2, bh5 * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#c49a44"; ctx.lineWidth = Math.max(2, u * 0.04);
+        ctx.beginPath();
+        ctx.ellipse(pp.x, pp.y - bh5 * 0.78, bw5 * 0.42, bh5 * 0.14, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#3a2a1a";
+        ctx.fillRect(pp.x - u * 0.11, pp.y - 1.48 * u, u * 0.22, u * 0.24);
+        // fire mouth
+        var glowK = REDUCED_MOTION ? 0.8 : 0.65 + Math.sin(timeAlive * 7 + b.x) * 0.3;
+        var mg = ctx.createRadialGradient(pp.x, pp.y - 0.42 * u, 0, pp.x, pp.y - 0.42 * u, u * 0.34);
+        mg.addColorStop(0, "rgba(255,240,190," + glowK + ")");
+        mg.addColorStop(0.5, "rgba(255,140,40," + (glowK * 0.85) + ")");
+        mg.addColorStop(1, "rgba(180,40,10,0)");
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.ellipse(pp.x, pp.y - 0.42 * u, u * 0.3, u * 0.26, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#c49a44";
+        ctx.beginPath();
+        ctx.ellipse(pp.x, pp.y - 0.42 * u, u * 0.3, u * 0.26, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        hazard(1.02, 0.11, "丹", "#8a5a10");
+      }
+      ctx.restore();
+    });
+  }
+  function drawZone(zn) {
+    var pp = projMap(zn.x, zn.y, 0);
+    if (Math.abs(pp.rel) > 1.4) return;
+    var u = focalPx() / pp.zcam;
+    var fade = clamp(Math.min(zn.t / 0.3, (zn.dur - zn.t) / 0.8), 0, 1);
+    drawClipped(pp.x, zn.r * u, pp.y - u * 1.1, pp.y + u * 0.4, pp.zcam, function () {
+      ctx.save();
+      ctx.globalAlpha = fade;
+      var fire = zn.type === "fire";
+      ctx.fillStyle = fire ? "rgba(120,30,8,.5)" : "rgba(20,80,40,.5)";
+      ctx.beginPath();
+      ctx.ellipse(pp.x, pp.y, zn.r * u, zn.r * u * 0.26, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = fire ? "rgba(255,140,40,.8)" : "rgba(87,216,160,.8)";
+      ctx.lineWidth = 2.5; ctx.stroke();
+      var n = fxLevel === 2 ? 7 : 13;
+      for (var i = 0; i < n; i++) {
+        var a = i * 2.39996 + zn.x;
+        var rr = zn.r * u * (0.25 + ((i * 37) % 60) / 80);
+        var fx2 = pp.x + Math.cos(a) * rr;
+        var fy2 = pp.y + Math.sin(a) * rr * 0.26;
+        if (fire) {
+          var fh = u * (0.34 + ((i * 29) % 40) / 90) *
+            (REDUCED_MOTION ? 1 : 0.8 + Math.sin(timeAlive * 13 + i * 2.7) * 0.3);
+          var fg2 = ctx.createLinearGradient(0, fy2 - fh, 0, fy2);
+          fg2.addColorStop(0, "rgba(255,220,130,.9)");
+          fg2.addColorStop(0.55, "rgba(255,130,40,.85)");
+          fg2.addColorStop(1, "rgba(190,40,12,.7)");
+          ctx.fillStyle = fg2;
+          ctx.beginPath();
+          ctx.moveTo(fx2 - u * 0.11, fy2);
+          ctx.quadraticCurveTo(fx2, fy2 - fh * 1.25, fx2 + u * 0.11, fy2);
+          ctx.closePath(); ctx.fill();
+        } else {
+          var br = u * (0.07 + ((i * 31) % 30) / 260) *
+            (REDUCED_MOTION ? 1 : 0.75 + Math.sin(timeAlive * 6 + i * 3.1) * 0.35);
+          ctx.fillStyle = "rgba(140,255,190,.55)";
+          ctx.beginPath(); ctx.arc(fx2, fy2 - br, Math.max(br, 2), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    });
+  }
+  // Props as depth-tagged draw items, merged with zombies/corpses in
+  // draw() so everything in the yard sorts by feet depth together.
+  function collectMapProps() {
     var th = mapTheme();
-    // crate tops: snow-dusted wood surface the raycast front cannot show
+    var items = [];
     MAP_OBST.forEach(function (o) {
       if (o.kind !== "crate") return;
       var cx = o.x + o.w / 2, cy = o.y + o.d / 2;
-      if (Math.abs(projMap(cx, cy, o.h).rel) > 1.4 || propOccluded(cx, cy)) return;
-      projPoly([[o.x, o.y], [o.x + o.w, o.y], [o.x + o.w, o.y + o.d], [o.x, o.y + o.d]],
-        o.h, "rgba(150,116,72,.96)", "rgba(70,48,22,.8)", 2);
-      for (var pl = 1; pl < 4; pl++) {
-        var a = projMap(o.x, o.y + o.d * pl / 4, o.h);
-        var b = projMap(o.x + o.w, o.y + o.d * pl / 4, o.h);
-        if (Math.abs(a.rel) > 1.45 || Math.abs(b.rel) > 1.45) continue;
-        ctx.strokeStyle = "rgba(80,54,26,.55)"; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      groundEllipse(cx, cy, 0.72, 0.66, 0.3, "rgba(248,252,254,.82)");
-      groundEllipse(cx - 0.4, cy + 0.35, 0.4, 0.34, -0.4, "rgba(248,252,254,.6)");
+      var d = Math.hypot(cx - player.x, cy - player.y);
+      items.push({ d: d, fn: function () {
+        var pp = projMap(cx, cy, o.h);
+        if (Math.abs(pp.rel) > 1.4) return;
+        drawClipped(pp.x, focalPx() * 1.3 / pp.zcam, pp.y - 30, pp.y + 40, pp.zcam, function () {
+          projPoly([[o.x, o.y], [o.x + o.w, o.y], [o.x + o.w, o.y + o.d], [o.x, o.y + o.d]],
+            o.h, "rgba(150,116,72,.96)", "rgba(70,48,22,.8)", 2);
+          for (var pl = 1; pl < 4; pl++) {
+            var a = projMap(o.x, o.y + o.d * pl / 4, o.h);
+            var b2 = projMap(o.x + o.w, o.y + o.d * pl / 4, o.h);
+            if (Math.abs(a.rel) > 1.45 || Math.abs(b2.rel) > 1.45) continue;
+            ctx.strokeStyle = "rgba(80,54,26,.55)"; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+          }
+          if (th.capAmt >= 0.4) {
+            groundEllipse(cx, cy, 0.72, 0.66, 0.3, th.cap + (0.75 * th.capAmt) + ")");
+            groundEllipse(cx - 0.4, cy + 0.35, 0.4, 0.34, -0.4, th.cap + (0.55 * th.capAmt) + ")");
+          }
+        });
+      } });
     });
-    // set dressing, far to near
-    MAP_DECOR.slice().sort(function (a, b) {
-      return Math.hypot(b.x - player.x, b.y - player.y) -
-             Math.hypot(a.x - player.x, a.y - player.y);
-    }).forEach(function (it) { drawDecorItem(it, th); });
-    // spawn portals: green fog column + swirling arcs
+    curMap.decor.forEach(function (it) {
+      items.push({ d: Math.hypot(it.x - player.x, it.y - player.y),
+                   fn: function () { drawDecorItem(it, th); } });
+    });
     portals.forEach(function (pt) {
-      var pp = projMap(pt.x, pt.y, 0);
-      if (Math.abs(pp.rel) > 1.35) return;
-      var hgt = focalPx() * 2.4 / pp.zcam, wid = focalPx() * 0.85 / pp.zcam;
-      var a = clamp(1 - pt.t / 1.6, 0, 1);
-      ctx.save();
-      var grad = ctx.createLinearGradient(0, pp.y - hgt, 0, pp.y);
-      grad.addColorStop(0, "rgba(141,255,87,0)");
-      grad.addColorStop(0.6, "rgba(141,255,87," + (0.34 * a) + ")");
-      grad.addColorStop(1, "rgba(141,255,87," + (0.55 * a) + ")");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.ellipse(pp.x, pp.y - hgt / 2, Math.max(wid, 6), hgt / 2, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(141,255,87," + (0.85 * a) + ")"; ctx.lineWidth = 2.5;
-      for (var arc = 0; arc < 3; arc++) {
-        var ay = pp.y - hgt * (0.18 + arc * 0.3);
-        var aw = Math.max(wid * (1 - arc * 0.18), 6);
-        var ph = timeAlive * 6 + arc * 2.1;
-        ctx.beginPath();
-        ctx.ellipse(pp.x, ay, aw, Math.max(aw * 0.24, 3), 0, ph, ph + Math.PI * 1.35);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.ellipse(pp.x, pp.y, Math.max(wid, 6), Math.max(wid * 0.26, 3), 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      items.push({ d: Math.hypot(pt.x - player.x, pt.y - player.y), fn: function () {
+        var pp = projMap(pt.x, pt.y, 0);
+        if (Math.abs(pp.rel) > 1.35) return;
+        var hgt = focalPx() * 2.4 / pp.zcam, wid = focalPx() * 0.85 / pp.zcam;
+        drawClipped(pp.x, Math.max(wid, 8), pp.y - hgt, pp.y + 4, pp.zcam, function () {
+          var a = clamp(1 - pt.t / 1.6, 0, 1);
+          ctx.save();
+          var grad = ctx.createLinearGradient(0, pp.y - hgt, 0, pp.y);
+          grad.addColorStop(0, "rgba(141,255,87,0)");
+          grad.addColorStop(0.6, "rgba(141,255,87," + (0.34 * a) + ")");
+          grad.addColorStop(1, "rgba(141,255,87," + (0.55 * a) + ")");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(pp.x, pp.y - hgt / 2, Math.max(wid, 6), hgt / 2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(141,255,87," + (0.85 * a) + ")"; ctx.lineWidth = 2.5;
+          for (var arc = 0; arc < 3; arc++) {
+            var ay = pp.y - hgt * (0.18 + arc * 0.3);
+            var aw = Math.max(wid * (1 - arc * 0.18), 6);
+            var ph = timeAlive * 6 + arc * 2.1;
+            ctx.beginPath();
+            ctx.ellipse(pp.x, ay, aw, Math.max(aw * 0.24, 3), 0, ph, ph + Math.PI * 1.35);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.ellipse(pp.x, pp.y, Math.max(wid, 6), Math.max(wid * 0.26, 3), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+      } });
     });
-    // explosive barrels: ribbed, rusted, snow-capped, hazard diamond
+    mapZones.forEach(function (zn) {
+      items.push({ d: Math.hypot(zn.x - player.x, zn.y - player.y) + 0.4,
+                   fn: function () { drawZone(zn); } });
+    });
     barrels.forEach(function (b) {
-      var pp = projMap(b.x, b.y, 0);
-      if (Math.abs(pp.rel) > 1.35 || propOccluded(b.x, b.y)) return;
-      var bh = focalPx() * 0.95 / pp.zcam, bw = focalPx() * 0.62 / pp.zcam;
-      ctx.save();
-      ctx.fillStyle = "rgba(20,34,48,.4)";
-      ctx.beginPath();
-      ctx.ellipse(pp.x + bw * 0.14, pp.y, bw * 0.62, Math.max(bw * 0.16, 2), 0, 0, Math.PI * 2);
-      ctx.fill();
-      var bg = ctx.createLinearGradient(pp.x - bw / 2, 0, pp.x + bw / 2, 0);
-      bg.addColorStop(0, "#6e1206"); bg.addColorStop(0.32, "#c42a12");
-      bg.addColorStop(0.52, "#ec5426"); bg.addColorStop(0.78, "#a81e0c"); bg.addColorStop(1, "#5e0e04");
-      ctx.fillStyle = bg;
-      roundRect(pp.x - bw / 2, pp.y - bh, bw, bh, Math.min(bw * 0.16, 8)); ctx.fill();
-      [0.24, 0.5, 0.76].forEach(function (ry) { // rolling ribs
-        ctx.fillStyle = "rgba(0,0,0,.34)";
-        ctx.fillRect(pp.x - bw / 2, pp.y - bh * ry, bw, Math.max(bh * 0.035, 1.6));
-        ctx.fillStyle = "rgba(255,255,255,.22)";
-        ctx.fillRect(pp.x - bw / 2, pp.y - bh * ry - Math.max(bh * 0.03, 1.4), bw,
-                     Math.max(bh * 0.028, 1.2));
-      });
-      ctx.fillStyle = "rgba(255,217,94,.95)";
-      ctx.fillRect(pp.x - bw / 2, pp.y - bh * 0.63, bw, Math.max(bh * 0.085, 2));
-      if (bw > 22) { // hazard diamond
-        ctx.save();
-        ctx.translate(pp.x, pp.y - bh * 0.36); ctx.rotate(Math.PI / 4);
-        var ds = bw * 0.21;
-        ctx.fillStyle = "#f4f6f8"; ctx.fillRect(-ds, -ds, ds * 2, ds * 2);
-        ctx.strokeStyle = "#c42a12"; ctx.lineWidth = 2; ctx.strokeRect(-ds, -ds, ds * 2, ds * 2);
-        ctx.restore();
-        ctx.fillStyle = "#c42a12";
-        ctx.font = "900 " + clamp(bw * 0.34, 9, 22) + "px sans-serif";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("!", pp.x, pp.y - bh * 0.36);
-        ctx.textBaseline = "alphabetic";
-      }
-      ctx.fillStyle = "rgba(246,251,253,.92)"; // snow cap
-      ctx.beginPath();
-      ctx.ellipse(pp.x, pp.y - bh, bw * 0.46, Math.max(bh * 0.045, 2), 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      if (b.dead > 0.8) return;
+      items.push({ d: Math.hypot(b.x - player.x, b.y - player.y),
+                   fn: function () { drawExplosive(b, th); } });
     });
-    // reward points: light beam + floating orb + ground ring + label
     mapPickups.forEach(function (pk) {
-      var info = MAP_PICKUP_INFO[pk.kind];
-      var ground = projMap(pk.x, pk.y, 0);
-      if (Math.abs(ground.rel) > 1.35 || propOccluded(pk.x, pk.y)) return;
-      var pp = projMap(pk.x, pk.y, 1.15);
-      var r = clamp(focalPx() * 0.24 / pp.zcam, 8, 40);
-      ctx.save();
-      ctx.globalAlpha = pk.taken > 0 ? 0.28 : 1;
-      if (pk.taken <= 0 && fxLevel < 2) { // beacon beam so rewards read across the yard
-        var beamH = focalPx() * 3.4 / pp.zcam;
-        var beam = ctx.createLinearGradient(0, ground.y - beamH, 0, ground.y);
-        beam.addColorStop(0, info.color + "00");
-        beam.addColorStop(1, info.color + "55");
-        ctx.fillStyle = beam;
-        ctx.beginPath();
-        ctx.moveTo(pp.x - r * 0.5, ground.y);
-        ctx.lineTo(pp.x - r * 0.16, ground.y - beamH);
-        ctx.lineTo(pp.x + r * 0.16, ground.y - beamH);
-        ctx.lineTo(pp.x + r * 0.5, ground.y);
-        ctx.closePath(); ctx.fill();
-      }
-      ctx.strokeStyle = info.color; ctx.lineWidth = 3;
-      ctx.shadowColor = info.color; ctx.shadowBlur = fxLevel === 0 ? 12 : 0;
-      ctx.beginPath();
-      ctx.ellipse(ground.x, ground.y, Math.max(r * 1.5, 16),
-                  Math.max(r * 0.4, 5), 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha *= 0.55;
-      ctx.beginPath();
-      ctx.ellipse(ground.x, ground.y, Math.max(r * (1.9 + Math.sin(timeAlive * 3.4 + pk.x) * 0.22), 20),
-                  Math.max(r * 0.52, 6), 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = pk.taken > 0 ? 0.28 : 1;
-      var bobY = Math.sin(timeAlive * 3 + pk.x) * 7;
-      var glow = ctx.createRadialGradient(pp.x, pp.y + bobY, 0, pp.x, pp.y + bobY, r * 2.2);
-      glow.addColorStop(0, info.color + "bb"); glow.addColorStop(1, info.color + "00");
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(pp.x, pp.y + bobY, r * 2.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(6,14,10,.85)";
-      ctx.beginPath(); ctx.arc(pp.x, pp.y + bobY, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = info.color;
-      ctx.font = "900 " + Math.round(r * 0.95) + "px sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(info.icon, pp.x, pp.y + bobY + 1);
-      ctx.font = "800 12px sans-serif";
-      ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 5;
-      if (pp.dist < 15)
-        ctx.fillText(pk.taken > 0 ? pk.label + " " + Math.ceil(pk.taken) + "s"
-                                  : pk.label + "・" + info.name,
-                     pp.x, pp.y + bobY + r + 15);
-      ctx.textBaseline = "alphabetic";
-      ctx.restore();
+      items.push({ d: Math.hypot(pk.x - player.x, pk.y - player.y), fn: function () {
+        var info = MAP_PICKUP_INFO[pk.kind];
+        var ground = projMap(pk.x, pk.y, 0);
+        if (Math.abs(ground.rel) > 1.35) return;
+        var pp = projMap(pk.x, pk.y, 1.15);
+        var r = clamp(focalPx() * 0.24 / pp.zcam, 8, 40);
+        // label floor: probe spans the full label text, not just the
+        // orb, so the label never prints over nearer cover unclipped
+        ctx.save();
+        ctx.font = "800 12px sans-serif";
+        var labelHalf = ctx.measureText(pk.taken > 0
+          ? pk.label + " " + Math.ceil(pk.taken) + "s"
+          : pk.label + "・" + info.name).width / 2 + 6;
+        ctx.restore();
+        drawClipped(pp.x, Math.max(r * 2.4, 30, labelHalf), ground.y - focalPx() * 3.4 / pp.zcam,
+                    ground.y + 8, pp.zcam, function () {
+          ctx.save();
+          ctx.globalAlpha = pk.taken > 0 ? 0.28 : 1;
+          if (pk.taken <= 0 && fxLevel < 2) {
+            var beamH = focalPx() * 3.4 / pp.zcam;
+            var beam = ctx.createLinearGradient(0, ground.y - beamH, 0, ground.y);
+            beam.addColorStop(0, info.color + "00");
+            beam.addColorStop(1, info.color + "55");
+            ctx.fillStyle = beam;
+            ctx.beginPath();
+            ctx.moveTo(pp.x - r * 0.5, ground.y);
+            ctx.lineTo(pp.x - r * 0.16, ground.y - beamH);
+            ctx.lineTo(pp.x + r * 0.16, ground.y - beamH);
+            ctx.lineTo(pp.x + r * 0.5, ground.y);
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.strokeStyle = info.color; ctx.lineWidth = 3;
+          ctx.shadowColor = info.color; ctx.shadowBlur = fxLevel === 0 ? 12 : 0;
+          ctx.beginPath();
+          ctx.ellipse(ground.x, ground.y, Math.max(r * 1.5, 16),
+                      Math.max(r * 0.4, 5), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha *= 0.55;
+          ctx.beginPath();
+          ctx.ellipse(ground.x, ground.y, Math.max(r * (1.9 + Math.sin(timeAlive * 3.4 + pk.x) * 0.22), 20),
+                      Math.max(r * 0.52, 6), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = pk.taken > 0 ? 0.28 : 1;
+          var bobY = Math.sin(timeAlive * 3 + pk.x) * 7;
+          var glow = ctx.createRadialGradient(pp.x, pp.y + bobY, 0, pp.x, pp.y + bobY, r * 2.2);
+          glow.addColorStop(0, info.color + "bb"); glow.addColorStop(1, info.color + "00");
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(pp.x, pp.y + bobY, r * 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(6,14,10,.85)";
+          ctx.beginPath(); ctx.arc(pp.x, pp.y + bobY, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = info.color;
+          ctx.font = "900 " + Math.round(r * 0.95) + "px sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(info.icon, pp.x, pp.y + bobY + 1);
+          ctx.font = "800 12px sans-serif";
+          ctx.shadowColor = "rgba(0,0,0,.85)"; ctx.shadowBlur = 5;
+          if (pp.dist < 15)
+            ctx.fillText(pk.taken > 0 ? pk.label + " " + Math.ceil(pk.taken) + "s"
+                                      : pk.label + "・" + info.name,
+                         pp.x, pp.y + bobY + r + 15);
+          ctx.textBaseline = "alphabetic";
+          ctx.restore();
+        });
+      } });
     });
+    return items;
   }
   function drawMapHud() {
     if (!mapMode || (state !== "playing" && state !== "paused")) return;
@@ -5124,11 +6474,6 @@
     ctx.save();
     roundRect(x0, y0, size, size, 8); ctx.clip();
     ctx.fillStyle = "rgba(210,228,240,.16)"; ctx.fillRect(x0, y0, size, size);
-    ctx.strokeStyle = "rgba(232,184,64,.35)"; ctx.lineWidth = 1.4;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x0 + 18 * sc, y0); ctx.lineTo(x0 + 18 * sc, y0 + size);
-    ctx.stroke(); ctx.setLineDash([]);
     MAP_OBST.forEach(function (o) {
       if (o.kind === "wall") return;
       ctx.fillStyle = o.kind === "crate" ? "rgba(190,150,90,.9)" : rgbCss(o.c, 1.15, 0.92);
@@ -5149,9 +6494,11 @@
       ctx.shadowBlur = 0;
     });
     barrels.forEach(function (b) {
-      ctx.fillStyle = "#ff5a2a";
+      if (b.dead > 0) return;
+      ctx.fillStyle = EXPLOSIVES[b.kind].dot;
       ctx.beginPath();
-      ctx.arc(x0 + b.x * sc, y0 + size - b.y * sc, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.arc(x0 + b.x * sc, y0 + size - b.y * sc,
+              EXPLOSIVES[b.kind].radius > 4 ? 3.4 : 2.4, 0, Math.PI * 2); ctx.fill();
     });
     zombies.forEach(function (z) {
       ctx.fillStyle = z.type === 3 ? "#ffd95e" : z.elite ? "#ffc440" : "#ff4055";
@@ -5185,8 +6532,8 @@
     var obj = bossRef
       ? "大佬：" + bossInfo(bossRef).full + (bossInfo(bossRef).weak ? "・射" + bossInfo(bossRef).weak + "弱點" : "・爆頭打")
       : !bossSpawned
-        ? "目標：第 " + subWave + "/3 波・剩敵 " + remainingEnemies() + "・之後大佬北門出"
-        : "目標：大佬嚟緊，守北門";
+        ? "目標：第 " + subWave + "/3 波・剩敵 " + remainingEnemies() + "・之後大佬" + curMap.gateName + "出"
+        : "目標：大佬嚟緊，守住" + curMap.gateName;
     ctx.font = "800 12px sans-serif";
     var tw = ctx.measureText(obj).width + 22;
     ctx.fillStyle = "rgba(6,16,24,.72)";
@@ -5198,6 +6545,31 @@
     ctx.restore();
   }
 
+  function drawCorpse(c) {
+    var cg = zGeom(c);
+    if (Math.abs(cg.rel) > 1.35) return;
+    function inner() {
+      var cname = c.type === 3 ? BOSS_SPRITE[c.bossKind || 0] : TYPE_SPRITE[c.type];
+      var cframes = SPRITES[cname] || [];
+      var cimg = cframes[0];
+      if (!spriteReady(cimg) && spriteReady(cframes[1])) cimg = cframes[1];
+      var k = clamp(c.t / 0.55, 0, 1), ease = 1 - Math.pow(1 - k, 3);
+      ctx.save();
+      ctx.globalAlpha = c.t < 0.55 ? 1 : clamp(1 - (c.t - 0.55) / 0.4, 0, 1);
+      ctx.translate(cg.cx, cg.groundY);
+      ctx.rotate(c.dir * ease * 1.42);
+      if (spriteReady(cimg)) {
+        var cw = cg.height * (cimg.naturalWidth / cimg.naturalHeight);
+        ctx.drawImage(cimg, -cw / 2, -cg.height, cw, cg.height);
+      } else {
+        drawFallbackFigure(cname, cg.height * 0.45, cg.height, c.phase || 0);
+      }
+      ctx.restore();
+    }
+    if (mapMode && typeof c.mx === "number")
+      drawClipped(cg.cx, cg.height * 0.72, cg.groundY - cg.height, cg.groundY + 8, cg.zcam, inner);
+    else inner();
+  }
   function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.save();
@@ -5238,38 +6610,37 @@
         if (Math.abs(pp.rel) > 1.35) return;
         var gg = groundParams();
         var rw = gg.focal * sp.r / pp.zcam;
-        ctx.save();
-        ctx.globalAlpha = clamp(0.5 * (1 - sp.t / 7), 0, 0.5);
-        ctx.fillStyle = sp.color || "#5e0a14"; // blood, or grenade scorch
-        ctx.beginPath();
-        ctx.ellipse(pp.x, pp.y, rw, rw * 0.24, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-      corpses.forEach(function (c) {
-        var cg = zGeom(c);
-        if (Math.abs(cg.rel) > 1.35) return;
-        var cname = c.type === 3 ? BOSS_SPRITE[c.bossKind || 0] : TYPE_SPRITE[c.type];
-        var cimg = SPRITES[cname][0];
-        if (!spriteReady(cimg) && spriteReady(SPRITES[cname][1])) cimg = SPRITES[cname][1];
-        var k = clamp(c.t / 0.55, 0, 1), ease = 1 - Math.pow(1 - k, 3);
-        ctx.save();
-        ctx.globalAlpha = c.t < 0.55 ? 1 : clamp(1 - (c.t - 0.55) / 0.4, 0, 1);
-        ctx.translate(cg.cx, cg.groundY);
-        ctx.rotate(c.dir * ease * 1.42);
-        if (spriteReady(cimg)) {
-          var cw = cg.height * (cimg.naturalWidth / cimg.naturalHeight);
-          ctx.drawImage(cimg, -cw / 2, -cg.height, cw, cg.height);
-        } else {
-          drawFallbackFigure(cname, cg.height * 0.45, cg.height, c.phase || 0);
+        function drawSplat() {
+          ctx.save();
+          ctx.globalAlpha = clamp(0.5 * (1 - sp.t / 7), 0, 0.5);
+          ctx.fillStyle = sp.color || "#5e0a14"; // blood, or grenade scorch
+          ctx.beginPath();
+          ctx.ellipse(pp.x, pp.y, rw, rw * 0.24, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
-        ctx.restore();
+        if (mapMode && typeof sp.mx === "number")
+          drawClipped(pp.x, rw, pp.y - rw * 0.3, pp.y + rw * 0.3, pp.zcam, drawSplat);
+        else drawSplat();
       });
-      if (mapMode) drawMapProps();
-      var order = zombies.slice().sort(function (a, b) {
-        return mapMode ? b.mapDist - a.mapDist : a.depth - b.depth;
-      });
-      for (var i = 0; i < order.length; i++) drawZombie(order[i]);
+      if (mapMode) {
+        // one depth-sorted list by feet distance: props, corpses and
+        // zombies interleave correctly, each clipped against nearer walls
+        var renderList = collectMapProps();
+        corpses.forEach(function (c) {
+          renderList.push({ d: typeof c.mapDist === "number" ? c.mapDist : 9,
+                            fn: function () { drawCorpse(c); } });
+        });
+        zombies.forEach(function (z) {
+          renderList.push({ d: z.mapDist, fn: function () { drawZombieClipped(z); } });
+        });
+        renderList.sort(function (a, b) { return b.d - a.d; });
+        renderList.forEach(function (it) { it.fn(); });
+      } else {
+        corpses.forEach(drawCorpse);
+        var order = zombies.slice().sort(function (a, b) { return a.depth - b.depth; });
+        for (var i = 0; i < order.length; i++) drawZombie(order[i]);
+      }
       for (var b = 0; b < beams.length; b++) {
         var bm = beams[b], a = 1 - bm.t / 0.13;
         ctx.save();
@@ -5373,12 +6744,12 @@
       if (frameEma > 24 && fxLevel < 2) {
         fastFrames = 0;
         if (++slowFrames > 90) {
-          slowFrames = 0; fxLevel++; lowFx = fxLevel === 2; resize();
+          slowFrames = 0; fxLevel++; lowFx = fxLevel === 2; resize(); savePrefs();
           toast(fxLevel === 1 ? "效能模式：中（保流暢，畫面輕微簡化）" : "效能模式：低（保流暢優先）");
         }
       } else if (frameEma < 13.5 && fxLevel > 0) {
         slowFrames = 0;
-        if (++fastFrames > 900) { fastFrames = 0; fxLevel--; lowFx = fxLevel === 2; resize(); }
+        if (++fastFrames > 900) { fastFrames = 0; fxLevel--; lowFx = fxLevel === 2; resize(); savePrefs(); }
       } else { slowFrames = Math.max(0, slowFrames - 2); fastFrames = 0; }
     }
     adsT += ((zoom > 1 ? 1 : 0) - adsT) * Math.min(1, dt * 11);
@@ -5401,7 +6772,13 @@
           if (z.depth > 0.96) {
             z.depth = 0.02;
             z.bearing = ground.forward + (Math.random() * 2 - 1) * 0.5;
-            if (z.type === 3) { z.bearing = ground.forward; z.bossKind = (z.bossKind + 1) % 6; }
+            if (z.type === 3) {
+            z.bearing = ground.forward;
+            // cycle only among already-loaded bosses: an idle menu
+            // must not lazily fetch every stage's boss sprite
+            var nk = (z.bossKind + 1) % 6;
+            if (SPRITES[BOSS_SPRITE[nk]]) z.bossKind = nk;
+          }
           }
         }
       }
@@ -5470,9 +6847,11 @@
   var spriteWaitMs = 0, startPending = false;
   function startGame() {
     unlockAudio(); // inside the start tap: iOS only unlocks output here
-    // preload gate: wait for zombie sprites (max ~4s) so the first enemy
-    // is never invisible; after that the drawn fallback covers any gap
-    var st = spritesStatus();
+    // preload gate: wait for THIS stage's zombie sprites (max ~4s) so
+    // the first enemy is never invisible; after that the drawn
+    // fallback covers any gap. Other stages load lazily, not here.
+    ensureStageSprites(selectedStage);
+    var st = spritesStatus(selectedStage);
     if (st.pending > 0 && spriteWaitMs < 4000) {
       if (!startPending) {
         startPending = true;
@@ -5655,7 +7034,7 @@
   function setMapMode(on) {
     mapMode = on;
     el("stage").classList.toggle("mapmode", on);
-    if (!on) resetJoystick();
+    if (!on) { resetJoystick(); clearTexCache(); } // free map textures in AR/menu
   }
   function startMapMode() {
     unlockAudio();
@@ -6140,6 +7519,10 @@
     el("controls").classList.add("lefty");
     el("stage").classList.add("lefty");
   }
+  // menu + calibration trio only; the selected stage's set loads with
+  // it, every other stage stays unfetched until picked or reached
+  ["zombie-qing", "zombie-paper", "et"].forEach(loadSprite);
+  ensureStageSprites(selectedStage);
   seedMenuDemo();
   renderStageCards();
   syncControlSettings();
