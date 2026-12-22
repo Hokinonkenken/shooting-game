@@ -1973,16 +1973,17 @@
   function gunGeom() {
     var portrait = H > W;
     var lefty = el("controls").classList.contains("lefty");
-    // map mode: slimmer, lower-right viewmodel so the yard and FIRE stay clear
-    var S = Math.min(Math.min(W, H), 505) * (mapMode ? 0.72 : 1);
+    // compact lower-right viewmodel: the rifle must never cover the
+    // centre of the frame where the zombie stands (real-device feedback)
+    var S = Math.min(Math.min(W, H), 505) * (mapMode ? 0.55 : 0.62);
     var muzzleHip = aimMode === "free"
       ? { x: aim.x + W * 0.055, y: aim.y + H * 0.045 }
       : mapMode
-        ? { x: W * (portrait ? 0.555 : 0.565), y: H * 0.465 }
-        : { x: W * (portrait ? 0.535 : 0.55), y: H * 0.435 };
+        ? { x: W * (portrait ? 0.63 : 0.65), y: H * (portrait ? 0.56 : 0.58) }
+        : { x: W * (portrait ? 0.68 : 0.67), y: H * (portrait ? 0.58 : 0.6) };
     var rearHip = mapMode
-      ? { x: W * (portrait ? 0.68 : 0.74), y: H * (portrait ? 1.04 : 1.08) }
-      : { x: W * (portrait ? 0.62 : 0.7), y: H * (portrait ? 1.0 : 1.05) };
+      ? { x: W * (portrait ? 0.84 : 0.85), y: H * (portrait ? 1.04 : 1.07) }
+      : { x: W * (portrait ? 0.89 : 0.87), y: H * (portrait ? 1.03 : 1.06) };
     var muzzleAds = { x: W / 2, y: H * (portrait ? 0.485 : 0.515) };
     var rearAds = { x: W / 2, y: H * (portrait ? 0.99 : 1.09) };
     var mz = { x: lerp(muzzleHip.x, muzzleAds.x, adsT),
@@ -3070,16 +3071,123 @@
     }
   }
 
+  // Sprite paths are written out in full (never built by string concat) so
+  // single-file exporters that scan for asset URLs pick every frame up.
+  // A zombie must NEVER be invisible: if a frame fails or is still loading,
+  // drawZombie falls back to a drawn figure until the photo arrives.
+  var SPRITE_SRC = {
+    "et": ["assets/img11.png", "assets/img12.png"],
+    "naima": ["assets/img3.png", "assets/img4.png"],
+    "naimei": ["assets/img1.png", "assets/img2.png"],
+    "boss-bride": ["assets/img5.png", "assets/img6.png"],
+    "boss-bishop": ["assets/img7.png", "assets/img8.png"],
+    "boss-herder": ["assets/img9.png", "assets/img10.png"],
+    "zombie-qing": ["assets/img13.png", "assets/img14.png"],
+    "zombie-paper": ["assets/img15.png", "assets/img16.png"],
+    "zombie-knight": ["assets/img17.png", "assets/img18.png"],
+    "zombie-waiter": ["assets/img19.png", "assets/img20.png"],
+    "zombie-monk": ["assets/img21.png", "assets/img22.png"]
+  };
   var SPRITES = {};
-  ["et", "naima", "naimei", "boss-bride", "boss-bishop", "boss-herder",
-   "zombie-qing", "zombie-paper", "zombie-knight", "zombie-waiter", "zombie-monk"].forEach(function (name) {
-    SPRITES[name] = [0, 1].map(function (i) {
+  var spriteFailWarned = false;
+  function spritesStatus() {
+    var ready = 0, failed = 0, pending = 0;
+    Object.keys(SPRITES).forEach(function (name) {
+      SPRITES[name].forEach(function (im) {
+        if (spriteReady(im)) ready++;
+        else if (im._failed) failed++;
+        else pending++;
+      });
+    });
+    return { ready: ready, failed: failed, pending: pending };
+  }
+  Object.keys(SPRITE_SRC).forEach(function (name) {
+    SPRITES[name] = SPRITE_SRC[name].map(function (src) {
       var im = new Image();
-      im.src = "assets/" + name + "-" + i + ".png";
+      var tries = 0;
+      im._settled = false; im._failed = false;
+      im.onload = function () { im._settled = true; im._failed = false; };
+      im.onerror = function () {
+        // transient network / decode failure: retry a few times, the
+        // drawn fallback covers the gap so the enemy stays visible
+        if (tries < 3) {
+          tries++;
+          setTimeout(function () { im.src = src + "?retry=" + tries; }, 600 * tries);
+        } else {
+          im._settled = true; im._failed = true;
+          if (!spriteFailWarned) {
+            spriteFailWarned = true;
+            banner("殭屍圖片載入失敗，已用後備人形代替，照樣打得", true);
+          }
+        }
+      };
+      im.src = src;
       if (im.decode) { var dp = im.decode(); if (dp && dp.catch) dp.catch(function () {}); }
       return im;
     });
   });
+  function spriteReady(im) { return !!(im && im.complete && im.naturalWidth); }
+  // Drawn stand-in figure (feet at origin, body up -h) used whenever the
+  // photo sprite is not ready yet, so an enemy is always on screen.
+  var FALLBACK_STYLE = {
+    "zombie-qing": { robe: "#24365e", trim: "#c8a24a", skin: "#9db38a", hat: "#1a1a22", talisman: true },
+    "naima": { robe: "#1d2c4e", trim: "#c8a24a", skin: "#93a87e", hat: "#14141c", talisman: true },
+    "zombie-paper": { robe: "#d8cfb8", trim: "#b03a3a", skin: "#e6ddc8", hat: null },
+    "boss-bride": { robe: "#a51f2d", trim: "#e8c96a", skin: "#d9c9b8", hat: "#7a1420" },
+    "zombie-knight": { robe: "#5a6068", trim: "#9aa2ac", skin: "#8a9478", hat: "#3c4148" },
+    "zombie-waiter": { robe: "#e8e4da", trim: "#22242a", skin: "#9db38a", hat: null },
+    "zombie-monk": { robe: "#4a5d3a", trim: "#c8a24a", skin: "#a8b890", hat: null },
+    "boss-bishop": { robe: "#3a4a3a", trim: "#c8a24a", skin: "#9db38a", hat: "#2c3a2c" },
+    "boss-herder": { robe: "#3d3428", trim: "#8a6a3a", skin: "#a3906e", hat: "#2a2118" },
+    "naimei": { robe: "#2a2a3e", trim: "#e8c96a", skin: "#d9c2a8", hat: null },
+    "et": { robe: "#c8a018", trim: "#8a1a1a", skin: "#b8a888", hat: "#1a1a22", talisman: true }
+  };
+  function drawFallbackFigure(name, w, h, step) {
+    var st = FALLBACK_STYLE[name] || FALLBACK_STYLE["zombie-qing"];
+    var sway = Math.sin(step || 0) * w * 0.04;
+    ctx.save();
+    ctx.translate(sway, 0);
+    // robe / body
+    ctx.fillStyle = st.robe;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.30, -h * 0.78);
+    ctx.lineTo(w * 0.30, -h * 0.78);
+    ctx.lineTo(w * 0.44, -h * 0.02);
+    ctx.lineTo(-w * 0.44, -h * 0.02);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = st.trim; ctx.lineWidth = Math.max(2, h * 0.012);
+    ctx.beginPath(); ctx.moveTo(0, -h * 0.78); ctx.lineTo(0, -h * 0.06); ctx.stroke();
+    // arms reaching at the player, hands as pale circles
+    ctx.strokeStyle = st.robe; ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(4, w * 0.20);
+    ctx.beginPath(); ctx.moveTo(-w * 0.26, -h * 0.72); ctx.lineTo(-w * 0.34, -h * 0.52); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w * 0.26, -h * 0.72); ctx.lineTo(w * 0.34, -h * 0.52); ctx.stroke();
+    ctx.fillStyle = st.skin;
+    ctx.beginPath(); ctx.arc(-w * 0.35, -h * 0.50, w * 0.13, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(w * 0.35, -h * 0.50, w * 0.13, 0, Math.PI * 2); ctx.fill();
+    // head
+    ctx.beginPath(); ctx.ellipse(0, -h * 0.875, w * 0.21, h * 0.095, 0, 0, Math.PI * 2); ctx.fill();
+    if (st.hat) {
+      ctx.fillStyle = st.hat;
+      ctx.beginPath(); ctx.ellipse(0, -h * 0.955, w * 0.30, h * 0.045, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -h * 0.975, w * 0.19, h * 0.04, 0, Math.PI, Math.PI * 2); ctx.fill();
+    }
+    if (st.talisman) {
+      ctx.fillStyle = "#e8c96a";
+      ctx.fillRect(-w * 0.055, -h * 0.96, w * 0.11, h * 0.17);
+      ctx.fillStyle = "#a51f2d";
+      ctx.fillRect(-w * 0.02, -h * 0.93, w * 0.04, h * 0.11);
+    }
+    // glowing eyes + mouth so it reads as a threat at any distance
+    ctx.fillStyle = "#ff3040";
+    ctx.shadowColor = "#ff3040"; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.arc(-w * 0.085, -h * 0.885, Math.max(1.6, w * 0.028), 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(w * 0.085, -h * 0.885, Math.max(1.6, w * 0.028), 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#3a1414";
+    ctx.beginPath(); ctx.ellipse(0, -h * 0.815, w * 0.07, h * 0.016, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
   var BOSS_SPRITE = ["naimei", "naima", "boss-bride", "boss-bishop", "boss-herder", "et"];
   var TYPE_SPRITE = ["zombie-qing", "zombie-paper", "zombie-knight", "et", "zombie-waiter", "zombie-monk"];
 
@@ -3091,6 +3199,8 @@
     var frames = SPRITES[spriteName];
     var step = z.phase;
     var img = frames[Math.sin(step) >= 0 ? 0 : 1];
+    if (!spriteReady(img) && spriteReady(frames[0])) img = frames[0];
+    else if (!spriteReady(img) && spriteReady(frames[1])) img = frames[1];
     var height = g.height;
     var hop = (spriteName === "naima" || spriteName === "zombie-qing") ? Math.max(0, Math.sin(step)) * height * 0.05
       : Math.max(0, Math.sin(step)) * height * (z.hopAmp || 0.012);
@@ -3183,6 +3293,21 @@
         ctx.ellipse(0, 2, Math.max(drawW * 0.55, 16), Math.max(height * 0.04, 5), 0, 0, Math.PI * 2);
         ctx.stroke(); ctx.shadowBlur = 0;
       }
+    } else {
+      // photo sprite missing / still loading: drawn figure, never invisible
+      var fadeIn2 = clamp((timeAlive - z.born) / 0.45, 0, 1);
+      ctx.globalAlpha = 0.35 + fadeIn2 * 0.65;
+      ctx.translate(cx, feetY);
+      ctx.rotate(lean);
+      drawFallbackFigure(spriteName, Math.max(drawW, height * 0.42), drawH, step);
+      if (z.flash > 0) {
+        ctx.globalAlpha = Math.min(0.7, z.flash * 5);
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.ellipse(0, -drawH * 0.5, Math.max(drawW, height * 0.42) * 0.42, drawH * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     }
     ctx.restore();
     if (isBoss && state === "playing") {
@@ -5126,15 +5251,18 @@
         if (Math.abs(cg.rel) > 1.35) return;
         var cname = c.type === 3 ? BOSS_SPRITE[c.bossKind || 0] : TYPE_SPRITE[c.type];
         var cimg = SPRITES[cname][0];
-        if (!cimg.complete || !cimg.naturalWidth) return;
+        if (!spriteReady(cimg) && spriteReady(SPRITES[cname][1])) cimg = SPRITES[cname][1];
         var k = clamp(c.t / 0.55, 0, 1), ease = 1 - Math.pow(1 - k, 3);
-        var caspect = cimg.naturalWidth / cimg.naturalHeight;
-        var cw = cg.height * caspect;
         ctx.save();
         ctx.globalAlpha = c.t < 0.55 ? 1 : clamp(1 - (c.t - 0.55) / 0.4, 0, 1);
         ctx.translate(cg.cx, cg.groundY);
         ctx.rotate(c.dir * ease * 1.42);
-        ctx.drawImage(cimg, -cw / 2, -cg.height, cw, cg.height);
+        if (spriteReady(cimg)) {
+          var cw = cg.height * (cimg.naturalWidth / cimg.naturalHeight);
+          ctx.drawImage(cimg, -cw / 2, -cg.height, cw, cg.height);
+        } else {
+          drawFallbackFigure(cname, cg.height * 0.45, cg.height, c.phase || 0);
+        }
         ctx.restore();
       });
       if (mapMode) drawMapProps();
@@ -5339,8 +5467,24 @@
     } catch (e) {}
   }
   document.addEventListener("fullscreenchange", function () { syncControlSettings(); });
+  var spriteWaitMs = 0, startPending = false;
   function startGame() {
     unlockAudio(); // inside the start tap: iOS only unlocks output here
+    // preload gate: wait for zombie sprites (max ~4s) so the first enemy
+    // is never invisible; after that the drawn fallback covers any gap
+    var st = spritesStatus();
+    if (st.pending > 0 && spriteWaitMs < 4000) {
+      if (!startPending) {
+        startPending = true;
+        toast("載入殭屍圖片中… (" + st.ready + "/" + (st.ready + st.failed + st.pending) + ")");
+      }
+      spriteWaitMs += 250;
+      setTimeout(startGame, 250);
+      return;
+    }
+    startPending = false; spriteWaitMs = 0;
+    if (st.failed > 0)
+      banner("有 " + st.failed + " 張殭屍圖片載入失敗，已用後備人形代替", true);
     show("menuOverlay", false); show("overOverlay", false); show("pauseOverlay", false);
     el("calibOverlay").style.display = "none";
     setPlayChrome(true);
