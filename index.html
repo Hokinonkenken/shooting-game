@@ -170,6 +170,7 @@
   .logo { font-size:clamp(32px,8vw,48px); font-weight:900; letter-spacing:.04em; line-height:1.05; margin:0; }
   .logo span { color:#8dff57; text-shadow:0 0 22px rgba(141,255,87,.8); }
   .tag { color:#b9d8a9; margin:8px 0 10px; font-size:14.5px; line-height:1.55; }
+  .tagline { color:#ffd95e; margin:4px 0 2px; font-size:13px; font-weight:800; letter-spacing:.14em; }
   .cast { position:relative; height:118px; margin:2px 0 12px; border-radius:18px; overflow:hidden;
     border:1px solid rgba(141,255,87,.35);
     background:
@@ -296,7 +297,8 @@
       calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 16px);
       text-align:left; }
     #menuOverlay .logo { grid-column:1; grid-row:1; font-size:30px; align-self:end; }
-    #menuOverlay .tag { grid-column:1; grid-row:2; font-size:13px; line-height:1.5; margin:0; }
+    #menuOverlay .tagline { grid-column:1; grid-row:2; font-size:11.5px; margin:0; align-self:start; }
+    #menuOverlay .tag { grid-column:1; grid-row:2; font-size:13px; line-height:1.5; margin:22px 0 0; }
     #menuOverlay .cast { grid-column:1; grid-row:3; height:min(34vh,132px); margin:0; }
     #menuOverlay .cast .walker { height:62px; width:35px; }
     #menuOverlay .cast figure:nth-child(6) .walker { height:72px; width:40px; }
@@ -434,7 +436,8 @@
   <!-- Start -->
   <div class="overlay" id="menuOverlay">
     <div class="panel">
-      <h1 class="logo">ZOMBIE ROOM <span>AR</span></h1>
+      <h1 class="logo">KOWLOON DEAD <span>AR</span></h1>
+      <p class="tagline">九龍死城・九龍城砦 KOWLOON WALLED CITY</p>
       <p class="tag">六關六大佬・六張地圖。揀一關，再揀玩法。</p>
       <div class="cast" aria-label="六關大佬：城寨話事人鐵頭標、清裝殭屍王、紙紮新娘、瘟疫主教、義莊趕屍匠、黃袍邪道長">
         <figure><div class="walker"><img class="f0" src="assets/img23.png" alt="第1關大佬城寨話事人鐵頭標全身"><img class="f1" loading="lazy" decoding="async" fetchpriority="low" src="assets/img24.png" alt=""></div><figcaption>1鐵頭標</figcaption></figure>
@@ -474,13 +477,13 @@
         <summary>點玩（第一人稱標準控制）— 撳開睇</summary>
         • <b>準星永遠喺畫面正中</b>，唔使追住準星跑：<b>轉動手機</b>（陀螺儀）或者<b>拖動畫面</b>轉視角，將準星對正喪屍就㩒 <b>FIRE</b>；㩒住連射，撳一下畫面都射到一槍<br>
         • 喪屍會由<b>唔同方向</b>行埋嚟，地獄關（第 5–6 關）仲會由<b>身後</b>嚟：睇<b>頂部指南針</b>嘅紅點（貼住指南針邊緣即係喺你身後）同<b>畫面邊箭嘴</b>，轉身迎擊；邊度咬你，嗰邊會閃紅<br>
-        • <b>爆頭同射身扣血唔同</b>：射身扣 <b>10</b>、爆頭扣 <b>30（三倍）</b>，傷害數字會彈出嚟俾你睇；普通卒仔一槍爆頭多數即冧（坦克型要兩刀／多槍，見下）。準星鎖定身體變<b>紅</b>、鎖定個頭變<b>金</b>，仲會顯示距離；<b>刀掣</b>（刀圖案掣）近身揮刀還擊：喪屍埋到身邊刀掣會發光，撳落去一刀 <b>55–78</b> 傷（跟關卡升）兼擊退暈眩，最多斬 3 隻、傷害遞減，唔使彈藥，冷卻 0.45–0.55 秒；刀殺回 2 血（每關有上限），斬大佬只扣 20 傷、唔擊退；30 發彈匣打晒會自動換彈，唔使撳掣<br>
+        • <b>爆頭同射身扣血唔同</b>：射身扣 <b>10</b>、爆頭扣 <b>20（兩倍）</b>，傷害數字會彈出嚟俾你睇；普通卒仔射身起碼三槍先死、頭四關爆頭兩槍（地獄關三槍），冇一槍秒（坦克型要兩刀／多槍，見下）。準星鎖定身體變<b>紅</b>、鎖定個頭變<b>金</b>，仲會顯示距離；<b>刀掣</b>（刀圖案掣）近身揮刀還擊：喪屍埋到身邊刀掣會發光，撳落去一刀 <b>55–78</b> 傷（跟關卡升）兼擊退暈眩，最多斬 3 隻、傷害遞減，唔使彈藥，冷卻 0.45–0.55 秒；刀殺回 2 血（每關有上限），斬大佬只扣 20 傷、唔擊退；30 發彈匣打晒會自動換彈，唔使撳掣<br>
         • 開相機後先<b>校準地面</b>：撳遠處牆腳地面、再撳腳前地面，之後可以撳 ＋／－ 微調到雙腳貼正你房地下先開始，校準會記住，下次開相機直接用返<br>
         • 畫面保持乾淨：陀螺儀正常運作唔會彈任何嘢出嚟，有問題（無訊號／未授權）先喺畫面下方出警告；唔準就去<b>暫停</b>度重新校正，嗰度仲可以調靈敏度、左右手、切換返舊式自由準星<br>
-        • <b>手榴彈獎勵</b>：每關開局有 <b>2／2／3／3／4／4</b> 粒，每擊倒 <b>5 隻</b>再獎一粒（分數下面啲金點就係進度）；儲到之後 <b>FIRE 隔籬</b>會彈出個手榴彈掣（右手邊，唔使放開左手搖桿），準星對住邊度就掟去邊度：落地一炸成個火球加衝擊波，爆炸範圍入面嘅喪屍一齊扣血兼俾衝擊波震退，企得埋嘅兩三隻可以一炸冧晒。每關護盾回滿，打大佬之前有急救包回血，關與關之間有幾秒休息；連續擊倒有<b>連擊</b>加分，4 秒唔打就斷；喪屍行到最前，腳下出<b>紅圈</b>同頭頂「！」即係準備咬，嗰陣打中佢可以打斷攻擊<br>
-        • <b>強化三揀一</b>：每打贏一關大佬，揀一樣強化（火力／爆頭倍率／彈匣／護盾／補給）帶去下一關；<b>道具掉落</b>：打冧喪屍有機會跌道具波（雙倍傷害／急凍全場／護盾／無限子彈），準星對正射中個波就拎到；第二關起有<b>金色精英喪屍</b>，血厚分高、必跌道具；六關通關後可以挑戰<b>無盡模式</b>，一波勁過一波，結算仲有 S／A／B／C 評級<br>
+        • <b>手榴彈獎勵</b>：每關開局有 <b>2／2／3／3／4／4</b> 粒，每擊倒 <b>8 隻</b>再獎一粒（分數下面啲金點就係進度）；儲到之後 <b>FIRE 隔籬</b>會彈出個手榴彈掣（右手邊，唔使放開左手搖桿），準星對住邊度就掟去邊度：落地一炸成個火球加衝擊波，爆炸範圍入面嘅喪屍一齊扣血兼俾衝擊波震退，企得埋嘅兩三隻可以一炸冧晒。每關護盾回滿，打大佬之前有急救包回血，關與關之間有幾秒休息；連續擊倒有<b>連擊</b>加分，4 秒唔打就斷；喪屍行到最前會<b>張口後仰蓄力撲咬</b>，腳下紅圈進度同頭頂「！」即係準備咬：蓄力段打中可以打斷，撲出嚟之後只有刀先打斷到；走開佢會咬空<br>
+        • <b>強化三揀一</b>：每打贏一關大佬，揀一樣強化（火力／爆頭倍率／彈匣／護盾／補給）帶去下一關；<b>道具掉落</b>：打冧喪屍有機會跌道具波（雙倍傷害／急凍全場／護盾／無限子彈），準星對正射中個波就拎到；第三關起有<b>金色精英喪屍</b>，血厚分高、必跌道具；六關通關後可以挑戰<b>無盡模式</b>，一波勁過一波，結算仲有 S／A／B／C 評級<br>
         • <b>死亡復活（模擬廣告）</b>：護盾失守會慢動作，之後 8 秒內揀「睇廣告復活（模擬）」或者「放棄重打」；網頁版係<b>模擬流程，唔係真廣告</b>。第 1–4 關每關復活 1 次、第 5–6 關 2 次，復活回 60 血（第二次 40）、3 秒無敵、卒仔推開暈 2 秒、保留進度；唔睇就結算重打，唔會彈強制廣告<br>
-        • <b>六關六大佬、卒仔跟地圖主題</b>，每關先清<b>三波卒仔</b>先出大佬，難度跟關卡走唔使揀：<b>1–2 關輕鬆、3–4 關標準、5–6 關地獄</b>。逐關陣容——<b>第1關九龍城寨</b>：古惑仔（金鏈開山刀）、城寨打手（水喉通）、紅棍（紋身鐵鏈坦克）、飛仔（染髮摺凳、行得快）；<b>第2關雪封義莊古廟</b>：清裝小殭屍、守靈孝子（白衣）、清裝侍衛（持矛坦克）、守靈和尚（袈裟佛珠）；<b>第3關紙紮禮堂</b>：紙紮公仔、紙紮童子（細隻快）、紙紮樂師（吹嗩吶）、紙紮轎夫（抬轎坦克）；<b>第4關歐洲教堂</b>：修女（黑頭巾念珠）、瘟疫修士、重甲騎士（坦克，打爆回血）、瘟疫朝聖者（毒囊）；<b>第5關竹林義莊</b>：趕屍行屍（額貼黃符）、道童（道帽銅鈴、細隻快）、竹林樵夫（草帽）、義莊守夜人（提油燈）；<b>第6關八卦祭壇</b>：黃袍道童、八卦旗手（背旗）、符咒爆屍（滿身黃符）、鎮壇護法（銅甲八卦盾坦克）。名牌會顯示主題名；<b>普通卒仔一刀斬得死，坦克型要兩刀</b>（刀傷跟關卡 55→78），第二關起仲有金色精英（血厚分高）<br>
+        • <b>六關六大佬、卒仔跟地圖主題</b>，每關先清<b>三波卒仔</b>先出大佬，難度跟關卡走唔使揀：<b>1–2 關輕鬆、3–4 關標準、5–6 關地獄</b>。逐關陣容——<b>第1關九龍城寨</b>：古惑仔（金鏈開山刀）、城寨打手（水喉通）、紅棍（紋身鐵鏈坦克）、飛仔（染髮摺凳、行得快）；<b>第2關雪封義莊古廟</b>：清裝小殭屍、守靈孝子（白衣）、清裝侍衛（持矛坦克）、守靈和尚（袈裟佛珠）；<b>第3關紙紮禮堂</b>：紙紮公仔、紙紮童子（細隻快）、紙紮樂師（吹嗩吶）、紙紮轎夫（抬轎坦克）；<b>第4關歐洲教堂</b>：修女（黑頭巾念珠）、瘟疫修士、重甲騎士（坦克，打爆回血）、瘟疫朝聖者（毒囊）；<b>第5關竹林義莊</b>：趕屍行屍（額貼黃符）、道童（道帽銅鈴、細隻快）、竹林樵夫（草帽）、義莊守夜人（提油燈）；<b>第6關八卦祭壇</b>：黃袍道童、八卦旗手（背旗）、符咒爆屍（滿身黃符）、鎮壇護法（銅甲八卦盾坦克）。名牌會顯示主題名；<b>普通卒仔一刀斬得死，坦克型要兩刀</b>（刀傷跟關卡 55→78），第三關起仲有金色精英（血厚分高）<br>
         • 大佬各有打法：<b>城寨話事人鐵頭標</b>會低頭鐵頭衝撞，橫移避開或者埋身揮刀打斷，射佢<b>金鏈弱點</b>（爆頭）加傷；<b>清裝殭屍王</b>跳撲，射額頭<b>黃符弱點</b>雙倍；<b>紙紮新娘</b>紅傘擋彈，爆頭或者等佢尖叫收傘先打，尖叫會令卒仔加速兼召喚紙紮童子；<b>瘟疫主教</b>企遠處放毒圈，<b>香爐</b>發光嗰陣爆頭打斷；<b>義莊趕屍匠</b>搖鈴不停召喚，射爆<b>銅鈴弱點</b>；<b>黃袍邪道長</b>三階段，半血狂暴召喚精英。弱點有金圈標示<br>
         • <b>進度同星級</b>：過一關解鎖下一關，表現越好星越多（最高三星：護盾剩得多／全程冇受傷）。主選單撳關卡卡可以揀已解鎖嘅關重玩刷星，跳關入場會帶住前面關卡嘅強化水平；進度同星會儲存<br>
         • <b>地圖模式（六關六地圖）</b>：每關一張跟大佬主題嘅地圖——<b>1 九龍城寨</b>（鐵頭標；成關窄巷密集樓、水喉電線、舊招牌同天台雜物，大佬出場後畫面兩側收窄成城寨巷）・<b>2 雪封義莊古廟</b>（殭屍王）・<b>3 紙紮禮堂</b>（紙紮新娘）・<b>4 歐洲教堂</b>（瘟疫主教）・<b>5 竹林義莊</b>（趕屍匠）・<b>6 八卦祭壇</b>（邪道長），佈局、天色同掩體各有唔同。左下<b>浮動跟隨搖桿</b>行走（推前到盡<b>疾跑</b>），右邊<b>拖動瞄準</b>、㩒 <b>FIRE</b> 開火（<b>按住 FIRE 拖動都轉到鏡</b>）、<b>刀掣</b>近身揮刀（喪屍埋身時發光提示）；暫停度有三組靈敏度會記住。<b>掩體真係遮得住</b>：每張圖嘅掩體都係嗰關嘅傢俬——城寨舖頭（大排檔、無牌牙醫、雜貨舖、糖水舖，招牌全屬虛構舊香港風）、古廟棺材排同牌位堂、禮堂花轎同紙紮人偶、教堂長椅排同彩窗牆、竹林棺架同停屍台、祭壇八卦雷壇同符柱，後面嘅喪屍你睇唔到（名牌血條都唔會穿牆顯示），子彈亦唔會穿牆，佢哋要繞過嚟先現身；主題木箱（香燭箱、聖水箱、汽水箱等）係半掩體，露頭照樣爆到頭。小地圖紅點會照顯示位置，幫你預判邊度嚟。敵人由<b>北面大佬門</b>出，第三關起東西<b>側門</b>都出；<b>獎勵點</b>每張圖三個，行埋去就拎，過一陣刷新。<b>危險品射爆</b>：每張圖有五件，準星對正會標明——紅油桶、煤氣罐、火藥箱之外，仲有每圖專屬：城寨<b>偷電電箱</b>電暈全場、古廟<b>爆竹</b>定身、禮堂<b>紙錢堆</b>燒成火牆、教堂<b>吊燈</b>砸落嚟加<b>毒桶</b>毒霧、竹林<b>爆竹籠</b>打斷趕屍匠召喚、祭壇<b>煉丹爐</b>大爆炸加火牆。隔籬嘅危險品會連環引爆，手榴彈炸中都會引爆；炸完過一陣補返，唔使慳住用。清晒三波卒仔，大佬由北面出場，打贏三揀一強化，下一關換新地圖。電腦玩：<b>WASD</b> 行、滑鼠拖動瞄準、㩒住開火、<b>F</b> 揮刀、Shift 疾跑<br>
@@ -686,7 +689,7 @@
   // market-standard progression: power-up drops, between-stage upgrade
   // picks, elite minions and an endless mode after the clear
   var powerups = [], puDmgT = 0, puFreezeT = 0, puAmmoT = 0;
-  var dmgMul = 1, headMul = 3, magSize = 30, reloadDur = 1.1, maxHp = 100;
+  var dmgMul = 1, headMul = 2, magSize = 30, reloadDur = 1.1, maxHp = 100;
   var endless = false, upgradeOpen = false, vibOn = true;
   function curDmg(head) {
     return Math.round((head ? 10 * headMul : DMG_BODY) * dmgMul * (puDmgT > 0 ? 2 : 1));
@@ -973,7 +976,7 @@
     spawnQueue = 0; spawnT = 0.6; shake = 0; zoom = 1; timeAlive = 0;
     bossCount = 0; bossRef = null; bossTimer = 0; bossSpawned = true; stageT = 0; pendingCollapse = false;
     powerups = []; puDmgT = 0; puFreezeT = 0; puAmmoT = 0;
-    dmgMul = 1; headMul = 3; magSize = 30; reloadDur = 1.1; maxHp = 100; hp = 100; ammo = 30;
+    dmgMul = 1; headMul = 2; magSize = 30; reloadDur = 1.1; maxHp = 100; hp = 100; ammo = 30;
     if (wave > 0) { // jumping in at a later stage: baseline power as if the
       // earlier upgrade picks were taken, so replaying for stars is fair
       dmgMul = Math.pow(1.26, wave); maxHp = 100 + wave * 15; hp = maxHp;
@@ -1261,6 +1264,10 @@
       if (ac3) noiseHit(ac3.currentTime, 0.03, "bandpass", 2400, null, 8, 0.14);
     }
     else if (name === "warn") beep(880, 620, 0.14, "square", 0.055, pan, muffle);
+    else if (name === "biteWindup") { beep(72, 148, 0.42, "sawtooth", 0.055, pan, muffle); beep(310, 520, 0.3, "square", 0.018, pan, muffle); }
+    else if (name === "lunge") { var ac4 = audio(); if (ac4) noiseHit(ac4.currentTime, 0.16, "bandpass", 420, 1800, 1.1, 0.16); beep(180, 420, 0.14, "sawtooth", 0.035, pan, muffle); }
+    else if (name === "bite") { beep(150, 55, 0.16, "square", 0.11, pan, muffle); setTimeout(function(){ beep(1250, 700, 0.045, "square", 0.05, pan, muffle); }, 55); }
+    else if (name === "biteWhiff") { var ac5 = audio(); if (ac5) noiseHit(ac5.currentTime, 0.14, "bandpass", 1600, 500, 1.2, 0.12); beep(900, 520, 0.05, "square", 0.035, pan, muffle); }
   }
   function buzz(ms) { if (vibOn && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
   function panOf(z) { return Math.sin(wrapPi(z.bearing - look.yaw)); }
@@ -1280,8 +1287,8 @@
     el("ammoFillV").style.height = (reloading ? 0 : ammo / magSize * 100) + "%";
     el("grenadeCount").textContent = grenades;
     el("grenadeBtn").classList.toggle("show", grenades > 0 && state === "playing");
-    var pips = "", prog = (kills || 0) % 5;
-    for (var pi = 0; pi < 5; pi++) pips += pi < prog ? "●" : "○";
+    var pips = "", prog = (kills || 0) % 8;
+    for (var pi = 0; pi < 8; pi++) pips += pi < prog ? "●" : "○";
     el("killPips").innerHTML = pips + " <small>手榴彈</small>";
     syncBossBar();
   }
@@ -1336,81 +1343,81 @@
   // summon[] holds ROSTER indices (boss summons stay on-theme).
   var STAGES = [
     { bossKind: 0, minions: 10, weights: [0, 0, 0, 0, 1, 0],
-      bossHp: 300, bossSpeed: 0.066, bossDmg: 8, bossHeavy: 14,
+      bossHp: 360, bossSpeed: 0.066, bossDmg: 8, bossHeavy: 14,
       summon: [3, 0], summonT: 0, summonEvery: 0, summonCount: 0, summonCap: 0,
-      aliveCap: 2, spawnGap: 3.2, biteWarn: 0.95, zombieDmg: 5, avgHp: 25,
+      aliveCap: 2, spawnGap: 3.2, biteWarn: 0.95, zombieDmg: 5, avgHp: 35,
       atkCap: 1, medkit: 20, knifeDmg: 55, knifeCd: 0.45, knifeRange: 2.9,
       knifeHealCap: 10, grenades: 2, reviveLimit: 1,
       roster: [
-        { t: 4, name: "古惑仔殭屍", w: 0.34, hp: 18, spd: 0.98, size: 0.98, hue: -12, sat: 1.15, wash: "200,40,50,.10", acc: "triadKnife" },
-        { t: 4, name: "城寨打手殭屍", w: 0.28, hp: 24, hue: 10, sat: 1.05, wash: "70,90,140,.10", acc: "triadPipe" },
-        { t: 4, name: "紅棍殭屍", w: 0.16, hp: 60, spd: 0.82, size: 1.14, tank: true, hue: -18, sat: 1.2, bri: 0.9, wash: "160,30,30,.14", acc: "triadTank" },
-        { t: 4, name: "飛仔殭屍", w: 0.22, hp: 16, spd: 1.34, size: 0.96, hue: 35, sat: 1.25, bri: 1.06, wash: "255,170,40,.12", acc: "triadFast" }
+        { t: 4, name: "古惑仔殭屍", w: 0.34, hp: 26, spd: 0.98, size: 0.98, hue: -12, sat: 1.15, wash: "200,40,50,.10", acc: "triadKnife" },
+        { t: 4, name: "城寨打手殭屍", w: 0.28, hp: 30, hue: 10, sat: 1.05, wash: "70,90,140,.10", acc: "triadPipe" },
+        { t: 4, name: "紅棍殭屍", w: 0.16, hp: 75, spd: 0.82, size: 1.14, tank: true, hue: -18, sat: 1.2, bri: 0.9, wash: "160,30,30,.14", acc: "triadTank" },
+        { t: 4, name: "飛仔殭屍", w: 0.22, hp: 21, spd: 1.34, size: 0.96, hue: 35, sat: 1.25, bri: 1.06, wash: "255,170,40,.12", acc: "triadFast" }
       ],
       intro: "九龍城寨：窄巷密集樓入面，古惑仔、城寨打手、紅棍（坦克）同飛仔（快）湧出嚟。城寨話事人鐵頭標會鐵頭衝撞，橫移避開；射佢金鏈弱點（爆頭）加傷，大佬出場條巷會收窄！" },
     { bossKind: 1, minions: 14, weights: [0.8, 0, 0, 0, 0, 0.2],
       bossHp: 450, bossSpeed: 0.06, bossDmg: 10, bossHeavy: 18,
       summon: [1, 3], summonT: 18, summonEvery: 18, summonCount: 2, summonCap: 4,
-      aliveCap: 3, spawnGap: 2.8, biteWarn: 0.85, zombieDmg: 7, avgHp: 32,
+      aliveCap: 3, spawnGap: 2.8, biteWarn: 0.85, zombieDmg: 7, avgHp: 37,
       atkCap: 2, medkit: 25, knifeDmg: 55, knifeCd: 0.45, knifeRange: 2.84,
       knifeHealCap: 10, grenades: 2, reviveLimit: 1,
       roster: [
-        { t: 0, name: "清裝小殭屍", w: 0.36, hp: 22, acc: "" },
-        { t: 0, name: "守靈孝子殭屍", w: 0.28, hp: 24, spd: 0.95, sat: 0.18, bri: 1.28, wash: "245,248,255,.2", acc: "mourning" },
-        { t: 0, name: "清裝侍衛殭屍", w: 0.16, hp: 70, spd: 0.8, size: 1.16, tank: true, hue: -25, sat: 1.2, bri: 0.92, wash: "160,40,40,.16", acc: "spear" },
-        { t: 5, name: "守靈和尚殭屍", w: 0.2, hp: 26, spd: 0.92, size: 1.02, hue: -35, sat: 1.25, wash: "230,130,30,.18", acc: "kasaya" }
+        { t: 0, name: "清裝小殭屍", w: 0.36, hp: 26, acc: "" },
+        { t: 0, name: "守靈孝子殭屍", w: 0.28, hp: 28, spd: 0.95, sat: 0.18, bri: 1.28, wash: "245,248,255,.2", acc: "mourning" },
+        { t: 0, name: "清裝侍衛殭屍", w: 0.16, hp: 85, spd: 0.8, size: 1.16, tank: true, hue: -25, sat: 1.2, bri: 0.92, wash: "160,40,40,.16", acc: "spear" },
+        { t: 5, name: "守靈和尚殭屍", w: 0.2, hp: 30, spd: 0.92, size: 1.02, hue: -35, sat: 1.25, wash: "230,130,30,.18", acc: "kasaya" }
       ],
       intro: "雪封義莊古廟：清裝小殭屍、守靈孝子、持矛侍衛（坦克）同守靈和尚守住棺倉。清裝殭屍王會跳撲，射佢額頭張黃符弱點雙倍傷害！" },
-    { bossKind: 2, minions: 20, weights: [0, 1, 0, 0, 0, 0],
+    { bossKind: 2, minions: 18, weights: [0, 1, 0, 0, 0, 0],
       bossHp: 650, bossSpeed: 0.058, bossDmg: 14, bossHeavy: 26,
       summon: [1, 1], summonT: 14, summonEvery: 14, summonCount: 2, summonCap: 6,
-      aliveCap: 4, spawnGap: 2.2, biteWarn: 0.75, zombieDmg: 10, avgHp: 40,
+      aliveCap: 4, spawnGap: 2.2, biteWarn: 0.75, zombieDmg: 10, avgHp: 44,
       atkCap: 3, medkit: 25, knifeDmg: 60, knifeCd: 0.5, knifeRange: 2.78,
       knifeHealCap: 16, grenades: 3, reviveLimit: 1,
       roster: [
-        { t: 1, name: "紙紮公仔", w: 0.34, hp: 32, acc: "" },
-        { t: 1, name: "紙紮童子", w: 0.28, hp: 24, spd: 1.25, size: 0.78, hue: 15, sat: 1.25, bri: 1.08, wash: "255,150,180,.16", acc: "paperChild" },
-        { t: 1, name: "紙紮樂師", w: 0.22, hp: 36, spd: 1.05, hue: -30, sat: 1.2, wash: "170,80,220,.15", acc: "suona" },
-        { t: 1, name: "紙紮轎夫", w: 0.16, hp: 90, spd: 0.78, size: 1.18, tank: true, hue: 25, sat: 1.15, bri: 0.95, wash: "210,50,50,.16", acc: "sedan" }
+        { t: 1, name: "紙紮公仔", w: 0.34, hp: 34, acc: "" },
+        { t: 1, name: "紙紮童子", w: 0.28, hp: 30, spd: 1.25, size: 0.78, hue: 15, sat: 1.25, bri: 1.08, wash: "255,150,180,.16", acc: "paperChild" },
+        { t: 1, name: "紙紮樂師", w: 0.22, hp: 38, spd: 1.05, hue: -30, sat: 1.2, wash: "170,80,220,.15", acc: "suona" },
+        { t: 1, name: "紙紮轎夫", w: 0.16, hp: 95, spd: 0.78, size: 1.18, tank: true, hue: 25, sat: 1.15, bri: 0.95, wash: "210,50,50,.16", acc: "sedan" }
       ],
       intro: "紙紮禮堂：紙紮公仔、童子、吹嗩吶樂師同抬轎轎夫（坦克）成隊出嚟。紙紮新娘紅傘擋彈，射身幾乎冇用——爆頭，或者等佢尖叫召喚嗰陣收傘先打！" },
-    { bossKind: 3, minions: 24, weights: [0, 0, 0.16, 0, 0, 0.84],
+    { bossKind: 3, minions: 22, weights: [0, 0, 0.16, 0, 0, 0.84],
       bossHp: 800, bossSpeed: 0.05, bossDmg: 16, bossHeavy: 30,
       summon: [0, 3], summonT: 12, summonEvery: 12, summonCount: 2, summonCap: 8,
-      aliveCap: 5, spawnGap: 1.9, biteWarn: 0.65, zombieDmg: 12, avgHp: 48,
+      aliveCap: 5, spawnGap: 1.9, biteWarn: 0.68, zombieDmg: 12, avgHp: 48,
       atkCap: 3, medkit: 30, knifeDmg: 65, knifeCd: 0.5, knifeRange: 2.72,
       knifeHealCap: 16, grenades: 3, reviveLimit: 1,
       roster: [
         { t: 5, name: "修女殭屍", w: 0.34, hp: 38, spd: 1.08, size: 0.98, sat: 0.12, bri: 0.72, wash: "20,24,50,.22", acc: "nun" },
-        { t: 5, name: "瘟疫修士", w: 0.28, hp: 36, acc: "" },
-        { t: 2, name: "重甲騎士殭屍", w: 0.16, hp: 100, tank: true, acc: "" },
-        { t: 5, name: "瘟疫朝聖者", w: 0.22, hp: 44, spd: 0.95, size: 1.04, hue: 70, sat: 1.3, wash: "70,200,110,.18", acc: "poison" }
+        { t: 5, name: "瘟疫修士", w: 0.28, hp: 34, acc: "" },
+        { t: 2, name: "重甲騎士殭屍", w: 0.16, hp: 105, tank: true, acc: "" },
+        { t: 5, name: "瘟疫朝聖者", w: 0.22, hp: 40, spd: 0.95, size: 1.04, hue: 70, sat: 1.3, wash: "70,200,110,.18", acc: "poison" }
       ],
       intro: "歐洲教堂：修女、瘟疫修士、重甲騎士（坦克）同帶毒囊嘅朝聖者。瘟疫主教企遠處放毒圈，香爐發光嗰陣爆頭打斷佢施法！" },
-    { bossKind: 4, minions: 28, weights: [0.6, 0, 0, 0, 0.24, 0.16],
+    { bossKind: 4, minions: 24, weights: [0.6, 0, 0, 0, 0.24, 0.16],
       bossHp: 980, bossSpeed: 0.058, bossDmg: 18, bossHeavy: 34,
       summon: [0, 1], summonT: 11, summonEvery: 11, summonCount: 2, summonCap: 10,
-      aliveCap: 5, spawnGap: 1.65, biteWarn: 0.58, zombieDmg: 14, avgHp: 55,
+      aliveCap: 5, spawnGap: 1.65, biteWarn: 0.62, zombieDmg: 14, avgHp: 55,
       atkCap: 3, medkit: 30, knifeDmg: 70, knifeCd: 0.55, knifeRange: 2.66,
       knifeHealCap: 20, grenades: 4, reviveLimit: 2,
       roster: [
-        { t: 0, name: "趕屍行屍", w: 0.34, hp: 56, sat: 0.45, bri: 0.9, hue: 35, wash: "110,140,180,.18", acc: "talisman" },
-        { t: 0, name: "道童殭屍", w: 0.26, hp: 44, spd: 1.22, size: 0.8, hue: -20, sat: 1.2, bri: 1.05, wash: "240,200,60,.16", acc: "daoBell" },
-        { t: 4, name: "竹林樵夫殭屍", w: 0.24, hp: 66, spd: 0.98, size: 1.05, hue: 55, sat: 1.15, wash: "150,110,60,.16", acc: "straw" },
-        { t: 5, name: "義莊守夜人", w: 0.16, hp: 60, spd: 0.9, size: 1.03, sat: 0.35, bri: 0.78, wash: "30,50,110,.2", acc: "lamp" }
+        { t: 0, name: "趕屍行屍", w: 0.34, hp: 42, sat: 0.45, bri: 0.9, hue: 35, wash: "110,140,180,.18", acc: "talisman" },
+        { t: 0, name: "道童殭屍", w: 0.26, hp: 38, spd: 1.22, size: 0.8, hue: -20, sat: 1.2, bri: 1.05, wash: "240,200,60,.16", acc: "daoBell" },
+        { t: 4, name: "竹林樵夫殭屍", w: 0.24, hp: 48, spd: 0.98, size: 1.05, hue: 55, sat: 1.15, wash: "150,110,60,.16", acc: "straw" },
+        { t: 5, name: "義莊守夜人", w: 0.16, hp: 115, spd: 0.9, size: 1.03, tank: true, sat: 0.35, bri: 0.78, wash: "30,50,110,.2", acc: "lamp" }
       ],
       intro: "竹林義莊地獄難度：趕屍行屍、道童、樵夫同提油燈守夜人，卒仔會由身後嚟！義莊趕屍匠搖鈴不停召喚，射爆佢個銅鈴弱點先停到！" },
-    { bossKind: 5, minions: 32, weights: [0.28, 0, 0.16, 0, 0, 0.56],
+    { bossKind: 5, minions: 26, weights: [0.28, 0, 0.16, 0, 0, 0.56],
       bossHp: 1200, bossSpeed: 0.055, bossDmg: 21, bossHeavy: 40,
       summon: [0, 2], summonT: 10, summonEvery: 10, summonCount: 3, summonCap: 12,
-      aliveCap: 6, spawnGap: 1.45, biteWarn: 0.5, zombieDmg: 16, avgHp: 65,
+      aliveCap: 6, spawnGap: 1.45, biteWarn: 0.55, zombieDmg: 16, avgHp: 60,
       atkCap: 3, medkit: 35, knifeDmg: 78, knifeCd: 0.55, knifeRange: 2.6,
       knifeHealCap: 20, grenades: 4, reviveLimit: 2,
       roster: [
-        { t: 5, name: "黃袍道童", w: 0.3, hp: 54, spd: 1.12, size: 0.92, hue: -45, sat: 1.45, bri: 1.12, wash: "245,190,40,.2", acc: "daoYellow" },
-        { t: 5, name: "八卦旗手", w: 0.26, hp: 58, spd: 0.98, size: 1.05, hue: -30, sat: 1.3, wash: "200,60,50,.16", acc: "flag" },
-        { t: 0, name: "符咒爆屍", w: 0.28, hp: 56, spd: 1.08, hue: 20, sat: 1.2, wash: "240,210,80,.16", acc: "talismanMany" },
-        { t: 2, name: "鎮壇護法", w: 0.16, hp: 120, spd: 0.82, size: 1.07, tank: true, hue: -18, sat: 1.5, bri: 1.05, wash: "190,110,50,.2", acc: "baguaShield" }
+        { t: 5, name: "黃袍道童", w: 0.3, hp: 44, spd: 1.12, size: 0.92, hue: -45, sat: 1.45, bri: 1.12, wash: "245,190,40,.2", acc: "daoYellow" },
+        { t: 5, name: "八卦旗手", w: 0.26, hp: 48, spd: 0.98, size: 1.05, hue: -30, sat: 1.3, wash: "200,60,50,.16", acc: "flag" },
+        { t: 0, name: "符咒爆屍", w: 0.28, hp: 46, spd: 1.08, hue: 20, sat: 1.2, wash: "240,210,80,.16", acc: "talismanMany" },
+        { t: 2, name: "鎮壇護法", w: 0.16, hp: 125, spd: 0.82, size: 1.07, tank: true, hue: -18, sat: 1.5, bri: 1.05, wash: "190,110,50,.2", acc: "baguaShield" }
       ],
       intro: "八卦祭壇地獄決戰：黃袍道童、八卦旗手、符咒爆屍同鎮壇護法（坦克）。黃袍邪道長三階段，半血狂暴、召喚精英。清晒三波卒仔，同佢決一死戰！" }
   ];
@@ -1444,7 +1451,7 @@
     });
   }
   // Damage: body shot = 10, headshot = 30 (3x) before upgrades.
-  var DMG_BODY = 10, DMG_HEAD = 30;
+  var DMG_BODY = 10; // head = DMG_BODY x headMul (2x = 20)
   // Five body templates (sprite/behaviour) for themed rosters + elite
   // variants. Display names come from the stage roster, not from here.
   // Boss stays type 3.
@@ -1476,8 +1483,10 @@
   var MAP_SIZE = 36;
   var wallCols = null, wallStep = 3; // per-column wall depth/top/bottom
   // x,y = south-west corner (metres, y grows north), w,d = footprint, h = height
-  function ob(x, y, w, d, h, c, name, tag, tex) {
-    return { x: x, y: y, w: w, d: d, h: h, kind: "box", c: c, name: name, tag: tag || "", tex: tex || "brick" };
+  function ob(x, y, w, d, h, c, name, tag, tex, vh) {
+    // vh = visual tower height (stage 1 walled-city extension only);
+    // collision/LOS/occlusion keep using h, so gameplay is unchanged
+    return { x: x, y: y, w: w, d: d, h: h, vh: vh || h, kind: "box", c: c, name: name, tag: tag || "", tex: tex || "brick" };
   }
   function cr(x, y, name, c) {
     return { x: x, y: y, w: 2, d: 2, h: 1.05, kind: "crate", c: c || [146, 112, 70], name: name, tag: "", tex: "crate" };
@@ -1514,20 +1523,20 @@
     { name: "九龍城寨", short: "九龍城寨", gateName: "城寨鐵閘",
       special: "城寨偷電電箱射爆會電暈附近喪屍",
       spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 18),
-      theme: { sky0: "#0a0d18", sky1: "#2c3038", fog: [44, 48, 52], tint: [1.02, 0.94, 0.82], dark: 0.38,
+      theme: { sky0: "#06080f", sky1: "#1c2026", fog: [34, 40, 52], tint: [1.02, 0.94, 0.82], dark: 0.38,
         floor0: "#4a4640", floor1: "#2b2824", accent: "#ffb020", name: "九龍城寨",
         mtnFar: "rgba(52,54,58,.65)", mtnNear: "rgba(22,22,26,.92)", pine: "rgba(16,18,20,.92)",
         cloud: "rgba(170,170,175,.16)", lamp: 1, particle: "rain", cap: "rgba(200,200,205,", capAmt: 0.2,
         backdrop: "rooftops", wallText: "九龍城寨 KOWLOON WALLED CITY", wallSub: "三不管・生人勿近・小心滴水",
         patch: ["90,150,190", "30,36,42", "70,62,50", "150,190,215"], sun: ["#e8f2ff", "190,215,255", 0.03] },
       obst: [
-        ob(1.2, 10, 15, 2.6, 4.4, [96, 66, 44], "城寨大排檔", "鑊氣小炒", "stall"),
-        ob(19.8, 10, 15, 2.6, 4.8, [70, 96, 96], "無牌牙醫診所", "鑲牙補牙", "stall"),
-        ob(1.2, 22, 15, 2.6, 4.8, [104, 78, 52], "城寨雜貨舖", "雜貨飲品", "stall"),
-        ob(19.8, 22, 15, 2.6, 4.4, [60, 104, 78], "寨內糖水舖", "糖水涼茶", "stall"),
-        ob(8, 15, 6.4, 2.4, 3.6, [128, 36, 36], "鐵頭標陀地", "生人勿近", "stall"),
-        ob(7, 29, 2.6, 5, 4.2, [84, 84, 92], "天台水箱棚", "水", "stall"),
-        ob(26.4, 29, 2.6, 5, 4.2, [110, 88, 60], "窄巷報紙檔", "報紙雜誌", "stall"),
+        ob(1.2, 10, 15, 2.6, 4.4, [96, 66, 44], "城寨大排檔", "鑊氣小炒", "stall", 11),
+        ob(19.8, 10, 15, 2.6, 4.8, [70, 96, 96], "無牌牙醫診所", "鑲牙補牙", "stall", 13.5),
+        ob(1.2, 22, 15, 2.6, 4.8, [104, 78, 52], "城寨雜貨舖", "雜貨飲品", "stall", 12),
+        ob(19.8, 22, 15, 2.6, 4.4, [60, 104, 78], "寨內糖水舖", "糖水涼茶", "stall", 10),
+        ob(8, 15, 6.4, 2.4, 3.6, [128, 36, 36], "鐵頭標陀地", "生人勿近", "stall", 8.5),
+        ob(7, 29, 2.6, 5, 4.2, [84, 84, 92], "天台水箱棚", "水", "stall", 9),
+        ob(26.4, 29, 2.6, 5, 4.2, [110, 88, 60], "窄巷報紙檔", "報紙雜誌", "stall", 10.5),
         cr(14.2, 6.5, "啤酒箱", [150, 110, 50]), cr(6, 17, "餸籃箱", [60, 140, 100]), cr(28, 17, "汽水箱", [70, 130, 170]), cr(17, 27.5, "米袋箱", [180, 160, 120])
       ],
       barrels: [xp("electric", 15.4, 13.8), xp("barrel", 20.6, 13.8), xp("gas", 15.4, 20.6),
@@ -1536,15 +1545,12 @@
                 { x: 31.8, y: 18, label: "東窄巷" }],
       decor: [{ kind: "lamp", x: 2.3, y: 33.7 }, { kind: "lamp", x: 33.7, y: 33.7 },
               { kind: "lamp", x: 2.3, y: 2.3 }, { kind: "lamp", x: 33.7, y: 2.3 },
-              { kind: "neon", x: 13, y: 32.6 }, { kind: "neon", x: 23, y: 32.6 },
-              { kind: "neon", x: 12.9, y: 20.8 }, { kind: "neon", x: 23.1, y: 20.8 },
               { kind: "cone", x: 15.1, y: 8.2 }, { kind: "cone", x: 20.9, y: 8.2 },
               { kind: "cone", x: 15.1, y: 26.8 }, { kind: "cone", x: 20.9, y: 26.8 },
               { kind: "acunit", x: 5, y: 20.8 }, { kind: "watertank", x: 31, y: 20.8 },
               { kind: "acunit", x: 31, y: 8.6 }, { kind: "watertank", x: 5, y: 8.6 },
-              { kind: "neon", x: 12.9, y: 8.4 }, { kind: "neon", x: 23.1, y: 8.4 },
               { kind: "acunit", x: 12.9, y: 26.6 }, { kind: "watertank", x: 23.1, y: 26.6 }],
-      paths: [[18, 1, 18, 35, 3.2, "rgba(120,200,220,.10)"], [2, 18.8, 34, 18.8, 2.6, "rgba(255,150,190,.08)"]] },
+      paths: [] },
     { name: "雪封義莊古廟", short: "義莊古廟", gateName: "義莊廟門",
       special: "古廟爆竹射爆會定身附近喪屍",
       spawn: { x: 18, y: 3.2, yaw: 0 }, bossGate: { x: 18, y: 34.2 }, gates: gates4(15.6, 20.4, 20),
@@ -1977,7 +1983,7 @@
       phase: Math.random() * Math.PI * 2,
       walkSpeed: (4.1 + Math.random() * 1.2) * (ti === 1 ? 1.55 : ti === 2 ? 0.72 : ti === 3 ? 0.92 : ti === 0 ? 1.15 : 0.9),
       atkT: 1.6 + Math.random() * 1.4,
-      charging: 0, flash: 0, stagger: 0, born: timeAlive,
+      charging: 0, atkPhase: "approach", atkPhaseT: 0, atkPhaseDur: 0, atkHitDone: false, flash: 0, stagger: 0, born: timeAlive,
       summonT: 6, enraged: false, bossKind: 0, atkCount: 0, summonSpawned: 0,
       dmg: stageInfo().zombieDmg, drift: (Math.random() * 2 - 1) * (ti === 1 ? 0.055 : ti === 4 ? 0.04 : 0.02),
       tint: Math.round((Math.random() * 2 - 1) * 16), sizeVar: 0.94 + Math.random() * 0.12,
@@ -1996,12 +2002,13 @@
       if (roster.spd) z.speedMul = roster.spd;
       if (roster.size) z.sizeVar *= roster.size;
     }
-    if (ti !== 3 && wave >= 2 && Math.random() < (wave >= 5 ? 0.16 : 0.12)) {
-      // elite minion (market standard from stage 2): gold, tanky, fast,
-      // triple score and a guaranteed power-up drop
+    if (ti !== 3 && wave >= 3 && !z.themeTank &&
+        Math.random() < (wave >= 5 ? 0.16 : 0.12)) {
+      // elite minion: gold, tanky, fast, triple score, guaranteed drop.
+      // Fixed HP per stage (two knife hits, ~7-11 body shots); never
+      // rolled on a tank, so no sponge appears in the early stages.
       z.elite = true;
-      // elite ceiling = two full knife hits at this stage's knifeDmg
-      z.hp = z.maxHp = Math.min(stageInfo().knifeDmg * 2 - 1, Math.round(z.maxHp * 2.5));
+      z.hp = z.maxHp = [65, 65, 75, 85, 95, 105][Math.min(wave, 6) - 1];
       z.speedMul = (z.speedMul || 1) * 1.15;
     }
     if (mapMode) {
@@ -2056,7 +2063,10 @@
   function makeElite(m) {
     if (m.elite) return;
     m.elite = true;
-    m.hp = m.maxHp = Math.min(stageInfo().knifeDmg * 2 - 1, Math.round(m.maxHp * 2.5)); // two-knife ceiling
+    // fixed elite HP table; tank summons only gain +20, capped at two knives
+    var fixed = [65, 65, 75, 85, 95, 105][Math.min(wave, 6) - 1];
+    m.hp = m.maxHp = m.themeTank
+      ? Math.min(stageInfo().knifeDmg * 2 - 1, m.maxHp + 20) : fixed;
     m.speedMul = (m.speedMul || 1) * 1.15;
   }
   function bossSummon(z, rosterIdxs, elite) {
@@ -2102,33 +2112,42 @@
         z.abilityT = 4.2 + Math.random() * 1.4;
         if (mapMode) {
           var cx0 = player.x - z.mx, cy0 = player.y - z.my, cd0 = Math.hypot(cx0, cy0) || 1;
-          slideMove(z, cx0 / cd0 * 1.6, cy0 / cd0 * 1.6, 0.38, true);
+          for (var seg3 = 0; seg3 < 4; seg3++) // segmented: no wall clipping
+            slideMove(z, cx0 / cd0 * 0.475, cy0 / cd0 * 0.475, 0.38, true);
           syncMapZombie(z);
-        } else z.depth = Math.min(0.95, z.depth + 0.18);
+          var cd1 = Math.hypot(player.x - z.mx, player.y - z.my);
+          if (cd1 <= 2.1 && !losBlocked(z.mx, z.my, player.x, player.y)) {
+            banner("鐵頭衝撞撞中！", true); damagePlayer(st.bossDmg, z);
+          } else { banner("衝撞落空！趁佢回復打佢", true); z.stagger = Math.max(z.stagger, 0.8); }
+        } else {
+          z.depth = Math.min(0.95, z.depth + 0.18);
+          if (Math.abs(wrapPi(z.bearing - look.yaw)) < 0.35) damagePlayer(st.bossDmg, z);
+          else z.stagger = Math.max(z.stagger, 0.8);
+        }
         var gg = zGeom(z);
         rings.push({ x: clamp(gg.cx, 30, W - 30), y: clamp(gg.cy, 60, H - 60), t: 0, color: "255,176,32", flat: false });
-        banner("鐵頭標鐵頭衝撞！橫移避開！", true);
         shake = Math.max(shake, 6); buzz(50);
         sfx("roar", panOf(z), muffleOf(z));
       }
     } else if (kind === 0 && z.abilityT <= 0) {
-      var inRange0 = mapMode ? (z.mapDist > 3 && z.mapDist < 9)
-                             : (z.depth > 0.18 && z.depth < 0.8);
+      var inRange0 = mapMode ? (z.mapDist > 3.4 && z.mapDist < 4.1 && !losBlocked(z.mx, z.my, player.x, player.y))
+                             : (z.depth > 0.70 && z.depth < 0.82);
       if (inRange0) {
-        z.windup = 0.65; // head-down telegraph: sidestep, or knife to interrupt
+        z.windup = 0.95; // head-down telegraph inside stepping-slash reach
         banner("鐵頭標低頭蓄力！橫移避開！", true);
         if (!z.hinted) { z.hinted = true; toast("鐵頭標衝撞前會低頭蓄力，橫移避開，或者埋身揮刀打斷"); }
         sfx("roar", panOf(z), muffleOf(z)); buzz(40);
       } else z.abilityT = 0.5;
     }
     if (kind === 1 && z.abilityT <= 0) { // 清裝殭屍王: hopping lunge
-      var inRange = mapMode ? (z.mapDist > 2.4 && z.mapDist < 8.5)
+      var inRange = mapMode ? (z.mapDist > 2.4 && z.mapDist < 8.5 && !losBlocked(z.mx, z.my, player.x, player.y))
                             : (z.depth > 0.22 && z.depth < 0.86);
       if (inRange) {
         z.abilityT = 3.6 + Math.random() * 1.2;
         if (mapMode) {
           var lx = player.x - z.mx, ly = player.y - z.my, ld = Math.hypot(lx, ly) || 1;
-          slideMove(z, lx / ld * 1.9, ly / ld * 1.9, 0.38, true);
+          for (var seg4 = 0; seg4 < 5; seg4++)
+            slideMove(z, lx / ld * 0.38, ly / ld * 0.38, 0.38, true);
           syncMapZombie(z);
         } else z.depth = Math.min(0.97, z.depth + 0.24);
         shake = Math.max(shake, 7); buzz(50);
@@ -2148,12 +2167,15 @@
         z.casting -= dt;
         if (z.casting <= 0) {
           z.castT = 6.5;
-          banner("毒圈爆發！", true);
-          damagePlayer(st.bossDmg, z); // poison ring = normal boss attack
+          var castHit = !mapMode || (z.mapDist <= 7.5 &&
+                        !losBlocked(z.mx, z.my, player.x, player.y));
+          banner(castHit ? "毒圈爆發！" : "毒圈落空——你避開咗！", true);
+          if (castHit) damagePlayer(st.bossDmg, z);
         }
       } else {
         z.castT -= dt;
-        if (z.castT <= 0) {
+        if (z.castT <= 0 && (!mapMode || (z.mapDist <= 8 &&
+            !losBlocked(z.mx, z.my, player.x, player.y)))) {
           z.casting = 2.2;
           banner("香爐發光——爆頭打斷毒圈！", true);
           sfx("roar", panOf(z), muffleOf(z)); buzz(80);
@@ -2308,7 +2330,7 @@
     playerInvT = 3; dying = false;
     grenades = Math.min(grenadeCap(), grenades + 1);
     zombies.forEach(function (z) {
-      z.charging = 0;
+      interruptAttack(z, "revive"); z.atkPhase = "approach";
       if (z.type === 3) { z.atkT = 2.5; return; } // boss attack timer reset
       z.stunT = Math.max(z.stunT || 0, 2); z.atkT = Math.max(z.atkT, 2.4);
       if (mapMode && typeof z.mx === "number") {
@@ -2325,6 +2347,27 @@
   // zombies may be in their bite wind-up at once; the rest wait a
   // randomised beat. Boss every 3rd attack is a heavy hit with a
   // longer, announced wind-up.
+  // PURE:TESTABLE bite timeline: windup (mouth open, lean back) ->
+  // lunge (pounce, only knife/stun interrupts) -> bite contact ->
+  // recover. windup+lunge = biteWarn, so total warning is unchanged.
+  function biteTimeline(stageIdx, heavy) {
+    var warn = [0.95, 0.85, 0.75, 0.68, 0.62, 0.55][clamp(stageIdx, 1, 6) - 1];
+    var lunge = [0.22, 0.2, 0.18, 0.16, 0.16, 0.16][clamp(stageIdx, 1, 6) - 1];
+    if (heavy) { warn = 0.9; lunge = 0.22; }
+    return { warn: warn, windup: warn - lunge, lunge: lunge,
+             recover: heavy ? 0.6 : stageIdx <= 2 ? 0.45 : stageIdx <= 4 ? 0.4 : 0.35 };
+  }
+  function interruptAttack(z, source) {
+    if (!z) return false;
+    var was = z.atkPhase === "windup" || z.atkPhase === "lunge" || z.charging > 0 ||
+              z.windup > 0 || z.casting > 0;
+    if (!was) return false;
+    z.charging = 0; z.atkPhase = "approach"; z.atkPhaseT = 0;
+    z.windup = 0; z.casting = 0; if (z.castT !== undefined) z.castT = Math.max(z.castT, 6.5);
+    if (z.abilityT !== undefined) z.abilityT = Math.max(z.abilityT, 3.5);
+    z.atkT = Math.max(z.atkT, source === "knife" ? 1.4 : 1.1);
+    return true;
+  }
   function tryStartCharge(z) {
     var cap = wave > 6 ? 3 : stageInfo().atkCap, charging = 0;
     for (var i = 0; i < zombies.length; i++)
@@ -2332,18 +2375,72 @@
     if (charging >= cap) { z.atkT = 0.35 + Math.random() * 0.45; return false; }
     var heavy = z.type === 3 && (z.atkCount || 0) % 3 === 2;
     z.nextHeavy = heavy;
-    z.charging = Math.max(wave > 6 ? 0.5 : stageInfo().biteWarn, heavy ? 0.9 : 0);
+    var tl = biteTimeline(Math.min(wave, 6), heavy);
+    var wind = tl.windup * (z.themeTank ? 1.15 : (z.speedMul || 1) >= 1.25 ? 0.85 : z.elite ? 0.9 : 1);
+    wind = Math.max(wind, 0.32);
+    z.atkPhase = "windup"; z.atkPhaseDur = wind; z.atkPhaseT = wind;
+    z.atkLungeDur = tl.lunge; z.atkRecoverDur = tl.recover; z.atkHitDone = false; z.atkDelayUsed = 0;
+    z.charging = wind + tl.lunge; // mirror for caps/telegraphs
     if (heavy) banner(bossInfo(z).name + " 重擊前搖！打斷佢或者走位！", true);
-    sfx("warn", panOf(z), muffleOf(z)); sfx("groan", panOf(z), muffleOf(z));
+    sfx("warn", panOf(z), muffleOf(z)); sfx("biteWindup", panOf(z), muffleOf(z));
     return true;
   }
   function landAttack(z) {
-    var dmg = z.type === 3 ? (z.nextHeavy ? z.heavyDmg : z.dmg) : z.dmg;
+    // bite contact frame: re-check range/LOS so sidestepping works
+    var hit = true;
+    if (mapMode) {
+      var d = Math.hypot(player.x - z.mx, player.y - z.my);
+      hit = d <= 2.05 && !losBlocked(z.mx, z.my, player.x, player.y);
+    }
     if (z.type === 3) z.atkCount = (z.atkCount || 0) + 1;
+    if (hit) {
+      var dmg = z.type === 3 ? (z.nextHeavy ? z.heavyDmg : z.dmg) : z.dmg;
+      sfx("bite", panOf(z), muffleOf(z));
+      shake = Math.min(shake + (z.nextHeavy ? 8 : 4), 18);
+      damagePlayer(dmg, z);
+    } else {
+      sfx("biteWhiff", panOf(z), muffleOf(z));
+      floater(W / 2, H * 0.42, "咬空！趁佢回復打佢", "#8dff57");
+    }
     z.nextHeavy = false;
-    damagePlayer(dmg, z);
-    z.atkT = z.type === 3 ? 1.7 * (z.enraged ? 0.75 : 1)
-                          : 2.1 + Math.random() * 0.9;
+    return hit;
+  }
+  function updateAttack(z, dt) {
+    if (z.atkPhase === "windup" || z.atkPhase === "lunge") {
+      z.atkPhaseT -= dt; z.charging = Math.max(0, z.charging - dt);
+      if (z.atkPhase === "lunge" && mapMode) { // pounce toward the player
+        var dx = player.x - z.mx, dy = player.y - z.my, d = Math.hypot(dx, dy) || 1;
+        if (d > 1.15) { slideMove(z, dx / d * 0.45 * dt / Math.max(z.atkPhaseDur, 0.01),
+                                  dy / d * 0.45 * dt / Math.max(z.atkPhaseDur, 0.01), 0.38, true);
+                        syncMapZombie(z); }
+      }
+      if (z.atkPhaseT <= 0) {
+        if (z.atkPhase === "windup") {
+          z.atkPhase = "lunge"; z.atkPhaseDur = z.atkLungeDur || 0.2;
+          z.atkPhaseT += z.atkPhaseDur; // carry overshoot
+          sfx("lunge", panOf(z), muffleOf(z));
+        } else {
+          var hit = landAttack(z);
+          z.charging = 0; z.atkPhase = "recover";
+          z.atkPhaseDur = hit ? (z.atkRecoverDur || 0.45) : 0.7; // whiff = punish window
+          z.atkPhaseT += z.atkPhaseDur;
+          if (mapMode) { // step back half a pace while recovering
+            var bx = z.mx - player.x, by = z.my - player.y, bd = Math.hypot(bx, by) || 1;
+            slideMove(z, bx / bd * 0.3, by / bd * 0.3, 0.38, true); syncMapZombie(z);
+          } else z.depth = Math.min(z.depth, 0.96);
+        }
+      }
+      return true;
+    }
+    if (z.atkPhase === "recover") {
+      z.atkPhaseT -= dt;
+      if (z.atkPhaseT <= 0) {
+        z.atkPhase = "approach";
+        z.atkT = z.type === 3 ? 1.7 * (z.enraged ? 0.75 : 1) : 2.1 + Math.random() * 0.9;
+      }
+      return true;
+    }
+    return false;
   }
   function killZombie(z, idx, head) {
     var t = TYPES[z.type], g = zGeom(z);
@@ -2378,7 +2475,7 @@
             var kdx = o.mx - z.mx, kdy = o.my - z.my, kd = Math.hypot(kdx, kdy) || 1;
             slideMove(o, kdx / kd * 0.7, kdy / kd * 0.7, 0.38, true); syncMapZombie(o);
           } else o.depth = Math.max(0, o.depth - 0.045);
-          if (o.charging > 0) { o.charging = 0; o.atkT = Math.max(o.atkT, 1.2); }
+          interruptAttack(o, "knight");
         }
       });
     }
@@ -2397,7 +2494,7 @@
         mx: z.mx, my: z.my, t: 0, born: timeAlive });
       floater(sx, clamp(g.cy - 30, 80, H), PU_TYPES[puType].name + "道具！射中個波拎", PU_TYPES[puType].color);
     }
-    if (kills % 5 === 0 && state === "playing") { // kill-count reward
+    if (kills % 8 === 0 && state === "playing") { // kill-count reward
       if (grenades < grenadeCap()) {
         grenades++; sfx("reward"); buzz(80);
         toast("擊倒 " + kills + " 隻獎勵：手榴彈 +1！撳 FIRE 隔籬個掣，準星對住邊度掟邊度");
@@ -2497,10 +2594,10 @@
       desc: function () { return "AK 傷害 +30%（射身 " + Math.round(10 * dmgMul) + " → " +
         Math.round(10 * dmgMul * 1.3) + "，爆頭跟住升）"; },
       apply: function () { dmgMul *= 1.3; } },
-    { title: "爆頭專家", can: function () { return headMul < 5; },
-      desc: function () { return "爆頭倍率 ×" + headMul + " → ×" + (headMul + 1) +
-        "（爆頭扣 " + Math.round(10 * (headMul + 1) * dmgMul) + "）"; },
-      apply: function () { headMul += 1; } },
+    { title: "爆頭專家", can: function () { return headMul < 3; },
+      desc: function () { return "爆頭倍率 ×" + headMul + " → ×" + (headMul + 0.5) +
+        "（爆頭扣 " + Math.round(10 * (headMul + 0.5) * dmgMul) + "）"; },
+      apply: function () { headMul += 0.5; } },
     { title: "擴容彈匣", can: function () { return magSize < 60; },
       desc: function () { return "彈匣 " + magSize + " → " + (magSize + 15) +
         " 發，換彈快兩成，即刻補滿"; },
@@ -2765,6 +2862,11 @@
         if (z.bossKind === 0 && !hit.head && Math.random() < 0.3 && z.abilityT > 0.8)
           z.abilityT = 0.05; // body hits provoke his charge sooner
       }
+      // three-shot rule survives upgrades: ordinary minions cap
+      // single-hit damage (body <=34% maxHp, head <=49% maxHp);
+      // tanks/elites/boss take full upgraded damage
+      if (z.type !== 3 && !z.themeTank && !z.elite)
+        dmg = Math.min(dmg, Math.max(hit.head ? 20 : 10, Math.floor(z.maxHp * (hit.head ? 0.49 : 0.34))));
       z.hp -= dmg; z.flash = 0.12;
       z.hitTilt = (Math.random() < 0.5 ? -1 : 1) * (hit.head ? 0.16 : 0.09);
       floater(aim.x + (hit.head ? 34 : 30), aim.y - 18,
@@ -2772,7 +2874,17 @@
         blocked ? "#ff8aa0" : hit.head ? "#ffd95e" : "#ffffff");
       z.stagger = hit.head ? (z.type === 3 ? 0.1 : z.type === 2 ? 0.14 : 0.26)
                            : (z.type === 3 ? 0.05 : z.type === 2 ? 0.08 : 0.16);
-      if (z.charging > 0) { z.charging = 0; z.atkT = Math.max(z.atkT, 1.1); } // interrupt the bite
+      // bite interrupt rules: windup can be shot out of it (stage 3+
+      // body shots only delay it, headshot interrupts); once lunging,
+      // only the knife stops the bite
+      if (z.atkPhase === "windup") {
+        if (hit.head || wave <= 2) interruptAttack(z, "gun");
+        else if ((z.atkDelayUsed || 0) < 0.2) { // capped delay, no infinite stall
+          var dl = Math.min(0.05, 0.2 - (z.atkDelayUsed || 0));
+          z.atkDelayUsed = (z.atkDelayUsed || 0) + dl;
+          z.atkPhaseT += dl; z.atkPhaseDur += dl; z.charging += dl;
+        }
+      }
       hitmarkT = 0.18; hitmarkHead = hit.head;
       explode(aim.x, aim.y, hit.head ? "#ffd95e" : "#8dff57", hit.head ? 14 : 8);
       rings.push({ x: aim.x, y: aim.y, t: 0, color: hit.head ? "255,217,94" : "141,255,87", flat: false });
@@ -2799,11 +2911,15 @@
   // strong knockback + stagger, short cooldown. Button glows when a
   // zombie is in range so the player knows when to strike.
   function knifeTargets() {
-    // nearest first, at most 3 targets (damage falloff 100/60/40%)
+    // nearest first, at most 3 targets (damage falloff 100/50/25%)
     var range = stageInfo().knifeRange, out = [];
     for (var i = 0; i < zombies.length; i++) {
       var z = zombies[i];
-      if (distOf(z) > range) continue;
+      // stepping slash: +1.2 m reach against a winding-up / lunging
+      // attacker or the boss telegraph, so the interrupt is reachable
+      var reach = range + ((z.windup > 0 || z.atkPhase === "windup" ||
+                            z.atkPhase === "lunge") ? 1.2 : 0);
+      if (distOf(z) > reach) continue;
       if (Math.abs(wrapPi(z.bearing - look.yaw)) > 0.7) continue; // front arc
       if (mapMode && losBlocked(player.x, player.y, z.mx, z.my)) continue; // no slashing through cover
       out.push(i);
@@ -2824,7 +2940,7 @@
     sfx("hit"); buzz(30);
     var idxs = knifeTargets(); // nearest-first, max 3
     if (!idxs.length) { syncKnifeBtn(); return; } // whiff: whoosh only
-    var falloff = [1, 0.6, 0.4];
+    var falloff = [1, 0.5, 0.25]; // no triple-kill
     // resolve kills from the back of the zombie list so splices in
     // killZombie stay valid; falloff rank is by distance, kept per hit
     var hits = idxs.map(function (idx, rank) { return { idx: idx, rank: rank }; })
@@ -2840,8 +2956,11 @@
       z.hp -= dmg; z.flash = 0.18;
       z.stagger = Math.max(z.stagger, z.type === 3 ? 0.25 : 0.7);
       if (z.type !== 3) z.stunT = Math.max(z.stunT || 0, 0.45); // knockback + stun
-      if (z.charging > 0) { z.charging = 0; z.atkT = Math.max(z.atkT, 1.4); } // interrupt the bite
-      if (z.windup > 0) { z.windup = 0; z.abilityT = 3.5; banner("揮刀打斷鐵頭衝撞！", true); }
+      var wasWindup = z.windup > 0;
+      if (interruptAttack(z, "knife")) {
+        if (wasWindup) banner("揮刀打斷鐵頭衝撞！", true);
+        else floater(clamp(g.cx, 30, W - 30), clamp(g.headY - g.headR - 34, 70, H), "揮刀打斷撲咬！", "#8dff57");
+      }
       floater(clamp(g.cx, 30, W - 30), clamp(g.headY - g.headR - 10, 70, H), "刀 -" + dmg + "！", "#ffd95e");
       explode(clamp(g.cx, 30, W - 30), clamp(g.cy, 60, H - 60), "#c40f2a", 16);
       if (z.type !== 3) { // boss: no knockback
@@ -3015,7 +3134,7 @@
       var dmg = Math.round((40 + closeness * 55) * (gr.dmgMul || 1));
       hitCount++;
       z.hp -= dmg; z.flash = 0.25; z.stagger = Math.max(z.stagger, 0.65);
-      if (gr.stun) { z.stunT = Math.max(z.stunT || 0, gr.stun); z.charging = 0; }
+      if (gr.stun) { z.stunT = Math.max(z.stunT || 0, gr.stun); interruptAttack(z, "stun"); }
       if (gr.interrupt && z.type === 3 && z.bossKind === 4) {
         z.summonT = Math.max(z.summonT, 9);
         toast("爆竹籠打斷趕屍匠搖鈴召喚！");
@@ -3023,7 +3142,7 @@
       var side = wrapPi(z.bearing - gr.bearing);
       z.hitTilt = (side >= 0 ? 1 : -1) * 0.32;
       z.blastDir = side === 0 ? (Math.random() < 0.5 ? -1 : 1) : (side > 0 ? 1 : -1);
-      if (z.charging > 0) { z.charging = 0; z.atkT = Math.max(z.atkT, 1.8); }
+      interruptAttack(z, "grenade");
       if (mapMode && typeof gr.mx === "number") {
         var bdx = z.mx - gr.mx, bdy = z.my - gr.my, bdd = Math.hypot(bdx, bdy) || 1;
         slideMove(z, bdx / bdd * (0.5 + closeness), bdy / bdd * (0.5 + closeness), 0.38, true);
@@ -3452,6 +3571,7 @@
     if (z.buffT > 0) z.buffT -= dt;
     if (z.zoneSlowT > 0) z.zoneSlowT -= dt;
     if (z.stunT > 0) { // 電暈 / 爆竹定身: rooted, cannot move or bite
+      interruptAttack(z, "stun");
       z.stunT -= dt;
       if (z.flash > 0) z.flash -= dt;
       z.phase += dt * z.walkSpeed * 0.12;
@@ -3471,7 +3591,9 @@
     }
     z.prevSin = sinPh;
     syncMapZombie(z);
-    if (z.type === 3 && z.bossKind === 3 && z.mapDist <= 6.5 && z.mapDist > 1.55) {
+    if (updateAttack(z, dt)) {
+      syncMapZombie(z);
+    } else if (z.type === 3 && z.bossKind === 3 && z.mapDist <= 6.5 && z.mapDist > 1.55) {
       // plague bishop holds range and casts instead of closing in
     } else if (z.mapDist > 1.55) {
       // line of sight: straight at the player with a lively weave.
@@ -3486,6 +3608,7 @@
       var vl = Math.hypot(vx, vy) || 1;
       var lurch = 1 + Math.max(0, Math.sin(timeAlive * 1.7 + z.lurchPhase)) * 0.4;
       var sp = MAP_SPEED[z.type] * (z.speedMul || 1) * diff().speed * mercyMul() *
+        (z.windup > 0 ? 0.35 : 1) *
         (z.enraged ? 1.15 : 1) * (z.buffT > 0 ? 1.35 : 1) * lurch * (z.stagger > 0 ? 0.25 : 1) *
         (z.zoneSlowT > 0 ? 0.55 : 1);
       // unstuck: if cover blocks progress, sidestep toward the nearest lane
@@ -3505,9 +3628,6 @@
         } else z.stuckT = 0;
       }
       syncMapZombie(z);
-    } else if (z.charging > 0) {
-      z.charging -= dt;
-      if (z.charging <= 0) landAttack(z);
     } else {
       z.atkT -= dt;
       if (z.atkT <= 0) tryStartCharge(z);
@@ -3538,10 +3658,10 @@
       if (stage !== hintStage && stage < 3) {
         hintStage = stage;
         el("controlHint").textContent = mapMode
-          ? (stage === 1 ? "繞掩體打：爆頭扣 30，射身扣 10；紅色危險品射爆全場"
+          ? (stage === 1 ? "繞掩體打：爆頭扣 20，射身扣 10；紅色危險品射爆全場"
                          : "睇右上小地圖：紅點敵人、金點獎勵、橙點危險品")
           : stage === 1
-          ? "準星對正個頭變金：爆頭扣 30，射身扣 10"
+          ? "準星對正個頭變金：爆頭扣 20，射身扣 10"
           : "睇頂部指南針同畫面邊箭嘴，轉身迎擊其他方向";
       }
       if (hintT <= 0 || kills >= 3) { hintT = 0; el("controlHint").style.display = "none"; }
@@ -3724,7 +3844,7 @@
       }
       if (z.buffT > 0) z.buffT -= dt;
       if (z.stunT > 0) { // knife / revive / explosive stun: rooted, no bite
-        z.stunT -= dt; if (z.flash > 0) z.flash -= dt; z.charging = 0; continue;
+        z.stunT -= dt; if (z.flash > 0) z.flash -= dt; interruptAttack(z, "stun"); continue;
       }
       if (z.type === 3) { updateBossAbility(z, dt, z.depth > 0.15); if (state !== "playing") return; }
       if (z.stagger > 0) z.stagger -= dt;
@@ -3742,23 +3862,16 @@
           Math.sin(timeAlive * 0.6 + z.phase * 0.4) * z.drift) * dt;
       }
       if (z.flash > 0) z.flash -= dt;
+      if (updateAttack(z, dt)) { if (state !== "playing") return; continue; }
       var capDepth = (z.type === 3 && z.bossKind === 3) ? 0.55 : 1; // bishop holds range
       if (z.depth < capDepth) {
         var lurch = 1 + Math.max(0, Math.sin(timeAlive * 1.7 + z.lurchPhase)) * 0.55; // surge-and-drag gait
-        var sp = t.speed * (z.speedMul || 1) * diff().speed * mercyMul() * (z.enraged ? 1.15 : 1) *
+        var sp = t.speed * (z.speedMul || 1) * diff().speed * mercyMul() * (z.windup > 0 ? 0.35 : 1) * (z.enraged ? 1.15 : 1) *
           (z.buffT > 0 ? 1.35 : 1) * lurch * (z.stagger > 0 ? 0.25 : 1);
         z.depth = Math.min(capDepth, z.depth + sp * dt);
       } else if (z.depth >= 1) {
-        if (z.charging > 0) {
-          z.charging -= dt;
-          if (z.charging <= 0) {
-            landAttack(z);
-            if (state !== "playing") return;
-          }
-        } else {
-          z.atkT -= dt;
-          if (z.atkT <= 0) tryStartCharge(z);
-        }
+        z.atkT -= dt;
+        if (z.atkT <= 0) tryStartCharge(z);
       }
     }
     for (var sa = 0; sa < zombies.length; sa++) {
@@ -4476,7 +4589,11 @@
     if (!SPRITES[spriteName]) loadSprite(spriteName); // on-demand safety net
     var frames = SPRITES[spriteName] || [];
     var step = z.phase;
-    var img = frames[Math.sin(step) >= 0 ? 0 : 1];
+    // bite animation phases: windup lean-back crouch -> lunge pounce
+    // scale-up -> recover settle. Walk frame freezes during the bite.
+    var atkP = z.atkPhaseDur > 0 ? clamp(1 - z.atkPhaseT / z.atkPhaseDur, 0, 1) : 0;
+    var biting = z.atkPhase === "windup" || z.atkPhase === "lunge" || z.atkPhase === "recover";
+    var img = biting && frames[0] ? frames[0] : frames[Math.sin(step) >= 0 ? 0 : 1];
     if (!spriteReady(img) && spriteReady(frames[0])) img = frames[0];
     else if (!spriteReady(img) && spriteReady(frames[1])) img = frames[1];
     var height = g.height;
@@ -4484,10 +4601,20 @@
       : Math.max(0, Math.sin(step)) * height * (z.hopAmp || 0.012);
     var bob = Math.abs(Math.sin(step)) * height * 0.02;
     var swayX = Math.sin(step) * height * 0.024;
-    var lean = Math.sin(step) * 0.062 + (z.hitTilt || 0) +
-      (z.charging > 0 ? Math.sin(timeAlive * 30) * 0.02 : 0) +
+    var biteScale = 1, biteLean = 0, biteSquash = 1;
+    if (z.atkPhase === "windup") { // mouth open, lean back, crouch
+      biteScale = 1 - 0.05 * atkP; biteLean = -0.13 * atkP; biteSquash = 1 - 0.13 * atkP;
+    } else if (z.atkPhase === "lunge") { // pounce at the camera
+      var lp = atkP * atkP * (3 - 2 * atkP);
+      biteScale = 0.95 + 0.31 * lp; biteLean = -0.13 + 0.28 * lp; biteSquash = 0.87 + 0.17 * lp;
+    } else if (z.atkPhase === "recover") {
+      biteScale = 1.2 - 0.2 * atkP; biteLean = 0.09 * (1 - atkP); biteSquash = 0.94 + 0.06 * atkP;
+    }
+    if (REDUCED_MOTION) biteScale = Math.min(biteScale, 1.12);
+    var lean = Math.sin(step) * 0.062 + (z.hitTilt || 0) + biteLean +
+      (z.atkPhase === "windup" ? Math.sin(timeAlive * 30) * 0.015 : 0) +
       (z.windup > 0 ? 0.22 + Math.sin(timeAlive * 26) * 0.03 : 0); // head-down charge telegraph
-    var lunge = z.charging > 0 ? 1.1 : 1;
+    var lunge = biteScale;
     var drawH = height * lunge * (0.9 + 0.1 * clamp((timeAlive - z.born) / 0.45, 0, 1));
     var aspect = (img && img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 0.5;
     var drawW = drawH * aspect;
@@ -4514,12 +4641,12 @@
     ctx.ellipse(g.cx, g.groundY + height * 0.008,
       Math.max(drawW * (0.34 - lift * 0.55), 2), Math.max(2, height * 0.02), 0, 0, Math.PI * 2);
     ctx.fill();
-    if (mapMode && g.Z > 8 && state === "playing") {
+    if (mapMode && state === "playing") {
       // far-readability: ground ring + head chevron so distant zombies
       // separate from the snow and the head stays findable for headshots
       var ringCol = isBoss ? "#ffd95e" : z.elite ? "#ffc440" : "#ff4055";
       ctx.save();
-      ctx.globalAlpha = 0.5 + Math.sin(timeAlive * 5 + z.phase) * 0.18;
+      ctx.globalAlpha = (g.Z > 8 ? 0.5 : 0.28) + Math.sin(timeAlive * 5 + z.phase) * 0.14;
       ctx.strokeStyle = ringCol; ctx.lineWidth = 2.5;
       ctx.shadowColor = ringCol; ctx.shadowBlur = fxLevel === 0 ? 8 : 0;
       ctx.beginPath();
@@ -4541,7 +4668,7 @@
         if (z.charging > 0 || z.enraged) { ctx.shadowColor = "rgba(255,32,56,.85)"; ctx.shadowBlur = fxLevel === 0 ? 26 : 12; }
         else if (isBoss) { ctx.shadowColor = "rgba(255,64,85,.45)"; ctx.shadowBlur = fxLevel === 0 ? 18 : 9; }
         else if (z.elite) { ctx.shadowColor = "rgba(255,196,64,.9)"; ctx.shadowBlur = fxLevel === 0 ? 22 : 11; }
-        else if (mapMode) { ctx.shadowColor = "rgba(8,16,24,.65)"; ctx.shadowBlur = fxLevel === 0 ? 9 : 5; }
+        else if (mapMode) { ctx.shadowColor = "rgba(255,226,170,.75)"; ctx.shadowBlur = fxLevel === 0 ? 10 : 6; } // warm neon rim
       }
       if (fxLevel === 0)
         ctx.filter = "brightness(" + bright.toFixed(2) + ") saturate(" + sat.toFixed(2) +
@@ -4550,8 +4677,31 @@
       ctx.globalAlpha = 0.25 + fadeIn * 0.75;
       ctx.translate(cx, feetY);
       ctx.rotate(lean);
-      ctx.scale(1 + Math.sin(step * 2) * 0.012, 1 + Math.sin(step * 2) * 0.02); // squash & stretch
+      ctx.scale(1 + Math.sin(step * 2) * 0.012, (1 + Math.sin(step * 2) * 0.02) * biteSquash);
+      if (z.atkPhase === "lunge" && fxLevel < 2) { // motion ghosts
+        ctx.globalAlpha *= 0.35;
+        ctx.drawImage(img, -drawW / 2 - drawW * 0.05, -drawH * 0.97, drawW, drawH);
+        ctx.globalAlpha /= 0.35;
+      }
       ctx.drawImage(img, -drawW / 2, -drawH, drawW, drawH);
+      if (z.atkPhase === "windup" || z.atkPhase === "lunge") {
+        // dark-red mouth glow at estimated mouth height, opens in
+        // windup and snaps shut through the lunge
+        var mouthOpen = z.atkPhase === "windup" ? atkP : 1 - atkP;
+        ctx.save();
+        ctx.globalAlpha = 0.35 + mouthOpen * 0.45;
+        ctx.fillStyle = "#5c0a14";
+        ctx.beginPath();
+        ctx.ellipse(0, -drawH * 0.865, drawW * (0.05 + mouthOpen * 0.045),
+                    drawH * (0.012 + mouthOpen * 0.028), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,244,220,.9)"; // teeth hints
+        for (var tooth = -2; tooth <= 2; tooth++)
+          ctx.fillRect(tooth * drawW * 0.028 - 1.5,
+                       -drawH * 0.865 - drawH * (0.01 + mouthOpen * 0.026), 3,
+                       drawH * (0.012 + mouthOpen * 0.02));
+        ctx.restore();
+      }
       if (z.flash > 0) {
         ctx.globalAlpha = Math.min(0.8, z.flash * 5);
         if (fxLevel === 0) ctx.filter = "brightness(3.2) saturate(0.2)";
@@ -4649,6 +4799,15 @@
       // into view so the bite telegraph is never invisible
       ctx.ellipse(g.cx, Math.min(g.groundY + height * 0.01, H - 84),
         Math.max(drawW * 0.62, 26), Math.max(height * 0.045, 7), 0, 0, Math.PI * 2);
+      ctx.stroke();
+      // progress arc: how long until the bite lands
+      var biteProg = z.atkPhase === "lunge" ? 1 :
+        clamp(1 - z.atkPhaseT / Math.max(z.atkPhaseDur, 0.01), 0, 1);
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = "#ffd95e"; ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(g.cx, Math.min(g.groundY + height * 0.01, H - 84),
+        Math.max(drawW * 0.62, 26), Math.max(height * 0.045, 7), 0,
+        -Math.PI / 2, -Math.PI / 2 + biteProg * Math.PI * 2);
       ctx.stroke();
       var bangY = Math.max(feetY - drawH - 34, 150);
       ctx.globalAlpha = 1;
@@ -5460,6 +5619,28 @@
       }
       g.stroke();
     }
+    if (curMap.theme.backdrop === "rooftops") {
+      // perimeter = more walled-city towers: dense windows, cages, signs
+      g.fillStyle = "rgba(30,32,34,.55)"; g.fillRect(0, 0, 768, 436);
+      for (var wr2 = 0; wr2 < 5; wr2++) for (var wc2 = 0; wc2 < 8; wc2++) {
+        var wwx = 28 + wc2 * 92 + (wr2 % 2) * 14, wwy = 26 + wr2 * 78;
+        var wlit = rand();
+        g.fillStyle = wlit < 0.4 ? "#ffd98a" : wlit < 0.52 ? "#bcd8e8" : "#20262c";
+        g.fillRect(wwx, wwy, 52, 44);
+        g.strokeStyle = "rgba(170,185,195,.6)"; g.lineWidth = 1.6;
+        if (rand() < 0.5) g.strokeRect(wwx - 8, wwy - 6, 68, 58);
+        if (rand() < 0.45) { g.fillStyle = "#98a4ac"; g.fillRect(wwx + 4, wwy + 48, 42, 22); }
+      }
+      // original vertical signs on the north towers
+      [["九龍城寨", "#ff5fa2", 96], ["生人勿近", "#57d8ff", 640]].forEach(function (sg2) {
+        g.fillStyle = "rgba(8,10,24,.94)"; g.fillRect(sg2[2] - 30, 40, 60, 300);
+        g.strokeStyle = sg2[1]; g.lineWidth = 3; g.strokeRect(sg2[2] - 30, 40, 60, 300);
+        g.save(); g.shadowColor = sg2[1]; g.shadowBlur = 14;
+        for (var sc2 = 0; sc2 < sg2[0].length; sc2++)
+          stencilText(g, sg2[0][sc2], sg2[2], 92 + sc2 * 72, 46, sg2[1], "center");
+        g.restore();
+      });
+    }
     stencilText(g, curMap.theme.wallText, 384, 150, 50, "rgba(235,242,246,.42)", "center");
     stencilText(g, "KEEP OUT ・ " + curMap.theme.wallSub, 384, 292, 34, "rgba(255,120,90,.5)", "center");
     // worn hazard chevrons along the base
@@ -5496,11 +5677,14 @@
   // and bagua altar (bagua diagram, talisman pillars, Sanqing hall).
   // Branches key off o.name so same-tex covers still differ per item.
   function blockTex(o, seed) {
-    var t = makeTex(768, 384), g = t.g, rand = seededRand(seed);
-    var base = g.createLinearGradient(0, 0, 0, 384);
+    // stage-1 stall blocks are full towers: upper residential floors
+    // over the shopfront (768x768); other maps keep 768x384
+    var texH = o.tex === "stall" ? 768 : 384;
+    var t = makeTex(768, texH), g = t.g, rand = seededRand(seed);
+    var base = g.createLinearGradient(0, 0, 0, texH);
     base.addColorStop(0, rgbCss(o.c, 1.14)); base.addColorStop(0.55, rgbCss(o.c, 0.98));
     base.addColorStop(1, rgbCss(o.c, 0.7));
-    g.fillStyle = base; g.fillRect(0, 0, 768, 384);
+    g.fillStyle = base; g.fillRect(0, 0, 768, texH);
     var i, x, y;
     var nm = o.name || "";
     function has(s) { return nm.indexOf(s) >= 0; }
@@ -5706,7 +5890,67 @@
     }
 
     if (o.tex === "stall") {
-      // ---- 九龍城寨: awning, old HK signs, own goods per shop, wires/pipes/grime ----
+      // ---- 九龍城寨 tower: 4 residential floors over the shopfront ----
+      // desaturated grey-green walls, lit/dark windows, birdcage
+      // balconies, AC units, laundry, pipes, damp streaks, patchwork
+      R(0, 0, 768, 384, "#4c4f4a");
+      for (var fl2 = 0; fl2 < 4; fl2++) {
+        var fy = fl2 * 96;
+        R(0, fy, 768, 96, fl2 % 2 ? "rgba(70,74,68,.9)" : "rgba(84,82,74,.9)");
+        R(0, fy + 90, 768, 6, "rgba(24,26,24,.85)"); // floor slab line
+        for (var wn = 0; wn < 6; wn++) {
+          var wx2 = 36 + wn * 122 + (fl2 % 2) * 18, wy2 = fy + 18;
+          var lit2 = rand();
+          R(wx2 - 5, wy2 - 5, 74, 62, "rgba(28,30,28,.95)"); // frame
+          R(wx2, wy2, 64, 52, lit2 < 0.42 ? "#ffd98a" : lit2 < 0.55 ? "#bcd8e8" : "#22282e");
+          R(wx2 + 29, wy2, 5, 52, "rgba(28,30,28,.8)"); // mullion
+          if (rand() < 0.55) { // birdcage balcony: wire cage over window
+            g.strokeStyle = "rgba(170,185,195,.75)"; g.lineWidth = 2;
+            g.strokeRect(wx2 - 12, wy2 - 8, 88, 76);
+            for (var cage = 1; cage < 5; cage++) {
+              g.beginPath(); g.moveTo(wx2 - 12 + cage * 17.6, wy2 - 8);
+              g.lineTo(wx2 - 12 + cage * 17.6, wy2 + 68); g.stroke();
+            }
+            g.beginPath(); g.moveTo(wx2 - 12, wy2 + 30);
+            g.lineTo(wx2 + 76, wy2 + 30); g.stroke();
+          }
+          if (rand() < 0.5) { // AC unit under window
+            R(wx2 + 6, wy2 + 58, 52, 30, "#98a4ac"); R(wx2 + 6, wy2 + 58, 52, 5, "#c2ccd2");
+            g.strokeStyle = "rgba(40,50,60,.8)"; g.lineWidth = 2.4;
+            g.beginPath(); g.arc(wx2 + 24, wy2 + 74, 11, 0, Math.PI * 2); g.stroke();
+          }
+          if (rand() < 0.4) { // laundry on a pole
+            g.strokeStyle = "rgba(220,228,235,.8)"; g.lineWidth = 3;
+            g.beginPath(); g.moveTo(wx2 - 16, wy2 + 12); g.lineTo(wx2 + 84, wy2 + 8); g.stroke();
+            R(wx2 + 2, wy2 + 11, 30, 40, ["#e84a6e", "#f2f2f2", "#57a8d8", "#ffd95e"][Math.floor(rand() * 4)]);
+            R(wx2 + 40, wy2 + 10, 26, 34, ["#7fe8b0", "#f0c040", "#e8eef2"][Math.floor(rand() * 3)]);
+          }
+          // damp streak under sill
+          var dg2 = g.createLinearGradient(0, wy2 + 52, 0, wy2 + 96);
+          dg2.addColorStop(0, "rgba(26,38,32,.5)"); dg2.addColorStop(1, "rgba(26,38,32,0)");
+          R(wx2 + 8, wy2 + 52, 44, 44, dg2);
+        }
+        // horizontal pipes + sagging wires between floors
+        g.strokeStyle = "rgba(16,18,20,.9)"; g.lineWidth = 4; g.lineCap = "round";
+        g.beginPath(); g.moveTo(-6, fy + 84);
+        g.quadraticCurveTo(384, fy + 104, 774, fy + 80); g.stroke();
+        g.lineWidth = 3;
+        g.beginPath(); g.moveTo(-6, fy + 8);
+        g.quadraticCurveTo(384, fy + 26, 774, fy + 4); g.stroke();
+      }
+      // patchwork repairs + vertical drain pipes
+      for (i = 0; i < 8; i++)
+        R(rand() * 680, rand() * 330, 50 + rand() * 90, 34 + rand() * 60,
+          "rgba(" + (90 + rand() * 50) + "," + (86 + rand() * 40) + "," + (70 + rand() * 30) + ",.55)");
+      [120, 392, 664].forEach(function (ppx2) {
+        R(ppx2, 0, 15, 384, "#5e6a72"); R(ppx2, 0, 4, 384, "rgba(255,255,255,.25)");
+        for (var jy2 = 60; jy2 < 384; jy2 += 96) R(ppx2 - 3, jy2, 21, 9, "#454f58");
+      });
+      // rooftop clutter silhouette along the very top
+      R(60, 0, 110, 26, "#39434d"); R(470, 0, 140, 20, "#39434d");
+      txt("水", 115, 14, 20, "rgba(230,240,248,.85)");
+      g.translate(0, 384); // shopfront below (existing drawing)
+      // ---- shopfront: awning, old HK signs, own goods per shop ----
       for (x = 0; x < 768; x += 64) {
         g.fillStyle = (x / 64) % 2 ? "rgba(255,255,255,.34)" : "rgba(0,0,0,.24)";
         g.fillRect(x, 0, 64, 66);
@@ -5945,6 +6189,7 @@
       } else {
         txt(o.tag || "", 384, 358, 28, "rgba(255,214,140,.75)");
       }
+      g.translate(0, -384);
     } else if (o.tex === "temple") {
       // ---- 雪封義莊古廟: tiled roof, red pillars, plaque, snow ----
       R(0, 84, 768, 300, rgbCss(o.c, 0.92));
@@ -6715,16 +6960,28 @@
       if (Math.abs(rel) > 1.28) continue;
       var bx = W / 2 + f * Math.tan(rel);
       var hash = Math.abs(Math.sin(i * 37.7) * 43758.5) % 1;
-      var bw = H * (0.1 + hash * 0.09), bh = H * (0.05 + hash * 0.1);
+      var bw = H * (th.backdrop === "rooftops" ? 0.16 + hash * 0.14 : 0.1 + hash * 0.09),
+        bh = H * (th.backdrop === "rooftops" ? 0.24 + hash * 0.22 : 0.05 + hash * 0.1);
       ctx.fillStyle = th.mtnNear;
       ctx.fillRect(bx - bw / 2, horizon + 3 - bh, bw, bh);
       if (th.backdrop === "rooftops") {
-        ctx.fillStyle = "rgba(255,214,140,.85)";
-        for (var wy = 0; wy < 3; wy++)
-          for (var wx = 0; wx < 3; wx++)
-            if ((i * 7 + wy * 3 + wx) % 3 !== 0)
-              ctx.fillRect(bx - bw * 0.32 + wx * bw * 0.26,
-                           horizon - bh * (0.78 - wy * 0.26), 3.4, 4.6);
+        for (var wy = 0; wy < 9; wy++)
+          for (var wx = 0; wx < 6; wx++) {
+            var litW = (i * 13 + wy * 7 + wx * 3) % 5;
+            ctx.fillStyle = litW === 0 ? "rgba(190,220,240,.75)" :
+                            litW < 3 ? "rgba(255,214,140,.9)" : "rgba(70,90,110,.5)";
+            ctx.fillRect(bx - bw * 0.42 + wx * bw * 0.155,
+                         horizon - bh * (0.92 - wy * 0.1), Math.max(bw * 0.07, 2.4), bh * 0.055);
+          }
+        // birdcage balconies jutting from the facade
+        ctx.strokeStyle = "rgba(140,160,175,.55)"; ctx.lineWidth = 1;
+        for (var bc = 0; bc < 5; bc++) {
+          var bcx = bx - bw * 0.4 + ((i * 7 + bc * 23) % 70) / 100 * bw;
+          var bcy = horizon - bh * (0.25 + bc * 0.16);
+          ctx.strokeRect(bcx, bcy, bw * 0.13, bh * 0.09);
+          ctx.beginPath(); ctx.moveTo(bcx, bcy + bh * 0.045);
+          ctx.lineTo(bcx + bw * 0.13, bcy + bh * 0.045); ctx.stroke();
+        }
         if (i % 5 === 2) { // water tower
           ctx.fillStyle = th.mtnNear;
           ctx.fillRect(bx - bw * 0.16, horizon - bh - H * 0.045, bw * 0.32, H * 0.04);
@@ -6866,8 +7123,9 @@
   }
   function drawSkyBackdrop(horizon, f, th) {
     var stage = th.dark > 0.16 ? 1 : 0;
+    var noSky = th.backdrop === "rooftops"; // walled city: no visible sky
     // stars after dusk
-    if (stage > 0) {
+    if (stage > 0 && !noSky) {
       ctx.fillStyle = "rgba(255,255,255,.8)";
       for (var si = 0; si < 70; si++) {
         var sb = si * 2.39996; // golden-angle scatter over bearings
@@ -6884,7 +7142,7 @@
     }
     // sun (dawn) / moon (dusk) / blood moon (hell), fixed bearing NE
     var sunRel = wrapPi(0.48 - look.yaw);
-    if (Math.abs(sunRel) < 1.25) {
+    if (!noSky && Math.abs(sunRel) < 1.25) {
       var sunX = W / 2 + f * Math.tan(sunRel);
       var sunY = horizon - H * (stage === 0 ? 0.2 : 0.27);
       var sunR = H * th.sun[2];
@@ -6907,7 +7165,7 @@
     }
     // drifting cloud banks (parallax by bearing)
     ctx.fillStyle = th.cloud;
-    for (var ci = 0; ci < 7; ci++) {
+    for (var ci = 0; ci < (noSky ? 0 : 7); ci++) {
       var cb = ci * 0.83 + (REDUCED_MOTION ? 0 : timeAlive * 0.004);
       var crel = wrapPi(cb - look.yaw);
       if (Math.abs(crel) > 1.3) continue;
@@ -6946,8 +7204,10 @@
         ctx.stroke();
       }
     }
-    ridge(0.045, 0.13, 5.2, 1.3, th.mtnFar, th.particle === "snow" ? "rgba(245,250,252,.4)" : null);
-    ridge(0.012, 0.075, 8.6, 4.1, th.mtnNear, th.particle === "snow" ? "rgba(240,248,252,.28)" : null);
+    if (th.backdrop !== "rooftops") { // walled city: towers, not mountains
+      ridge(0.045, 0.13, 5.2, 1.3, th.mtnFar, th.particle === "snow" ? "rgba(245,250,252,.4)" : null);
+      ridge(0.012, 0.075, 8.6, 4.1, th.mtnNear, th.particle === "snow" ? "rgba(240,248,252,.28)" : null);
+    }
     ctx.fillStyle = th.pine;
     if (th.backdrop === "snowtemple" || th.backdrop === "bamboo" || th.backdrop === "church")
     for (var pi = 0; pi < 64; pi++) {
@@ -7026,16 +7286,54 @@
     ensureWallCols(Math.ceil(W / step) + 1);
     var prevKey = "";
     function drawWallStrip(hit, x, angle, isNearest) {
-      var perp = hit.d, top = hit.top, bot = hit.bot;
-      var fogAmt = clamp((perp - 9) / 30, 0, 0.72);
+      var perp = hit.d, bot = hit.bot;
+      // visual tower extension (stage 1): texture rises to vh, but
+      // hit.top (occlusion/clip) stays at gameplay height h
+      var vh = hit.o.vh || hit.o.h;
+      if (curMapIdx === 0 && hit.o.kind === "wall")
+        vh = hit.o.y >= 36 ? 16 : (hit.o.x < 0 || hit.o.x >= 36) ? 12.5 : 10;
+      var top = horizon + f * (CAM_H - vh) / perp;
+      if (vh > hit.o.h) { // irregular parapet: no two rooftops level
+        var ph2 = Math.abs(Math.sin(Math.floor(hit.u * 1.7) * 12.9 + hit.o.x) * 43758.5) % 1;
+        top -= (bot - top) * 0.02 * ph2;
+      }
+      var fogAmt = curMapIdx === 0 ? clamp((perp - 14) / 40, 0, 0.45) : clamp((perp - 9) / 30, 0, 0.72);
       var faceLen = hit.side === 0 ? hit.o.d : hit.o.w;
       var tex = obstTex(hit.o, faceLen);
-      var repeat = hit.o.kind === "wall" ? 6 : faceLen;
+      var repeat = hit.o.kind === "wall" ? (curMapIdx === 0 ? 12 : 6)
+                   : hit.o.tex === "stall" ? 7.5 : faceLen;
       var flip = hit.side === 1 ? Math.cos(angle) < 0 : Math.sin(angle) < 0;
       var uFace = flip ? faceLen - hit.u : hit.u;
       var uNorm = ((uFace % repeat) + repeat) % repeat / repeat;
       var texX = clamp(uNorm * tex.width, 0, tex.width - 3);
-      ctx.drawImage(tex, texX, 0, 3, tex.height, x, top, step + 0.7, bot - top);
+      if (hit.o.tex === "stall" && vh > hit.o.h) {
+        // shopfront fixed at gameplay height; residential floors above
+        // cropped to ~2.8 m per floor so windows keep their proportion
+        var shopTop = horizon + f * (CAM_H - hit.o.h) / perp;
+        var floors = clamp(Math.round((vh - hit.o.h) / 2.8), 1, 4);
+        var srcY = 384 - floors * 96;
+        var upTop = Math.max(top, -H), upBot = Math.min(shopTop, H * 2);
+        if (upBot > upTop)
+          ctx.drawImage(tex, texX, srcY, 3, floors * 96, x, upTop, step + 0.7, upBot - upTop);
+        var shTop = Math.max(shopTop, -H), shBot = Math.min(bot, H * 2);
+        if (shBot > shTop)
+          ctx.drawImage(tex, texX, 384, 3, 384, x, shTop, step + 0.7, shBot - shTop);
+        // dim the residential layer so enemies/gate stay brightest
+        ctx.fillStyle = "rgba(8,12,20,.28)";
+        ctx.fillRect(x, upTop, step + 0.7, Math.max(0, upBot - upTop));
+        // second tiling segment: blank the repeated shop sign
+        if (uFace > 7.5 && faceLen > 9) {
+          var signY = shopTop + (bot - shopTop) * (70 / 384);
+          var signH = (bot - shopTop) * (64 / 384);
+          ctx.fillStyle = "rgba(16,20,26,.96)";
+          ctx.fillRect(x, signY, step + 0.7, signH);
+          ctx.fillStyle = "rgba(255,214,140,.5)";
+          ctx.fillRect(x, signY + signH * 0.45, step + 0.7, 2);
+        }
+      } else {
+        var drawTop = Math.max(top, -H), drawBot = Math.min(bot, H * 2);
+        ctx.drawImage(tex, texX, 0, 3, tex.height, x, drawTop, step + 0.7, drawBot - drawTop);
+      }
       // directional shading: east/west faces darker than south, stage night
       // wash, then distance fog over the texture
       var shadeA = (hit.side === 0 ? 0.16 : 0.03) + th.dark * 0.5;
@@ -7050,13 +7348,14 @@
           if (Math.abs(hit.hx - gt.x) < 1.5 && Math.abs(hit.hy - gt.y) < 2.2) gate = true;
         }
       }
-      if (gate) { // spawn gate: green energy wash + frame light + chevrons
+      if (gate) { // iron gate glow: bottom gameplay height only
+        var gateTop = horizon + f * (CAM_H - hit.o.h) / perp;
         var pulse = 0.32 + Math.sin(timeAlive * 4) * 0.1;
         ctx.fillStyle = "rgba(46,190,92," + pulse.toFixed(3) + ")";
-        ctx.fillRect(x, top, step + 0.7, bot - top);
+        ctx.fillRect(x, gateTop, step + 0.7, bot - gateTop);
         ctx.fillStyle = "rgba(141,255,87,.9)";
-        ctx.fillRect(x, top + (bot - top) * 0.1, step + 0.7, 3);
-        ctx.fillRect(x, top + (bot - top) * 0.86, step + 0.7, 3);
+        ctx.fillRect(x, gateTop + (bot - gateTop) * 0.1, step + 0.7, 3);
+        ctx.fillRect(x, gateTop + (bot - gateTop) * 0.86, step + 0.7, 3);
       }
       if (fogAmt > 0.02) {
         ctx.fillStyle = "rgba(" + th.fog[0] + "," + th.fog[1] + "," + th.fog[2] + "," +
@@ -7110,7 +7409,10 @@
       // far-to-near; skip a layer the nearer union already covers fully
       for (var lj = col.n - 1; lj >= 0; lj--) {
         if (lj > 0) {
-          var far = col.layers[lj], cur = far.top, covered = true;
+          var far = col.layers[lj];
+          var farVh = far.o.vh || far.o.h;
+          if (curMapIdx === 0 && far.o.kind === "wall") farVh = 16;
+          var cur = horizon + f * (CAM_H - farVh) / far.d, covered = true;
           // nearer spans sorted by top via the shared interval merge:
           // zcam = far.d keeps only layers nearer than this one
           var bn = blockedIntervals(col, far.d + 0.15);
@@ -8344,11 +8646,14 @@
   // units and neon edge-glow close in from both screen edges.
   // Pure frame dressing: centre stays clear, enemies never covered.
   function drawAlleyBossFrame() {
-    if (!bossRef || bossRef.hp <= 0 || (wave - 1) % 6 !== 0) return;
+    // stage-1 foreground frame is always on (the alley you stand in);
+    // it closes in further when the boss arrives
+    if ((wave - 1) % 6 !== 0) return;
     if (state !== "playing" && state !== "paused") return;
-    var fade = clamp((timeAlive - (bossRef.born || 0)) / 1.1, 0, 1);
+    var bossOn = bossRef && bossRef.hp > 0;
+    var fade = bossOn ? clamp((timeAlive - (bossRef.born || 0)) / 1.1, 0, 1) : 0.72;
     if (fade <= 0) return;
-    var edgeW = Math.min(W * 0.085, 74) * fade;
+    var edgeW = Math.min(W * (bossOn ? 0.085 : 0.055), bossOn ? 74 : 52) * (bossOn ? fade : 1);
     if (edgeW < 6) return;
     ctx.save();
     // overall dusk-darkening at the edges only
@@ -8582,6 +8887,7 @@
     ctx.restore();
     applyCamZoom();
     if (state !== "menu" && state !== "calibrate") {
+      drawAlleyBossFrame(); // foreground alley frame, under gun/HUD
       drawGun();
       drawKnife();
       if (blastFlash > 0.01) { // warm wash over the whole frame, gun included
@@ -8599,7 +8905,6 @@
         vg.addColorStop(1, "rgba(6,10,18," + (0.2 + mth.dark * 0.35).toFixed(3) + ")");
         ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
       }
-      drawAlleyBossFrame(); // stage-1 boss: walled-city alley closes in
       drawIndicators();
       if (state === "playing") { drawCompass(); drawPuChips(); drawCrosshair(); }
       drawMapHud();
